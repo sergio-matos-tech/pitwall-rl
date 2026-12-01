@@ -70,7 +70,9 @@ desktop.ini
 runs/
 tensorboard/
 checkpoints/
-models/
+models/*
+!models/dqn_race_strategy.pt
+!models/ppo_race_strategy.pt
 logs/
 *.log
 

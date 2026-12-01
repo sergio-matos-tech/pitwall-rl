@@ -7,7 +7,7 @@ to handle non-linear tire degradation cliffs and terminal regulatory penalties.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from pathlib import Path
 from typing import Any
 
@@ -201,6 +201,7 @@ class DQNAgent:
 
         self.epsilon: float = self.config.epsilon_start
         self.total_steps: int = 0
+        self.last_batch_mean_q: float = 0.0
 
     def get_epsilon(self, episode: int) -> float:
         """Compute linearly decayed epsilon for the given episode index."""
@@ -238,6 +239,12 @@ class DQNAgent:
             q_values = self.online_net(state_t)
             return int(torch.argmax(q_values, dim=1).item())
 
+    def estimate_state_value(self, state: npt.NDArray[np.float32]) -> float:
+        """Return max_a Q_online(s, a) purely read-only without consuming RNG."""
+        state_t = torch.as_tensor(state, dtype=torch.float32, device=self.device).unsqueeze(0)
+        with torch.no_grad():
+            return float(self.online_net(state_t).max().item())
+
     def step(
         self,
         state: npt.NDArray[np.float32],
@@ -260,16 +267,17 @@ class DQNAgent:
         return loss_val
 
     def _optimize_model(self) -> float:
-        """Execute one Double-DQN mini-batch gradient descent step with Huber loss."""
+        """Execute one Double-DQN mini-batch step with Huber loss."""
         states, actions, rewards, next_states, dones = self.memory.sample(
             self.config.batch_size, rng=self.rng
         )
 
         # Current Q(s, a) from online network
         current_q = self.online_net(states).gather(1, actions)
+        self.last_batch_mean_q = float(current_q.detach().mean().item())
 
-        # Double-DQN target: a* = argmax_a Q_online(s', a), evaluate with Q_target(s', a*)
         with torch.no_grad():
+            # Double-DQN target: a* = argmax_a Q_online(s', a), evaluate with Q_target(s', a*)
             next_actions = self.online_net(next_states).argmax(dim=1, keepdim=True)
             next_q = self.target_net(next_states).gather(1, next_actions)
             target_q = rewards + (1.0 - dones) * self.config.gamma * next_q
@@ -307,9 +315,41 @@ class DQNAgent:
         torch.save(payload, save_path)
 
     def load(self, path: str | Path) -> dict[str, Any]:
-        """Load model weights from checkpoint path."""
+        """Load model weights and configuration from checkpoint (ignoring legacy extra fields)."""
         load_path = Path(path)
         checkpoint = torch.load(load_path, map_location=self.device, weights_only=False)
+        saved_cfg = checkpoint.get("config")
+        if isinstance(saved_cfg, (DQNConfig, dict)):
+            if isinstance(saved_cfg, dict):
+                cfg_kwargs: dict[str, Any] = {
+                    f.name: saved_cfg[f.name]
+                    for f in fields(DQNConfig)
+                    if f.name in saved_cfg
+                }
+            else:
+                cfg_kwargs = {
+                    f.name: getattr(saved_cfg, f.name)
+                    for f in fields(DQNConfig)
+                    if hasattr(saved_cfg, f.name)
+                }
+            restored_cfg = DQNConfig(**cfg_kwargs)
+            if (
+                restored_cfg.hidden_dim != self.config.hidden_dim
+                or restored_cfg.state_dim != self.config.state_dim
+                or restored_cfg.action_dim != self.config.action_dim
+            ):
+                self.online_net = QNetwork(
+                    state_dim=restored_cfg.state_dim,
+                    action_dim=restored_cfg.action_dim,
+                    hidden_dim=restored_cfg.hidden_dim,
+                ).to(self.device)
+                self.target_net = QNetwork(
+                    state_dim=restored_cfg.state_dim,
+                    action_dim=restored_cfg.action_dim,
+                    hidden_dim=restored_cfg.hidden_dim,
+                ).to(self.device)
+            self.config = restored_cfg
+
         self.online_net.load_state_dict(checkpoint["online_state_dict"])
         self.target_net.load_state_dict(checkpoint["target_state_dict"])
         self.online_net.eval()

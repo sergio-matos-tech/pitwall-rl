@@ -11,7 +11,9 @@ Executes Challenge 2 requirements:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import argparse
+from dataclasses import asdict, dataclass
+import json
 from pathlib import Path
 import sys
 import time
@@ -48,6 +50,8 @@ class EpisodeMetrics:
     is_dnf: bool
     compounds_used: list[str]
     epsilon: float
+    initial_q_max: float = 0.0
+    discounted_return: float = 0.0
 
 
 def heuristic_policy(lap_1idx: int) -> int:
@@ -200,12 +204,41 @@ def evaluate_policy_suite(
     }
 
 
+def save_dqn_history(
+    history: list[EpisodeMetrics],
+    evaluations: dict[str, dict[str, Any]],
+    config: DQNConfig,
+    checkpoint_meta: dict[str, Any],
+    history_path: Path,
+) -> None:
+    """Persist Double-DQN training history and evaluation summary as JSON."""
+    history_path.parent.mkdir(parents=True, exist_ok=True)
+    eval_clean: dict[str, Any] = {}
+    for k, v in evaluations.items():
+        eval_clean[k] = {
+            metric_k: metric_v
+            for metric_k, metric_v in v.items()
+            if metric_k != "episodes"
+        }
+
+    payload = {
+        "algorithm": "Double-DQN",
+        "config": asdict(config),
+        "best_checkpoint": checkpoint_meta,
+        "evaluations": eval_clean,
+        "episodes": [asdict(m) for m in history],
+    }
+    history_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
 def train_dqn(
     num_episodes: int = 2000,
     seed: int = 42,
     model_save_path: Path = PROJECT_ROOT / "models" / "dqn_race_strategy.pt",
+    history_save_path: Path | None = None,
+    device: str = "cpu",
 ) -> tuple[DQNAgent, list[EpisodeMetrics], dict[str, dict[str, Any]]]:
-    """Train the DQNAgent on RaceStrategy-v0 and track convergence metrics."""
+    """Train the Double-DQN agent on RaceStrategy-v0."""
     env = RaceStrategyEnv()
     eval_env = RaceStrategyEnv()
 
@@ -222,7 +255,7 @@ def train_dqn(
         epsilon_end=0.02,
         epsilon_decay_episodes=1400,
     )
-    agent = DQNAgent(config=config, seed=seed)
+    agent = DQNAgent(config=config, seed=seed, device=device)
 
     eval_seeds = [42 + i for i in range(20)]
 
@@ -231,7 +264,7 @@ def train_dqn(
     heuristic_eval = evaluate_policy_suite(eval_env, "heuristic", eval_seeds)
 
     print("=" * 78)
-    print("TRAINING DEEP Q-NETWORK (DQN) ON RaceStrategy-v0")
+    print("TRAINING DOUBLE-DQN ON RaceStrategy-v0")
     print("=" * 78)
     print(f"Device:             {agent.device}")
     print(f"Episodes:           {num_episodes}")
@@ -243,6 +276,8 @@ def train_dqn(
 
     history: list[EpisodeMetrics] = []
     best_eval_return = -float("inf")
+    saved_valid_ckpt = False
+    best_fallback_score: tuple[float, float, float] = (-1.0, -100.0, -float("inf"))
     start_time = time.time()
 
     for ep in range(1, num_episodes + 1):
@@ -252,7 +287,12 @@ def train_dqn(
             options={"starting_compound": TireCompound.MEDIUM},
         )
 
+        # Read-only initial state value max_a Q(s_0, a) — zero RNG consumption
+        init_q_max = agent.estimate_state_value(obs)
+
         ep_reward = 0.0
+        ep_disc_return = 0.0
+        gamma_pow = 1.0
         done = False
 
         while not done:
@@ -264,7 +304,10 @@ def train_dqn(
 
             obs = next_obs
             info = step_info
-            ep_reward += float(reward)
+            r_val = float(reward)
+            ep_reward += r_val
+            ep_disc_return += gamma_pow * r_val
+            gamma_pow *= config.gamma
 
         is_dnf = bool(info.get("is_puncture", False))
         fia_ok = bool(info.get("valid_strategy", False)) and not is_dnf
@@ -279,6 +322,8 @@ def train_dqn(
             is_dnf=is_dnf,
             compounds_used=list(info["compounds_used"]),
             epsilon=eps,
+            initial_q_max=init_q_max,
+            discounted_return=ep_disc_return,
         )
         history.append(ep_metrics)
 
@@ -291,6 +336,7 @@ def train_dqn(
                 and dqn_eval["mean_reward"] > best_eval_return
             ):
                 best_eval_return = dqn_eval["mean_reward"]
+                saved_valid_ckpt = True
                 agent.save(
                     model_save_path,
                     metadata={
@@ -298,25 +344,46 @@ def train_dqn(
                         "mean_eval_reward": best_eval_return,
                         "mean_eval_time": dqn_eval["mean_time"],
                         "fia_compliance_pct": dqn_eval["fia_compliance_pct"],
+                        "dnf_rate_pct": dqn_eval["dnf_rate_pct"],
                     },
                 )
+            elif not saved_valid_ckpt:
+                cand_score = (
+                    float(dqn_eval["fia_compliance_pct"]),
+                    -float(dqn_eval["dnf_rate_pct"]),
+                    float(dqn_eval["mean_reward"]),
+                )
+                if cand_score > best_fallback_score:
+                    best_fallback_score = cand_score
+                    agent.save(
+                        model_save_path,
+                        metadata={
+                            "episode": ep,
+                            "mean_eval_reward": dqn_eval["mean_reward"],
+                            "mean_eval_time": dqn_eval["mean_time"],
+                            "fia_compliance_pct": dqn_eval["fia_compliance_pct"],
+                            "dnf_rate_pct": dqn_eval["dnf_rate_pct"],
+                        },
+                    )
 
         if ep % 100 == 0 or ep == 1:
             recent = history[-50:]
             avg_r = float(np.mean([m.total_reward for m in recent]))
-            avg_t = float(np.mean([m.cumulative_time for m in recent]))
+            avg_q0 = float(np.mean([m.initial_q_max for m in recent]))
+            avg_g0 = float(np.mean([m.discounted_return for m in recent]))
             fia_r = float(np.mean([100.0 if m.fia_compliant else 0.0 for m in recent]))
             dnf_r = float(np.mean([100.0 if m.is_dnf else 0.0 for m in recent]))
             elapsed = time.time() - start_time
             print(
                 f"Ep {ep:4d}/{num_episodes} | eps={eps:.3f} | "
-                f"MA50 Return: {avg_r:7.2f} | MA50 Time: {avg_t:7.1f}s | "
+                f"MA50 Ret: {avg_r:7.2f} | Q0={avg_q0:6.1f} vs G0={avg_g0:6.1f} | "
                 f"FIA: {fia_r:5.1f}% | DNF: {dnf_r:5.1f}% | "
                 f"Best Eval: {best_eval_return:7.2f} ({elapsed:4.1f}s)"
             )
 
     # Ensure checkpoint exists and reload best model weights for final evaluation
-    if model_save_path.exists():
+    meta: dict[str, Any] = {"episode": num_episodes}
+    if (saved_valid_ckpt or best_fallback_score[0] >= 0.0) and model_save_path.exists():
         meta = agent.load(model_save_path)
         print("-" * 78)
         print(
@@ -324,7 +391,7 @@ def train_dqn(
             f"(Mean Eval Return: {meta.get('mean_eval_reward'):.2f})"
         )
     else:
-        agent.save(model_save_path, metadata={"episode": num_episodes})
+        agent.save(model_save_path, metadata=meta)
 
     final_dqn_eval = evaluate_policy_suite(eval_env, "dqn", eval_seeds, agent=agent)
 
@@ -333,6 +400,17 @@ def train_dqn(
         "heuristic": heuristic_eval,
         "dqn": final_dqn_eval,
     }
+
+    if history_save_path is not None:
+        save_dqn_history(
+            history=history,
+            evaluations=evaluations,
+            config=config,
+            checkpoint_meta=meta,
+            history_path=history_save_path,
+        )
+        print(f"[SAVED] Training history -> {history_save_path}")
+
     return agent, history, evaluations
 
 
@@ -862,30 +940,13 @@ def plot_race_telemetry_profile(
     }
 
 
-def main() -> None:
-    """Execute full training, evaluation, and figure generation pipeline."""
-    figures_dir = PROJECT_ROOT / "docs" / "figures"
-    model_path = PROJECT_ROOT / "models" / "dqn_race_strategy.pt"
-
-    agent, history, evaluations = train_dqn(
-        num_episodes=2000,
-        seed=42,
-        model_save_path=model_path,
-    )
-
-    fig1_path = figures_dir / "dqn_training_curves.png"
-    fig2_path = figures_dir / "dqn_race_telemetry_profile.png"
-
-    print("\nGenerating high-resolution (300 DPI) figures...")
-    plot_training_curves(history, evaluations, fig1_path)
-    print(f"[SAVED] {fig1_path}")
-
-    env = RaceStrategyEnv()
-    seed42_summary = plot_race_telemetry_profile(env, agent, fig2_path, seed=42)
-    print(f"[SAVED] {fig2_path}")
-
+def _print_evaluation_summary(
+    evaluations: dict[str, dict[str, Any]],
+    seed42_summary: dict[str, Any],
+) -> None:
+    """Print deterministic evaluation table for the trained Double-DQN agent."""
     print("\n" + "=" * 78)
-    print("FINAL DETERMINISTIC EVALUATION SUMMARY (20 SEEDS: 42..61, epsilon = 0.0)")
+    print("FINAL DETERMINISTIC EVALUATION SUMMARY — DOUBLE-DQN (20 SEEDS: 42..61)")
     print("=" * 78)
     header = (
         f"{'Policy':<24} | {'Return (Mean +/- Std)':<22} | "
@@ -896,7 +957,7 @@ def main() -> None:
     for key, label in [
         ("random", "Random Agent"),
         ("heuristic", "Heuristic Baseline"),
-        ("dqn", "Trained DQN Agent"),
+        ("dqn", "Trained Double-DQN"),
     ]:
         ev = evaluations[key]
         print(
@@ -910,7 +971,7 @@ def main() -> None:
     heur_s42: EpisodeMetrics = seed42_summary["heuristic_seed42"]
     rand_s42: EpisodeMetrics = seed42_summary["random_seed42"]
     print(
-        f"Seed 42 Rollout -> DQN: Return={dqn_s42.total_reward:.2f}, Time={dqn_s42.cumulative_time:.2f}s, "
+        f"Seed 42 Rollout -> Double-DQN: Return={dqn_s42.total_reward:.2f}, Time={dqn_s42.cumulative_time:.2f}s, "
         f"Pits={dqn_s42.pit_stops} (Laps {seed42_summary['pit_laps']}), Compounds={dqn_s42.compounds_used}"
     )
     print(
@@ -920,6 +981,64 @@ def main() -> None:
         f"Seed 42 Rollout -> Random: Return={rand_s42.total_reward:.2f}, Time={rand_s42.cumulative_time:.2f}s"
     )
     print("=" * 78)
+
+
+def main() -> None:
+    """Execute full Double-DQN training, evaluation, and figure generation pipeline."""
+    parser = argparse.ArgumentParser(description="Train Double-DQN on RaceStrategy-v0")
+    parser.add_argument("--episodes", type=int, default=2000, help="Number of training episodes")
+    parser.add_argument("--seed", type=int, default=42, help="Master random seed")
+    parser.add_argument("--device", type=str, default="cpu", help="Compute device (cpu or cuda)")
+    parser.add_argument(
+        "--model-path",
+        type=Path,
+        default=PROJECT_ROOT / "models" / "dqn_race_strategy.pt",
+        help="Destination checkpoint path for Double-DQN",
+    )
+    parser.add_argument(
+        "--history-path",
+        type=Path,
+        default=PROJECT_ROOT / "models" / "dqn_training_history.json",
+        help="Destination training history JSON path for Double-DQN",
+    )
+    parser.add_argument(
+        "--skip-figures",
+        action="store_true",
+        help="Skip regenerating Desafio 2 figures",
+    )
+    args = parser.parse_args()
+
+    figures_dir = PROJECT_ROOT / "docs" / "figures"
+    env = RaceStrategyEnv()
+
+    agent, history, evals = train_dqn(
+        num_episodes=args.episodes,
+        seed=args.seed,
+        model_save_path=args.model_path,
+        history_save_path=args.history_path,
+        device=args.device,
+    )
+    fig1_path = figures_dir / "dqn_training_curves.png"
+    fig2_path = figures_dir / "dqn_race_telemetry_profile.png"
+
+    if not args.skip_figures:
+        print("\nGenerating high-resolution (300 DPI) figures...")
+        plot_training_curves(history, evals, fig1_path)
+        print(f"[SAVED] {fig1_path}")
+        s42 = plot_race_telemetry_profile(env, agent, fig2_path, seed=42)
+        print(f"[SAVED] {fig2_path}")
+    else:
+        dqn_s42_m, dqn_s42_t = run_policy_rollout(env, "dqn", seed=42, agent=agent)
+        heur_s42_m, _ = run_policy_rollout(env, "heuristic", seed=42)
+        rand_s42_m, _ = run_policy_rollout(env, "random", seed=42)
+        s42 = {
+            "dqn_seed42": dqn_s42_m,
+            "heuristic_seed42": heur_s42_m,
+            "random_seed42": rand_s42_m,
+            "pit_laps": [t["lap"] for t in dqn_s42_t if t["is_pit_stop"]],
+            "telemetry": dqn_s42_t,
+        }
+    _print_evaluation_summary(evals, s42)
 
 
 if __name__ == "__main__":

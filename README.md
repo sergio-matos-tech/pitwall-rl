@@ -3,6 +3,7 @@
 [![MDP Specification](https://img.shields.io/badge/MDP-RaceStrategy--v0-blue.svg)](#2-modelagem-como-processo-de-decisão-de-markov-mdp)
 [![State Space](https://img.shields.io/badge/State%20Space-%E2%84%9D%E2%81%B7%20Continuous-teal.svg)](#21-espaço-de-estados)
 [![Action Space](https://img.shields.io/badge/Action%20Space-Discrete(6)-orange.svg)](#22-espaço-de-ações-e-dinâmica-física)
+[![RL Agents](https://img.shields.io/badge/Agents-Double--DQN%20%7C%20PPO--Clip-emerald.svg)](#5-etapa-final--agente-ppo-clip--gae-comparação-ppo-vs-double-dqn-e-ui-pit-wall)
 
 Especificação conceitual e formulação matemática do ambiente **`RaceStrategy-v0`**, que modela o problema de tomada de decisão estratégica de box (*Pit Wall Race Strategy*) em corridas de circuito fechado (Fórmula 1 / Endurance) como um **Processo de Decisão de Markov (MDP)**.
 
@@ -155,20 +156,84 @@ Na corrida de referência (`seed = 42`), o **Agente DQN Treinado** alcança reto
 
 ---
 
-## 5. Entregas dos Desafios
+## 5. Etapa Final — Agente PPO (Clip + GAE), Comparação PPO vs. Double-DQN e UI Pit Wall
 
-Projeto desenvolvido ao longo de 6 desafios práticos na disciplina de Inteligência Artificial.
+Para contrastar métodos baseados em valor (*Off-Policy Value-Based*) com métodos diretos de gradiente de política (*On-Policy Actor-Critic*) sob o mesmo orçamento amostral de $2.000$ episódios ($\approx 100.000$ passos no ambiente), foi implementado o agente **Proximal Policy Optimization com Generalized Advantage Estimation (PPO-Clip + GAE)** em [`src/agents/ppo_agent.py`](./src/agents/ppo_agent.py), acompanhado do benchmark comparativo [`scripts/compare_agents.py`](./scripts/compare_agents.py) e da interface interativa **Pit Wall UI** em Pygame ([`src/ui/`](./src/ui/)).
 
-- **Desafio 1 (29/10/2026):** Definição do problema e modelagem formal do Processo de Decisão de Markov — Ambiente, Estado Markoviano, Espaço de Ações e Função de Recompensa ([Slides PPTX](./docs/Desafio%201%20-%20RaceStrategy-v0%20(MDP).pptx) | [PDF](./docs/Desafio%201%20-%20RaceStrategy-v0%20(MDP).pdf)).
-- **Desafio 2 (07/11/2026):** Implementação do ambiente Gymnasium (`RaceStrategy-v0`), treinamento do agente **Deep Q-Network (DQN)** em PyTorch e análise gráfica comparativa de convergência e telemetria ([Slides PPTX](./docs/Desafio%202%20-%20Resultados%20DQN%20(RaceStrategy-v0).pptx) | [PDF](./docs/Desafio%202%20-%20Resultados%20DQN%20(RaceStrategy-v0).pdf)).
-- **Desafios 3 a 6:** *A serem definidos e adicionados conforme o andamento das aulas.*
+### 5.1. Arquitetura Actor-Critic e Estabilidade On-Policy
+
+1. **Redes Desacopladas (`ActorCriticNetwork`):** Compartilha os mesmos *buffers* de normalização acoplados ao grafo (`state_offset` e `state_scale`) de `QNetwork`, mas separa completamente as camadas ocultas do **Actor** (`7 -> 128 -> 128 -> 6`, `Tanh`) e do **Critic** (`7 -> 128 -> 128 -> 1`, `Tanh`) com inicialização ortogonal, eliminando interferência de gradientes diante das penalidades terminais ($-100.0$ FIA DSQ e $-50.0$ DNF).
+2. **Estimativa Generalizada de Vantagem — $\mathrm{GAE}(\gamma = 0.99, \lambda = 0.95)$:** Calculada de forma vetorizada no `RolloutBuffer` pré-alocado em NumPy (`rollout_steps = 2000`, equivalente a $40$ corridas completas por atualização):
+
+$$
+\delta_t = r_t + \gamma V_{\phi}(s_{t+1})(1 - d_t) - V_{\phi}(s_t), \qquad \hat{A}_t = \sum_{l=0}^{T-t-1} (\gamma \lambda)^l (1 - d_{t}) \cdots (1 - d_{t+l-1}) \delta_{t+l}
+$$
+
+3. **Objetivo Substituto Clipado (PPO-Clip) e Escala do Critic:** Atualização em `ppo_epochs = 10` épocas com minibatches de tamanho `200`, razão de probabilidade restrita a $[1 - \epsilon, 1 + \epsilon]$ ($\epsilon = 0.2$), função perda `SmoothL1Loss` escalada (`value_scale = 10.0`) para estabilizar retornos na faixa $[-600, +20]$, decaimento linear da taxa de aprendizado ($3\times 10^{-4} \to 10^{-5}$) e decaimento do bônus de entropia ($0.015 \to 0.001$).
 
 ---
 
-## 6. Referências Bibliográficas
+### 5.2. Benchmark Comparativo Direto — 4 Competidores (20 Seeds: `42..61`, Modo Determinístico `argmax`)
+
+| Competidor | Paradigma RL | Retorno Médio ($G_t$) | Tempo Total de Corrida ($\mathrm{s}$) | Nº de Pit Stops | Sequência de Stints | Conformidade FIA | Taxa de DNF |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Double-DQN** | *Off-Policy* (Valor, Alvo Desacoplado) | **$-57.40 \pm 0.87$** | **$4577.40 \pm 0.87\;\mathrm{s}$** | **$2.00$** | `M -> S -> S` | **$100.0\%$** | **$0.0\%$** |
+| **PPO-Clip + GAE** | *On-Policy* (Actor-Critic) | **$-58.04 \pm 0.95$** | **$4578.04 \pm 0.95\;\mathrm{s}$** | **$2.00$** | `M -> S -> S` | **$100.0\%$** | **$0.0\%$** |
+| **Heurística Especialista** | Regra Fixa (1-Stop) | $-127.96 \pm 0.99$ | $4647.96 \pm 0.99\;\mathrm{s}$ | $1.00$ | `M -> H` | $100.0\%$ | $0.0\%$ |
+| **Agente Aleatório** | Estocástico Uniforme | $-588.14 \pm 96.78$ | $5108.14 \pm 96.78\;\mathrm{s}$ | $23.80$ | Aleatório | $100.0\%$ | $0.0\%$ |
+
+- **Corrida de Referência (`seed = 42`):** Ambos os agentes de RL convergem autonomamente para a macro-estratégia **`2-Stop M -> S -> S` em ritmo `PUSH`**, protagonizando um duelo estratégico entre **Undercut** e **Overcut** separados por apenas **`0.86 s`**: o **Double-DQN** para nas voltas **`[21, 36]`** ($4575.91\;\mathrm{s}$, $-71.43\;\mathrm{s}$ vs. Heurística) e o **PPO-Clip + GAE** estende os stints para as voltas **`[22, 37]`** ($4576.77\;\mathrm{s}$, $-70.57\;\mathrm{s}$ vs. Heurística).
+
+![Comparação de Curvas de Aprendizado Double-DQN vs. PPO-Clip + GAE](docs/figures/ppo_vs_dqn_learning_curves.png)
+
+![Comparação de Telemetria em Corrida Double-DQN vs. PPO-Clip + GAE vs. Heurística](docs/figures/ppo_vs_dqn_telemetry_comparison.png)
+
+---
+
+### 5.3. Interface Gráfica Pit Wall Ao Vivo (`Pygame`) — 3 Competidores Simultâneos
+
+A interface de telemetria em tempo real ([`src/ui/pitwall_app.py`](./src/ui/pitwall_app.py) + motor desacoplado [`src/ui/race_playback.py`](./src/ui/race_playback.py)) renderiza simultaneamente **os 3 competidores em pista** — **PPO** (`#00D4AA`, `PPO`), **Double-DQN** (`#3B82F6`, `D-DQN`) e **Heurística** (`#F59E0B`, `HEU`) — no traçado do **Autódromo de Interlagos**, com interpolação contínua baseada no tempo físico de volta, tabela *Live Timing* (`P1..P3`), 3 barras de saúde dos pneus com linha de *Tire Cliff* por composto e **Raio-X das Políticas em 3 sub-painéis lado a lado** ($\pi_\theta(a \mid s) + V(s)$ do PPO, $Q(s,a) + \max Q$ do Double-DQN e a condição determinística ativa `V1-24` / `V==25` / `V26-44` / `V>=45` da Heurística).
+
+![Demonstração Ao Vivo da UI Pit Wall — PPO vs. Double-DQN vs. Heurística](./docs/figures/pitwall_ui_demo.gif)
+
+```bash
+# 1. Treinar o agente Double-DQN (2.000 episódios, seed=42)
+python scripts/train_dqn.py
+
+# 2. Treinar o agente PPO-Clip + GAE (2.000 episódios, seed=42)
+python scripts/train_ppo.py
+
+# 3. Executar o benchmark dos 4 competidores (20 seeds) e gerar as 2 figuras em 300 DPI
+python scripts/compare_agents.py
+
+# 4. Iniciar a interface interativa Pit Wall em Pygame (3 competidores simultâneos, 60 FPS)
+python scripts/run_pitwall_ui.py --seed 42 --speed 2.0
+
+# 5. Validação automatizada (headless)
+python scripts/run_pitwall_ui.py --headless-check
+```
+
+**Controles interativos na UI:** `[SPACE]` Play/Pause · `[→]` Avançar 1 Volta · `[1/2/3/4]` Velocidade (`1x`, `2x`, `4x`, `8x`) · `[R]` Reiniciar · `[S]` Alternar Seed (`42..61`).
+
+---
+
+## 6. Entregas dos Desafios
+
+Projeto desenvolvido ao longo da disciplina de Inteligência Artificial (GBC063 — UFU).
+
+- **Desafio 1 (29/10/2026):** Definição do problema e modelagem formal do Processo de Decisão de Markov — Ambiente, Estado Markoviano, Espaço de Ações e Função de Recompensa ([Slides PPTX](./docs/Desafio%201%20-%20RaceStrategy-v0%20(MDP).pptx) | [PDF](./docs/Desafio%201%20-%20RaceStrategy-v0%20(MDP).pdf)).
+- **Desafio 2 (07/11/2026):** Implementação do ambiente Gymnasium (`RaceStrategy-v0`), treinamento do agente **Deep Q-Network (DQN)** em PyTorch e análise gráfica comparativa de convergência e telemetria ([Slides PPTX](./docs/Desafio%202%20-%20Resultados%20DQN%20(RaceStrategy-v0).pptx) | [PDF](./docs/Desafio%202%20-%20Resultados%20DQN%20(RaceStrategy-v0).pdf)).
+- **Etapa Final:** Implementação do agente **PPO (Clip + GAE)**, benchmark comparativo direto (**PPO vs. Double-DQN vs. Heurística vs. Aleatório**) e dashboard ao vivo **Pit Wall UI** em Pygame.
+
+---
+
+## 7. Referências Bibliográficas
 
 1. **Sutton, R. S., & Barto, A. G. (2018).** *Reinforcement Learning: An Introduction* (2nd ed.). MIT Press. — Fundamentação teórica de Processos de Decisão de Markov finitos (Cap. 3), Propriedade de Markov e formulação de funções de recompensa orientadas a objetivos.
 2. **Puterman, M. L. (2014).** *Markov Decision Processes: Discrete Stochastic Dynamic Programming*. John Wiley & Sons. — Formalização matemática de controle ótimo sequencial estocástico em horizonte finito.
-3. **Heilmeier, A., Graf, M., & Lienkamp, M. (2018).** *A Race Simulation for Strategy Decisions in Circuit Motorsports*. 21st IEEE International Conference on Intelligent Transportation Systems (ITSC), pp. 2986–2993. — Modelagem física do tempo de volta ($T_{\mathrm{lap}}$) decomposto entre tempo base, sensibilidade linear à massa de combustível ($\lambda_{\mathrm{fuel}} \approx 0.033\;\mathrm{s/kg}$), degradação por composto de pneu e perda fixa de *pit lane* ($T_{\mathrm{pit}}$).
-4. **Pacejka, H. B. (2012).** *Tire and Vehicle Dynamics* (3rd ed.). Butterworth-Heinemann. — Dinâmica termomecânica de pneus e comportamento não-linear de perda de aderência após o limiar crítico de desgaste (*Tire Cliff*).
-5. **Fédération Internationale de l'Automobile — FIA (2026).** *FIA Formula One World Championship — Sporting Regulations*. — Regulamento desportivo referente à obrigatoriedade de utilização de pelo menos dois compostos distintos de pneus de pista seca durante a corrida (`unique_compounds_used` $\ge 2$).
+3. **Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017).** *Proximal Policy Optimization Algorithms*. arXiv preprint arXiv:1707.06347. — Formulação do objetivo substituto clipado (PPO-Clip) e otimização Actor-Critic em múltiplas épocas.
+4. **Schulman, J., Moritz, P., Levine, S., Jordan, M., & Abbeel, P. (2016).** *High-Dimensional Continuous Control Using Generalized Advantage Estimation*. International Conference on Learning Representations (ICLR). — Estimativa de vantagem $\mathrm{GAE}(\gamma, \lambda)$ para redução de variância com controle explícito de viés.
+5. **Van Hasselt, H., Guez, A., & Silver, D. (2016).** *Deep Reinforcement Learning with Double Q-Learning*. Proceedings of the AAAI Conference on Artificial Intelligence, 30(1). — Desacoplamento entre seleção e avaliação de ações para mitigação do viés de superestimação em Q-Learning.
+6. **Heilmeier, A., Graf, M., & Lienkamp, M. (2018).** *A Race Simulation for Strategy Decisions in Circuit Motorsports*. 21st IEEE International Conference on Intelligent Transportation Systems (ITSC), pp. 2986–2993. — Modelagem física do tempo de volta ($T_{\mathrm{lap}}$) decomposto entre tempo base, sensibilidade linear à massa de combustível ($\lambda_{\mathrm{fuel}} \approx 0.033\;\mathrm{s/kg}$), degradação por composto de pneu e perda fixa de *pit lane* ($T_{\mathrm{pit}}$).
+7. **Pacejka, H. B. (2012).** *Tire and Vehicle Dynamics* (3rd ed.). Butterworth-Heinemann. — Dinâmica termomecânica de pneus e comportamento não-linear de perda de aderência após o limiar crítico de desgaste (*Tire Cliff*).
+8. **Fédération Internationale de l'Automobile — FIA (2026).** *FIA Formula One World Championship — Sporting Regulations*. — Regulamento desportivo referente à obrigatoriedade de utilização de pelo menos dois compostos distintos de pneus de pista seca durante a corrida (`unique_compounds_used` $\ge 2$).
