@@ -128,7 +128,7 @@ Para resolver o MDP `RaceStrategy-v0` sem conhecimento explícito das equações
 | `target_update_tau` ($\tau$) | $0.005$ | Atualização suave (*soft update*) contínua da *Target Network*. |
 | `epsilon` ($\epsilon$) | $1.0 \to 0.02$ | Decaimento linear em $1.400$ episódios (total de $2.000$ episódios de treino). |
 
-- **Tempo de Execução do Pipeline (CPU):** Executado em CPU (`PyTorch 2.15.0+cpu`), o treinamento completo de $2.000$ episódios em [`scripts/train_dqn.py`](./scripts/train_dqn.py) — incluindo `warmup_steps = 640`, $2$ atualizações de gradiente por volta e avaliações determinísticas em $20$ seeds a cada $25$ episódios a partir do episódio $400$ — leva cerca de **4 minutos**: **`242.57 s`** para treino e avaliação (`240.7 s` no loop de episódios; `115.3 s` até o episódio $1.000$) e **`1.33 s`** para geração das figuras em $300\;\mathrm{DPI}$, totalizando **`243.90 s`**.
+- **Tempo de Execução do Pipeline (CPU):** Executado em CPU (`AMD Ryzen 7 5700X`, `PyTorch 2.14.1+cu130`, `device="cpu"`), o treinamento de $2.000$ episódios em [`scripts/train_dqn.py`](./scripts/train_dqn.py) — com `warmup_steps = 640` e $2$ atualizações de gradiente por volta ($195.548$ atualizações em $98.414$ passos) — leva **`282.56 s`** de treino puro (**`141.28 ms/ep`**), ou **`290.79 s`** no pipeline completo incluindo as $65$ baterias periódicas de validação determinística em $20$ seeds, com inferência final de **`4.96 ms`** por corrida de $50$ voltas.
 
 ---
 
@@ -187,6 +187,19 @@ $$
 ![Comparação de Curvas de Aprendizado Double-DQN vs. PPO-Clip + GAE](docs/figures/ppo_vs_dqn_learning_curves.png)
 
 ![Comparação de Telemetria em Corrida Double-DQN vs. PPO-Clip + GAE vs. Heurística](docs/figures/ppo_vs_dqn_telemetry_comparison.png)
+
+#### Eficiência Computacional — Treinamento ($2.000$ Episódios) e Inferência no Mesmo Hardware
+
+Medição isolada com `time.perf_counter()` sob condições idênticas em **CPU (`AMD Ryzen 7 5700X 8-Core`, `8 threads`, `PyTorch 2.14.1+cu130`, `device="cpu"`)**:
+
+| Algoritmo | Dispositivo | Treino Puro ($2.000$ ep.) | Custo Puro ($\mathrm{ms/ep}$) | Pipeline Completo (`train_*.py`) | Passos de Gradiente | Inferência ($1$ Corrida de $50$ Voltas) |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Double-DQN** | CPU (`Ryzen 7 5700X`) | $282.56\;\mathrm{s}$ | $141.28\;\mathrm{ms}$ | $290.79\;\mathrm{s}$ ($145.39\;\mathrm{ms/ep}$) | $195.548$ (`batch=64`) | **$4.96 \pm 0.10\;\mathrm{ms}$** ($\approx 0.10\;\mathrm{ms/volta}$) |
+| **PPO-Clip + GAE** | CPU (`Ryzen 7 5700X`) | **$49.09\;\mathrm{s}$** | **$24.55\;\mathrm{ms}$** | **$88.27\;\mathrm{s}$** ($44.13\;\mathrm{ms/ep}$) | **$5.000$** (`batch=200`) | $14.80 \pm 0.25\;\mathrm{ms}$ ($\approx 0.30\;\mathrm{ms/volta}$) |
+
+- **Aceleração de $5.76\times$ no Treinamento On-Policy:** O **PPO** conclui os $2.000$ episódios de treino puro em **`49.09 s`** contra **`282.56 s`** do **Double-DQN** (**$5.76\times$ mais rápido**; **$3.29\times$** no pipeline completo com validações periódicas de checkpoint nas $20$ seeds), pois consolida transições em lotes de `rollout_steps = 2000` e executa apenas **$5.000$** atualizações vetorizadas (`50` *rollouts* $\times$ `10` épocas $\times$ `10` minibatches de `200`), frente às **$195.548$** atualizações passo a passo (`updates_per_step = 2` por volta) do Double-DQN.
+- **Inferência em Tempo Real ($< 15\;\mathrm{ms}$ por Corrida):** A partir dos checkpoints salvos em [`models/`](./models/), simular uma corrida completa de $50$ voltas demanda **`4.96 ms`** no Double-DQN e **`14.80 ms`** em `PPOAgent.select_action()` — este último avalia simultaneamente **Actor + Critic** e instancia `Categorical(logits)` para extrair $V(s)$ e entropia; executando apenas o `argmax` direto da rede **Actor**, o custo cai para **`4.79 ms`**, viabilizando pré-computação instantânea na interface gráfica a $60\;\mathrm{FPS}$.
+- **Execução em CPU vs. GPU (`CUDA`):** Embora o ambiente disponha de GPU (`NVIDIA GeForce RTX 5060 Ti`), os pipelines fixam `device="cpu"` por padrão: para arquiteturas MLP compactas (`7 -> 128 -> 128 -> 6`) acopladas a interações sequenciais unitárias (`batch = 1` a cada volta), a CPU evita a sobrecarga de transferência *Host-to-Device* via PCIe e de despacho de *kernels* CUDA por passo, garantindo reprodutibilidade determinística exata.
 
 ---
 
