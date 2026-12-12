@@ -1,252 +1,175 @@
-# PitWall RL — Otimização de Estratégia de Corrida via MDP (`RaceStrategy-v0`)
+# PitWall RL v2 — Real-Time Stochastic F1 Race Strategy (`RaceStrategy-v1`)
 
-[![MDP Specification](https://img.shields.io/badge/MDP-RaceStrategy--v0-blue.svg)](#2-modelagem-como-processo-de-decisão-de-markov-mdp)
-[![State Space](https://img.shields.io/badge/State%20Space-%E2%84%9D%E2%81%B7%20Continuous-teal.svg)](#21-espaço-de-estados)
-[![Action Space](https://img.shields.io/badge/Action%20Space-Discrete(6)-orange.svg)](#22-espaço-de-ações-e-dinâmica-física)
-[![RL Agents](https://img.shields.io/badge/Agents-Double--DQN%20%7C%20PPO--Clip-emerald.svg)](#5-etapa-final--agente-ppo-clip--gae-comparação-ppo-vs-double-dqn-e-ui-pit-wall)
+[![Environment](https://img.shields.io/badge/Gymnasium-RaceStrategy--v1-E10600.svg)](#3-racestrategy-v1--stochastic-interlagos-mdp)
+[![State Space](https://img.shields.io/badge/State%20Space-%E2%84%9D%C2%B9%C2%B3%20Normalized-0EA5E9.svg)](#31-observation-space-13-normalized-features)
+[![Action Space](https://img.shields.io/badge/Action%20Space-Discrete(8)%20S%7CM%7CH%7CI%7CW-F59E0B.svg)](#32-action-space--stochastic-f1-physics)
+[![RL Agents](https://img.shields.io/badge/Agents-PPO--Clip%20%2B%20GAE%20%7C%20Double--DQN-00E5A8.svg)](#2-50-seed-unseen-stochastic-benchmark)
+[![Broadcast UI](https://img.shields.io/badge/Broadcast%20UI-1080p%2060%20FPS-8B5CF6.svg)](#4-quickstart--commands)
+[![Tests](https://img.shields.io/badge/pytest-88%20passed-22C55E.svg)](#4-quickstart--commands)
 
-Especificação conceitual e formulação matemática do ambiente **`RaceStrategy-v0`**, que modela o problema de tomada de decisão estratégica de box (*Pit Wall Race Strategy*) em corridas de circuito fechado (Fórmula 1 / Endurance) como um **Processo de Decisão de Markov (MDP)**.
+**PitWall RL v2** trains deep reinforcement learning agents (**PPO-Clip + GAE** and **Double-DQN**) to act as real-time Formula 1 Pit Wall strategists across 50-lap Grands Prix at **Autódromo de Interlagos** under **Dynamic Markovian Weather**, **Safety Cars (`SC` / `VSC`)**, **Traffic / Dirty Air**, and **FIA Sporting Regulations**.
 
----
+Where static 1-stop/2-stop schedules collapse in mixed weather and forecast-blind reactive rules fall for brief dry lulls, the trained RL policies exploit a noisy 5-lap weather radar, cheap Safety Car pit windows (`11.0s` vs. `22.0s`), and undercut/overcut traffic windows — saving **`+60.1s` per race** over a weather- and SC-aware **`ReactiveHeuristicBot`** across 50 unseen stochastic seeds.
 
-## 1. Visão Geral do Problema
+![PitWall RL v2 — Safety Car Cheap Pit Window at Interlagos (Seed 20043)](docs/figures/pitwall_v1_sc_window.png)
 
-Em corridas de alta performance com horizonte fixo de $N_{\mathrm{total}} = 50$ voltas, minimizar o tempo total de prova não equivale a exigir velocidade máxima em todas as voltas. O engenheiro de estratégia enfrenta um problema de decisão sequencial sob incerteza governado por quatro fatores acoplados:
+![PitWall RL v2 — 1-Lap Anticipatory Rain Undercut via 5-Lap Forecast Radar (Seed 20003)](docs/figures/pitwall_v1_rain_undercut.png)
 
-1. **Ritmo de Pilotagem vs. Degradação Não-Linear (*Tire Cliff*):** Forçar o ritmo reduz o tempo da volta imediata, mas acelera o desgaste térmico e estrutural da borracha, precipitando o pneu para uma zona de perda severa de aderência.
-2. **Dinâmica de Massa por Consumo de Combustível:** A queima contínua de combustível reduz o peso do carro ao longo da prova ($\approx 0.033\;\mathrm{s/kg}$), alterando progressivamente o tempo de volta e interagindo com o estado dos pneus.
-3. **Custo Fixo de *Pit Stop* vs. Ganho de Composto Novo:** Uma parada nos boxes impõe uma perda fixa de tempo de travessia e troca ($T_{\mathrm{pit}} = 22.0\;\mathrm{s}$), exigindo que o ritmo superior dos pneus novos compense esse investimento nas voltas seguintes.
-4. **Restrição Regulatória Desportiva (Regra FIA):** É obrigatório utilizar ao menos **dois compostos de pneus distintos** durante a corrida, sob pena de desclassificação (**DSQ**) ao final da prova.
-
----
-
-## 2. Modelagem como Processo de Decisão de Markov (MDP)
-
-O problema é formulado como um MDP episódico finito definido pela 5-tupla $\mathcal{M} = \langle \mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma \rangle$, onde cada passo de decisão discreto $t \in \{0, 1, \dots, 49\}$ corresponde a uma volta completa no circuito e $\gamma \in [0.95, 0.99]$ é o fator de desconto temporal.
-
-### 2.1. Espaço de Estados
-
-Ao início de cada volta $t$, o estado do sistema $s_t \in \mathcal{S} \subset \mathbb{R}^7$ é representado por um vetor contínuo de 7 dimensões:
-
-$$
-s_t = \begin{bmatrix} p_{\mathrm{lap}} & w_{\mathrm{tire}} & c_{\mathrm{tire}} & r_{\mathrm{fuel}} & n_{\mathrm{pits}} & \Delta T_{\mathrm{last}} & n_{\mathrm{comp}} \end{bmatrix}^{\top} \in \mathbb{R}^7
-$$
-
-| Dimensão | Símbolo | Variável de Estado | Domínio $[\min, \max]$ | Descrição Física e Regulatória |
-|:---:|:---:|:---|:---:|:---|
-| $s_t[0]$ | $p_{\mathrm{lap}}$ | `lap_progress` | $[0.0, 1.0]$ | Fração completada da corrida ($t / N_{\mathrm{total}}$, com $N_{\mathrm{total}} = 50$). |
-| $s_t[1]$ | $w_{\mathrm{tire}}$ | `tire_wear` | $[0.0, 1.0]$ | Desgaste acumulado do pneu atual ($0.0 =$ novo; $1.0 =$ furo/estouro). |
-| $s_t[2]$ | $c_{\mathrm{tire}}$ | `tire_compound` | $\{0.0, 1.0, 2.0\}$ | Composto montado no veículo ($0.0$: *Soft*, $1.0$: *Medium*, $2.0$: *Hard*). |
-| $s_t[3]$ | $r_{\mathrm{fuel}}$ | `fuel_ratio` | $[0.0, 1.0]$ | Fração de combustível remanescente no tanque ($m_{\mathrm{fuel}, t} / 100.0\;\mathrm{kg}$). |
-| $s_t[4]$ | $n_{\mathrm{pits}}$ | `pit_stops_count` | $[0.0, 10.0]$ | Quantidade acumulada de paradas de box realizadas até a volta $t$. |
-| $s_t[5]$ | $\Delta T_{\mathrm{last}}$ | `last_lap_delta` | $[-10.0, 150.0]$ | Diferencial de tempo da última volta em relação à base ($T_{\mathrm{lap}, t-1} - 90.0\;\mathrm{s}$). |
-| $s_t[6]$ | $n_{\mathrm{comp}}$ | `unique_compounds_used` | $[1.0, 3.0]$ | Número de compostos distintos utilizados desde a largada. |
+> **60 FPS 1080p H.264 Broadcast Demo Clips:**
+> - [`docs/videos/pitwall_v1_seed20003.mp4`](docs/videos/pitwall_v1_seed20003.mp4) — *Seed 20003 (`+142.9s` PPO win):* 1-lap anticipatory rain undercut + holding `INTER` through a false-dry lull before a `0.77` downpour.
+> - [`docs/videos/pitwall_v1_seed20043.mp4`](docs/videos/pitwall_v1_seed20043.mp4) — *Seed 20043 (`+42.4s` PPO win):* Forecast rain undercut + Lap 45 cheap **`11.0s` Safety Car** pit stop onto fresh `INTER`.
 
 ---
 
-### 2.2. Espaço de Ações e Dinâmica Física
+## 1. Emergent F1 Pit Wall Behaviors
 
-A cada volta, o agente escolhe uma ação discreta $a_t \in \mathcal{A} = \{0, 1, 2, 3, 4, 5\}$ ($\mathcal{A} = \mathrm{Discrete}(6)$), dividida entre 3 modos de ritmo em pista e 3 chamadas de parada nos boxes:
+All three competitors (**PPO-Clip + GAE**, **Double-DQN**, and **`ReactiveHeuristicBot`**) race synchronously under **Common Random Numbers** — facing the exact same weather trajectory, forecast noise, and Safety Car incidents on every seed:
 
-| Ação ($a_t$) | Identificador | Categoria | Delta de Ritmo ($\Delta T_{\mathrm{pace}}$) | Fator de Desgaste ($\alpha_{\mathrm{wear}}$) | Fator de Combustível ($\beta_{\mathrm{fuel}}$) | Efeito Operacional |
-|:---:|:---|:---:|:---:|:---:|:---:|:---|
-| `0` | `PUSH` | Ritmo em Pista | $-0.90\;\mathrm{s}$ | $1.55\times$ | $1.18\times$ | Permanece na pista em ritmo de ataque |
-| `1` | `BALANCED` | Ritmo em Pista | $0.00\;\mathrm{s}$ | $1.00\times$ | $1.00\times$ | Permanece na pista em ritmo nominal |
-| `2` | `CONSERVE` | Ritmo em Pista | $+0.90\;\mathrm{s}$ | $0.70\times$ | $0.90\times$ | Permanece na pista poupando pneus e combustível |
-| `3` | `PIT_SOFT` | Parada de Box | $0.00\;\mathrm{s}$ *(in-lap)* | $w_{t+1} \leftarrow 0.0$ | $1.00\times$ | Perda de $+22.0\;\mathrm{s}$ no box; instala pneu **Soft** ($0$) |
-| `4` | `PIT_MEDIUM` | Parada de Box | $0.00\;\mathrm{s}$ *(in-lap)* | $w_{t+1} \leftarrow 0.0$ | $1.00\times$ | Perda de $+22.0\;\mathrm{s}$ no box; instala pneu **Medium** ($1$) |
-| `5` | `PIT_HARD` | Parada de Box | $0.00\;\mathrm{s}$ *(in-lap)* | $w_{t+1} \leftarrow 0.0$ | $1.00\times$ | Perda de $+22.0\;\mathrm{s}$ no box; instala pneu **Hard** ($2$) |
-
-O tempo de volta $T_{\mathrm{lap}, t}$ é governado pela equação física:
-
-$$
-T_{\mathrm{lap}, t} = T_{\mathrm{base}} + \Delta T_{\mathrm{comp}} + \Delta T_{\mathrm{pace}} + \lambda_{\mathrm{fuel}} \cdot m_{\mathrm{fuel}, t} + T_{\mathrm{tire}}(w_t) + \mathbb{I}_{\mathrm{pit}} \cdot T_{\mathrm{pit}} + \mathbb{I}_{\mathrm{puncture}} \cdot T_{\mathrm{puncture}} + \epsilon_{\mathrm{lap}}
-$$
-
-Onde $T_{\mathrm{base}} = 90.0\;\mathrm{s}$, $\lambda_{\mathrm{fuel}} = 0.033\;\mathrm{s/kg}$, $T_{\mathrm{pit}} = 22.0\;\mathrm{s}$, $T_{\mathrm{puncture}} = 60.0\;\mathrm{s}$ (se $w_t \ge 1.0$) e $\epsilon_{\mathrm{lap}} \sim \mathcal{N}(0, 0.15^2)$.
-
-#### Conceito Matemático do *Tire Cliff* ($\gamma = 3.5$)
-
-A perda de tempo por desgaste do pneu $T_{\mathrm{tire}}(w_t)$ combina um regime linear moderado com uma transição super-polinomial abrupta após o limiar crítico $w_{\mathrm{cliff}}$ (*Tire Cliff*), modelada com expoente **$\gamma = 3.5$**:
-
-$$
-T_{\mathrm{tire}}(w_t) = c_{\mathrm{linear}} \cdot w_t + c_{\mathrm{cliff}} \cdot \left(\max\left(0, \; \frac{w_t - w_{\mathrm{cliff}}}{1.0 - w_{\mathrm{cliff}}}\right)\right)^{\gamma}, \quad \gamma = 3.5
-$$
-
-| Composto | Índice | Delta Base ($\Delta T_{\mathrm{comp}}$) | Taxa de Desgaste ($\Delta w_0$) | Limiar do *Cliff* ($w_{\mathrm{cliff}}$) | Penalidade Linear ($c_{\mathrm{linear}}$) | Penalidade Máx. *Cliff* ($c_{\mathrm{cliff}}$) | Expoente ($\gamma$) |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Soft (Macio)** | `0.0` | $-1.20\;\mathrm{s}$ | $0.035$ / volta | $0.65$ ($65\%$) | $1.80\;\mathrm{s}$ | $8.50\;\mathrm{s}$ | $3.5$ |
-| **Medium (Médio)** | `1.0` | $0.00\;\mathrm{s}$ | $0.022$ / volta | $0.72$ ($72\%$) | $1.40\;\mathrm{s}$ | $7.50\;\mathrm{s}$ | $3.5$ |
-| **Hard (Duro)** | `2.0` | $+1.00\;\mathrm{s}$ | $0.014$ / volta | $0.80$ ($80\%$) | $1.10\;\mathrm{s}$ | $6.50\;\mathrm{s}$ | $3.5$ |
+- **Anticipatory Rain Undercut (`seed = 20003`, Lap 13):** While the track is still `0%` dry (`SLICK ZONE`), PPO reads the rising `forecast_5lap` radar (`29% -> 49%`) and boxes one lap early for green `INTER` tires (`-11.8s` temporary deficit). When rain hits on Lap 14 (`26%` wetness), `ReactiveHeuristicBot` gets caught on slicks and loses `24.2s` in a single lap, vaulting PPO to a **`+12.4s` lead**.
+- **Rejecting the "False-Dry Trap" (`seed = 20003`, Laps 31–42):** When track wetness briefly dips to `14%` between storm cells, the forecast-blind `ReactiveHeuristicBot` switches to `MEDIUM` slicks — right before a `77%` Interlagos downpour forces it into 6 total stops. PPO reads the incoming rain forecast, fits fresh `INTER` tires on Lap 31, crosses over early to `SOFT` on Lap 45, and wins by **`+142.9s`**.
+- **Cheap Safety Car Pit Window (`seed = 20043`, Lap 45):** When a late Safety Car deploys (cutting pit-lane time loss from **`22.0s` to `11.0s`**) as rain returns, PPO times a cheap `11.0s` stop onto fresh `INTER` tires on Lap 45 right before the green-flag restart to win by **`+42.4s`**.
+- **Dry Attack into Tropical Deluge (`seed = 20016`, Laps 1–50):** Both RL agents run high-pace `SOFT` stints in the dry opening half, anticipate the Lap 33 storm onset onto `INTER`, and escalate to blue **`FULL WET`** tires as wetness peaks at `97.3%` (`+67.1s` PPO / `+72.2s` Double-DQN ahead of Heuristic).
 
 ---
 
-### 2.3. Função de Recompensa
+## 2. 50-Seed Unseen Stochastic Benchmark
 
-Para alinhar a maximização do retorno acumulado à **minimização do tempo total de corrida**, a recompensa imediata $\mathcal{R}_t$ é definida como:
+Strict seed hygiene separates **Training** (`>= 42,000,000`), **Validation** (`10,000..10,063`), and **Unseen Test Evaluation** (`20,000..20,049`). Full per-seed logs and highlight timelines live in [`results/v1/benchmark.md`](results/v1/benchmark.md) and [`results/v1/highlight_seeds.json`](results/v1/highlight_seeds.json).
 
-$$
-\mathcal{R}_t = -\left(T_{\mathrm{lap}, t} - 90.0\right) - 50.0 \cdot \mathbb{I}_{\mathrm{puncture}} + \mathbb{I}_{\mathrm{finish}} \cdot \begin{cases} +20.0, & \text{se } n_{\mathrm{comp}} \ge 2 \\ -100.0, & \text{se } n_{\mathrm{comp}} < 2 \end{cases}
-$$
+### Overall Performance (`50 Unseen Seeds: 20000..20049`)
 
-- **Penalidade/Ganho de Tempo por Volta (`-(T_lap - 90.0)`):** Recompensa densa que compara o tempo da volta atual com o tempo de referência de $90.0\;\mathrm{s}$.
-- **Falha Crítica por Estouro de Pneu (`-50.0` DNF):** Caso `tire_wear` ($w_{\mathrm{tire}}$) atinja $w_t \ge 1.0$, ocorre furo de pneu ($+60.0\;\mathrm{s}$ na volta), aplicando penalidade imediata de **$-50.0$** e encerrando o episódio por abandono (**DNF**).
-- **Bônus e Penalidade da Regra FIA (`+20.0` / `-100.0` DSQ):** Ao completar a volta 50 sem estouro de pneu ($\mathbb{I}_{\mathrm{finish}} = 1$), o agente recebe **$+20.0$** se utilizou ao menos 2 compostos distintos ($n_{\mathrm{comp}} \ge 2$), ou sofre penalidade severa de **$-100.0$** por desclassificação desportiva (**DSQ**) caso tenha utilizado apenas 1 composto ($n_{\mathrm{comp}} < 2$).
+| Policy | Paradigm | Mean Return | Mean Race Time (s) | Time Saved vs. Heuristic (s) | DNF (%) | FIA Compliance (%) | Mean Pits |
+|:---|:---:|---:|---:|---:|---:|---:|---:|
+| **PPO-Clip + GAE** | On-Policy Actor-Critic | **-248.2** | **4,765.9** | **+60.1 s** | **2.0%** | **98.0%** | 3.26 |
+| **Double-DQN** | Off-Policy Value-Based | **-259.1** | **4,776.9** | **+49.1 s** | **2.0%** | **98.0%** | 2.68 |
+| **ReactiveHeuristicBot** | Weather + SC Rule Baseline | -307.6 | 4,826.0 | — | 2.0% | 98.0% | 2.12 |
+| **Random** | Uniform Stochastic | -1,051.3 | 5,635.6 | -860.6 s | 28.0% | 72.0% | 27.16 |
 
----
+> Across all 50 unseen races, **PPO-Clip + GAE** saves **`+60.1s`** over `ReactiveHeuristicBot` and **`+11.0s`** over **Double-DQN**, winning every race regime:
 
-## 3. Fundamentação e Propriedade de Markov
+### Regime Breakdown
 
-Um estado $s_t$ satisfaz a **Propriedade de Markov** quando resume toda a informação relevante do passado, garantindo:
-
-$$
-\mathbb{P}(s_{t+1}, r_t \mid s_t, a_t) = \mathbb{P}(s_{t+1}, r_t \mid s_0, a_0, s_1, a_1, \dots, s_t, a_t)
-$$
-
-O vetor de estado $\mathcal{S} \in \mathbb{R}^7$ garante rigorosamente a Propriedade de Markov em dois níveis:
-
-1. **Markovianidade Física:** O tempo da volta seguinte e a evolução do desgaste e do combustível dependem unicamente das grandezas físicas instantâneas presentes em $s_t$ (`tire_wear`, `tire_compound` e `fuel_ratio`). O caminho histórico pelo qual o pneu atingiu o nível de desgaste $w_t$ não altera sua resposta mecânica futura.
-2. **Markovianidade Regulatória (Regra FIA):** Como a validade da estratégia ao final da prova (`lap_progress` $= 1.0$) exige que ao menos dois compostos diferentes tenham sido utilizados durante a corrida, a inclusão da variável `unique_compounds_used` ($n_{\mathrm{comp}}$) no estado elimina qualquer dependência do histórico de ações passadas $\{a_0, \dots, a_{t-1}\}$.
+| Race Regime | Seeds | PPO Time (s) | Double-DQN Time (s) | Heuristic Time (s) | PPO Saved vs. Heuristic | DDQN Saved vs. Heuristic | RL FIA (%) |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| **Dry Green** | 9 | **4,590.7** | 4,598.1 | 4,650.7 | **+60.0 s** | +52.6 s | 100.0% |
+| **Safety Car (Dry)** | 10 | **4,703.7** | 4,708.1 | 4,759.7 | **+56.0 s** | +51.7 s | 100.0% |
+| **Wet / Mixed Weather** | 31 | **4,839.2** | 4,853.6 | 4,900.7 | **+61.5 s** | +47.2 s | 96.8% |
+| **Wet + SC/VSC Overlap** *(subset)* | 18 | **4,905.6** | 4,914.7 | 4,959.4 | **+53.7 s** | +44.7 s | 100.0% |
 
 ---
 
-## 4. Desafio 2 — Solução via Deep Q-Network (DQN)
+## 3. `RaceStrategy-v1` — Stochastic Interlagos MDP
 
-Para resolver o MDP `RaceStrategy-v0` sem conhecimento explícito das equações diferenciais de desgaste e consumo, foi implementado um agente **Double Deep Q-Network (Double-DQN)** em PyTorch ([`src/agents/dqn_agent.py`](./src/agents/dqn_agent.py)) treinado e avaliado através do pipeline [`scripts/train_dqn.py`](./scripts/train_dqn.py).
+Implemented in [`src/envs/race_strategy_env_v1.py`](src/envs/race_strategy_env_v1.py) (with declarative parameters in [`src/envs/race_v1_config.py`](src/envs/race_v1_config.py) and pure physics/schedule generators in [`src/envs/race_v1_dynamics.py`](src/envs/race_v1_dynamics.py)).
 
-### 4.1. Arquitetura e Estabilidade Numérica
+### 3.1. Observation Space (`13` Normalized Continuous Features)
 
-1. **Aproximador Funcional (`QNetwork`):** Rede MLP com normalização de escala por dimensão de estado e arquitetura `Linear(7, 128) -> ReLU -> Linear(128, 128) -> ReLU -> Linear(128, 6)`.
-2. **Alvo Double-DQN e Atualização Polyak:** Desacopla a seleção da ação ótima $a^* = \arg\max_a Q_{\theta}(s_{t+1}, a)$ de sua avaliação $Q_{\theta^-}(s_{t+1}, a^*)$ na rede-alvo, atualizada suavemente a cada passo via *Polyak Averaging* ($\tau = 0.005$).
-3. **Huber Loss e *Gradient Clipping*:** Utiliza `nn.SmoothL1Loss()` combinada com corte de norma de gradiente (`max_norm = 1.0`) para evitar explosão de gradientes diante das recompensas terminais esparsas ($-100.0$ por DSQ da FIA e $-50.0$ por estouro de pneu).
+| Idx | Feature | Bounds | Physical & Strategic Meaning |
+|---:|:---|:---:|:---|
+| `0` | `lap_progress` | `[0, 1]` | `current_lap / 50` |
+| `1` | `tire_wear` | `[0, 1]` | Accumulated degradation (`0.0 = fresh`, `1.0 = puncture DNF`) |
+| `2` | `compound_code` | `[0, 1]` | `{SOFT, MEDIUM, HARD, INTER, WET} -> {0.0, 0.25, 0.50, 0.75, 1.0}` |
+| `3` | `fuel_ratio` | `[0, 1]` | Remaining fuel mass ratio (`fuel_kg / 100.0`, `0.033 s/kg` mass penalty) |
+| `4` | `pit_stops` | `[0, 1]` | Normalized pit count `min(1.0, pit_stops / 5.0)` |
+| `5` | `last_lap_delta` | `[-1, 1]` | `clip((last_lap_time - 90.0) / 60.0, -1, 1)` |
+| `6` | `fia_rule_satisfied` | `{0, 1}` | `1.0` once `>= 2` dry compounds used **or** waived by fitting `INTER`/`WET` |
+| `7` | `track_wetness` | `[0, 1]` | Instantaneous Interlagos surface water level |
+| `8` | `forecast_5lap` | `[0, 1]` | Noisy 5-lap lookahead of mean upcoming wetness ($\sigma = 0.08$) |
+| `9` | `is_vsc` | `{0, 1}` | `1.0` when Virtual Safety Car is active (`14.0s` pit loss) |
+| `10` | `is_sc` | `{0, 1}` | `1.0` when full Safety Car is active (`11.0s` pit loss) |
+| `11` | `traffic` | `[0, 1]` | Dirty-air / car-ahead density (`> 0.5` adds up to `+0.8s/lap` & `+18%` wear) |
+| `12` | `neutral_laps_left` | `[0, 1]` | Remaining neutralization laps `/ 4.0` |
 
-| Hiperparâmetro | Valor | Justificativa Técnica no Domínio `RaceStrategy-v0` |
-|:---|:---:|:---|
-| `gamma` ($\gamma$) | $0.99$ | Propaga o bônus/penalidade da Regra FIA na volta 50 até a janela de *pit stop* (voltas 20–36). |
-| `lr` ($\alpha$) | $10^{-3}$ | Taxa de aprendizado do otimizador Adam para convergência estável dos valores $Q(s,a)$. |
-| `batch_size` | $64$ | Amostragem uniforme sobre o `ReplayBuffer` vetorizado em NumPy ($50.000$ transições). |
-| `target_update_tau` ($\tau$) | $0.005$ | Atualização suave (*soft update*) contínua da *Target Network*. |
-| `epsilon` ($\epsilon$) | $1.0 \to 0.02$ | Decaimento linear em $1.400$ episódios (total de $2.000$ episódios de treino). |
+### 3.2. Action Space & Stochastic F1 Physics
 
-- **Tempo de Execução do Pipeline (CPU):** Executado em CPU (`AMD Ryzen 7 5700X`, `PyTorch 2.14.1+cu130`, `device="cpu"`), o treinamento de $2.000$ episódios em [`scripts/train_dqn.py`](./scripts/train_dqn.py) — com `warmup_steps = 640` e $2$ atualizações de gradiente por volta ($195.548$ atualizações em $98.414$ passos) — leva **`282.56 s`** de treino puro (**`141.28 ms/ep`**), ou **`290.79 s`** no pipeline completo incluindo as $65$ baterias periódicas de validação determinística em $20$ seeds, com inferência final de **`4.96 ms`** por corrida de $50$ voltas.
-
----
-
-### 4.2. Resultados Comparativos (20 Seeds de Avaliação, $\epsilon = 0.0$)
-
-| Política Avaliada | Retorno Médio ($G_t$) | Tempo Total de Corrida ($\mathrm{s}$) | Nº de Pit Stops | Conformidade FIA ($\ge 2$ comp.) | Taxa de DNF |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| **Agente Aleatório (Random)** | $-588.14 \pm 96.78$ | $5108.14 \pm 96.78\;\mathrm{s}$ | $23.80$ | $100.0\%$ | $0.0\%$ |
-| **Heurística Especialista (1-Stop M$\to$H)** | $-127.96 \pm 0.99$ | $4647.96 \pm 0.99\;\mathrm{s}$ | $1.00$ | $100.0\%$ | $0.0\%$ |
-| **Agente DQN Treinado (2-Stop M$\to$S$\to$S)** | **$-57.40 \pm 0.87$** | **$4577.40 \pm 0.87\;\mathrm{s}$** | **$2.00$** | **$100.0\%$** | **$0.0\%$** |
-
-Na corrida de referência (`seed = 42`), o **Agente DQN Treinado** alcança retorno de **$-55.91$** (tempo total de **$4575.91\;\mathrm{s}$**), superando a **Heurística Especialista** (retorno de **$-127.34$**, tempo de **$4647.34\;\mathrm{s}$**) com uma economia líquida de **$71.43\;\mathrm{s}$**.
-
----
-
-### 4.3. Curvas de Convergência e Telemetria da Estratégia Aprendida
-
-![Curvas de Treinamento e Convergência do DQN](docs/figures/dqn_training_curves.png)
-
-![Perfil de Telemetria da Estratégia Aprendida pelo DQN](docs/figures/dqn_race_telemetry_profile.png)
-
-- **Convergência em 3 Estágios:** Eliminação de estouros de pneu (0% DNF até o ep. 350), fixação da regra obrigatória de compostos da FIA (100% de conformidade a partir do ep. 800) e estabilização em `-57.40` de retorno médio.
-- **Estratégia Descoberta (`2-Stop Medium -> Soft -> Soft`):** O agente descobriu autonomamente que realizar duas paradas para calçar pneus macios (`SOFT`, `-1.20 s/volta`) em ritmo de ataque (`PUSH`, `-0.90 s/volta`) supera a estratégia conservadora de parada única com pneu duro (`HARD`, `+1.00 s/volta`).
-- **Janelas de Box no *Tire Cliff*:** Na corrida de referência (`seed = 42`), o agente realiza paradas nas voltas **21** (`76.5%` de desgaste) e **36** (`87.5%` de desgaste), economizando **71.43 s** em relação à heurística especialista.
+- **8 Discrete Actions (`Discrete(8)`):** `0: PUSH`, `1: BALANCED`, `2: CONSERVE`, `3: PIT_SOFT` (Red), `4: PIT_MEDIUM` (Yellow), `5: PIT_HARD` (White), `6: PIT_INTER` (Green), `7: PIT_WET` (Blue).
+- **Compound-to-Wetness Crossovers:**
+  - **Slicks (`S`, `M`, `H`):** Optimal for `wetness <= 0.20`; steep `+70 s/unit` pace cliff and spin/crash DNF hazard above `0.25`.
+  - **Intermediate (`I`):** Optimal in `0.20 <= wetness <= 0.65`; overheats up to `6x` wear rate on bone-dry tarmac (`< 0.10`).
+  - **Full Wet (`W`):** Optimal and zero spin risk for `wetness >= 0.65`; heavy drag penalty and rapid wear on dry/damp asphalt.
+- **Real FIA Wet-Race Regulation:** Mandatory 2-dry-compound requirement in dry races (`-100.0` DSQ penalty if violated; `+20.0` legal finish bonus), automatically **waived** whenever `INTER` or `WET` tires are used.
+- **Safety Car (`SC`) & Virtual Safety Car (`VSC`):** Incident probability scales with track wetness; pit-lane loss drops from **`22.0s` (`GREEN`)** to **`14.0s` (`VSC`)** and **`11.0s` (`SC`)** while lap times are neutralized and tire/fuel burn drop.
 
 ---
 
-## 5. Etapa Final — Agente PPO (Clip + GAE), Comparação PPO vs. Double-DQN e UI Pit Wall
+## 4. Quickstart & Commands
 
-Para contrastar métodos baseados em valor (*Off-Policy Value-Based*) com métodos diretos de gradiente de política (*On-Policy Actor-Critic*) sob o mesmo orçamento amostral de $2.000$ episódios ($\approx 100.000$ passos no ambiente), foi implementado o agente **Proximal Policy Optimization com Generalized Advantage Estimation (PPO-Clip + GAE)** em [`src/agents/ppo_agent.py`](./src/agents/ppo_agent.py), acompanhado do benchmark comparativo [`scripts/compare_agents.py`](./scripts/compare_agents.py) e da interface interativa **Pit Wall UI** em Pygame ([`src/ui/`](./src/ui/)).
-
-### 5.1. Arquitetura Actor-Critic e Estabilidade On-Policy
-
-1. **Redes Desacopladas (`ActorCriticNetwork`):** Compartilha os mesmos *buffers* de normalização acoplados ao grafo (`state_offset` e `state_scale`) de `QNetwork`, mas separa completamente as camadas ocultas do **Actor** (`7 -> 128 -> 128 -> 6`, `Tanh`) e do **Critic** (`7 -> 128 -> 128 -> 1`, `Tanh`) com inicialização ortogonal, eliminando interferência de gradientes diante das penalidades terminais ($-100.0$ FIA DSQ e $-50.0$ DNF).
-2. **Estimativa Generalizada de Vantagem — $\mathrm{GAE}(\gamma = 0.99, \lambda = 0.95)$:** Calculada de forma vetorizada no `RolloutBuffer` pré-alocado em NumPy (`rollout_steps = 2000`, equivalente a $40$ corridas completas por atualização):
-
-$$
-\delta_t = r_t + \gamma V_{\phi}(s_{t+1})(1 - d_t) - V_{\phi}(s_t), \qquad \hat{A}_t = \sum_{l=0}^{T-t-1} (\gamma \lambda)^l (1 - d_{t}) \cdots (1 - d_{t+l-1}) \delta_{t+l}
-$$
-
-3. **Objetivo Substituto Clipado (PPO-Clip) e Escala do Critic:** Atualização em `ppo_epochs = 10` épocas com minibatches de tamanho `200`, razão de probabilidade restrita a $[1 - \epsilon, 1 + \epsilon]$ ($\epsilon = 0.2$), função perda `SmoothL1Loss` escalada (`value_scale = 10.0`) para estabilizar retornos na faixa $[-600, +20]$, decaimento linear da taxa de aprendizado ($3\times 10^{-4} \to 10^{-5}$) e decaimento do bônus de entropia ($0.015 \to 0.001$).
-
----
-
-### 5.2. Benchmark Comparativo Direto — 4 Competidores (20 Seeds: `42..61`, Modo Determinístico `argmax`)
-
-| Competidor | Paradigma RL | Retorno Médio ($G_t$) | Tempo Total de Corrida ($\mathrm{s}$) | Nº de Pit Stops | Sequência de Stints | Conformidade FIA | Taxa de DNF |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Double-DQN** | *Off-Policy* (Valor, Alvo Desacoplado) | **$-57.40 \pm 0.87$** | **$4577.40 \pm 0.87\;\mathrm{s}$** | **$2.00$** | `M -> S -> S` | **$100.0\%$** | **$0.0\%$** |
-| **PPO-Clip + GAE** | *On-Policy* (Actor-Critic) | **$-58.04 \pm 0.95$** | **$4578.04 \pm 0.95\;\mathrm{s}$** | **$2.00$** | `M -> S -> S` | **$100.0\%$** | **$0.0\%$** |
-| **Heurística Especialista** | Regra Fixa (1-Stop) | $-127.96 \pm 0.99$ | $4647.96 \pm 0.99\;\mathrm{s}$ | $1.00$ | `M -> H` | $100.0\%$ | $0.0\%$ |
-| **Agente Aleatório** | Estocástico Uniforme | $-588.14 \pm 96.78$ | $5108.14 \pm 96.78\;\mathrm{s}$ | $23.80$ | Aleatório | $100.0\%$ | $0.0\%$ |
-
-- **Corrida de Referência (`seed = 42`):** Ambos os agentes de RL convergem autonomamente para a macro-estratégia **`2-Stop M -> S -> S` em ritmo `PUSH`**, protagonizando um duelo estratégico entre **Undercut** e **Overcut** separados por apenas **`0.86 s`**: o **Double-DQN** para nas voltas **`[21, 36]`** ($4575.91\;\mathrm{s}$, $-71.43\;\mathrm{s}$ vs. Heurística) e o **PPO-Clip + GAE** estende os stints para as voltas **`[22, 37]`** ($4576.77\;\mathrm{s}$, $-70.57\;\mathrm{s}$ vs. Heurística).
-
-![Comparação de Curvas de Aprendizado Double-DQN vs. PPO-Clip + GAE](docs/figures/ppo_vs_dqn_learning_curves.png)
-
-![Comparação de Telemetria em Corrida Double-DQN vs. PPO-Clip + GAE vs. Heurística](docs/figures/ppo_vs_dqn_telemetry_comparison.png)
-
-#### Eficiência Computacional — Treinamento ($2.000$ Episódios) e Inferência no Mesmo Hardware
-
-Medição isolada com `time.perf_counter()` sob condições idênticas em **CPU (`AMD Ryzen 7 5700X 8-Core`, `8 threads`, `PyTorch 2.14.1+cu130`, `device="cpu"`)**:
-
-| Algoritmo | Dispositivo | Treino Puro ($2.000$ ep.) | Custo Puro ($\mathrm{ms/ep}$) | Pipeline Completo (`train_*.py`) | Passos de Gradiente | Inferência ($1$ Corrida de $50$ Voltas) |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Double-DQN** | CPU (`Ryzen 7 5700X`) | $282.56\;\mathrm{s}$ | $141.28\;\mathrm{ms}$ | $290.79\;\mathrm{s}$ ($145.39\;\mathrm{ms/ep}$) | $195.548$ (`batch=64`) | **$4.96 \pm 0.10\;\mathrm{ms}$** ($\approx 0.10\;\mathrm{ms/volta}$) |
-| **PPO-Clip + GAE** | CPU (`Ryzen 7 5700X`) | **$49.09\;\mathrm{s}$** | **$24.55\;\mathrm{ms}$** | **$88.27\;\mathrm{s}$** ($44.13\;\mathrm{ms/ep}$) | **$5.000$** (`batch=200`) | $14.80 \pm 0.25\;\mathrm{ms}$ ($\approx 0.30\;\mathrm{ms/volta}$) |
-
-- **Aceleração de $5.76\times$ no Treinamento On-Policy:** O **PPO** conclui os $2.000$ episódios de treino puro em **`49.09 s`** contra **`282.56 s`** do **Double-DQN** (**$5.76\times$ mais rápido**; **$3.29\times$** no pipeline completo com validações periódicas de checkpoint nas $20$ seeds), pois consolida transições em lotes de `rollout_steps = 2000` e executa apenas **$5.000$** atualizações vetorizadas (`50` *rollouts* $\times$ `10` épocas $\times$ `10` minibatches de `200`), frente às **$195.548$** atualizações passo a passo (`updates_per_step = 2` por volta) do Double-DQN.
-- **Inferência em Tempo Real ($< 15\;\mathrm{ms}$ por Corrida):** A partir dos checkpoints salvos em [`models/`](./models/), simular uma corrida completa de $50$ voltas demanda **`4.96 ms`** no Double-DQN e **`14.80 ms`** em `PPOAgent.select_action()` — este último avalia simultaneamente **Actor + Critic** e instancia `Categorical(logits)` para extrair $V(s)$ e entropia; executando apenas o `argmax` direto da rede **Actor**, o custo cai para **`4.79 ms`**, viabilizando pré-computação instantânea na interface gráfica a $60\;\mathrm{FPS}$.
-- **Execução em CPU vs. GPU (`CUDA`):** Embora o ambiente disponha de GPU (`NVIDIA GeForce RTX 5060 Ti`), os pipelines fixam `device="cpu"` por padrão: para arquiteturas MLP compactas (`7 -> 128 -> 128 -> 6`) acopladas a interações sequenciais unitárias (`batch = 1` a cada volta), a CPU evita a sobrecarga de transferência *Host-to-Device* via PCIe e de despacho de *kernels* CUDA por passo, garantindo reprodutibilidade determinística exata.
-
----
-
-### 5.3. Interface Gráfica Pit Wall Ao Vivo (`Pygame`) — 3 Competidores Simultâneos
-
-A interface de telemetria em tempo real ([`src/ui/pitwall_app.py`](./src/ui/pitwall_app.py) + motor desacoplado [`src/ui/race_playback.py`](./src/ui/race_playback.py)) renderiza simultaneamente **os 3 competidores em pista** — **PPO** (`#00D4AA`, `PPO`), **Double-DQN** (`#3B82F6`, `D-DQN`) e **Heurística** (`#F59E0B`, `HEU`) — no traçado do **Autódromo de Interlagos**, com interpolação contínua baseada no tempo físico de volta, tabela *Live Timing* (`P1..P3`), 3 barras de saúde dos pneus com linha de *Tire Cliff* por composto e **Raio-X das Políticas em 3 sub-painéis lado a lado** ($\pi_\theta(a \mid s) + V(s)$ do PPO, $Q(s,a) + \max Q$ do Double-DQN e a condição determinística ativa `V1-24` / `V==25` / `V26-44` / `V>=45` da Heurística).
-
-![Demonstração Ao Vivo da UI Pit Wall — PPO vs. Double-DQN vs. Heurística](./docs/figures/pitwall_ui_demo.gif)
+### Setup
 
 ```bash
-# 1. Treinar o agente Double-DQN (2.000 episódios, seed=42)
-python scripts/train_dqn.py
-
-# 2. Treinar o agente PPO-Clip + GAE (2.000 episódios, seed=42)
-python scripts/train_ppo.py
-
-# 3. Executar o benchmark dos 4 competidores (20 seeds) e gerar as 2 figuras em 300 DPI
-python scripts/compare_agents.py
-
-# 4. Iniciar a interface interativa Pit Wall em Pygame (3 competidores simultâneos, 60 FPS)
-python scripts/run_pitwall_ui.py --seed 42 --speed 2.0
-
-# 5. Validação automatizada (headless)
-python scripts/run_pitwall_ui.py --headless-check
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
-**Controles interativos na UI:** `[SPACE]` Play/Pause · `[→]` Avançar 1 Volta · `[1/2/3/4]` Velocidade (`1x`, `2x`, `4x`, `8x`) · `[R]` Reiniciar · `[S]` Alternar Seed (`42..61`).
+### Launch the Live 1080p F1 Broadcast Pit Wall (`RaceStrategy-v1`)
+
+```bash
+# Default highlight seed 20003 (+142.9s forecast rain undercut & false-dry masterclass)
+python scripts/run_pitwall_v1.py
+
+# Seed 20043 (tight thriller featuring the Lap 45 cheap 11.0s Safety Car pit stop)
+python scripts/run_pitwall_v1.py --seed 20043 --speed 2.0
+```
+
+**Live Interactive Controls:** `[SPACE]` Pause/Resume · `[→]` +1 Lap · `[1–4]` Speed (`1x`, `2x`, `4x`, `8x`) · `[S]` Cycle Highlight Seeds (`20003` → `20043` → `20016`) · `[F]` Toggle 5-Lap Forecast Radar · `[R]` Restart.
+
+### Benchmark, Retrain, Export 60 FPS MP4s & Run Tests
+
+```bash
+# Evaluate PPO, Double-DQN, ReactiveHeuristicBot, and Random across 50 unseen seeds
+python scripts/benchmark_v1.py
+
+# Export clean broadcast-mode 1080p 60 FPS H.264 MP4 clips + 1080p PNG screenshots
+python scripts/record_pitwall_v1_video.py --phase2-bundle
+
+# Retrain vectorized PPO-Clip + GAE and Double-DQN from scratch
+python scripts/train_ppo_v1.py --episodes 30000 --seed 42
+python scripts/train_dqn_v1.py --episodes 12000 --seed 42
+
+# Run the complete v0 + v1 + UI test suite (88 tests)
+pytest -q
+```
+
+### Repository Structure
+
+```text
+pitwall-rl/
+├── checkpoints/                 # Trained RaceStrategy-v1 weights (v1_ppo.pt, v1_ddqn.pt)
+├── docs/
+│   ├── figures/                 # 1080p v2 broadcast PNGs + 300 DPI v0 academic plots
+│   └── videos/                  # 60 FPS 1080p H.264 MP4 showcase clips (20003 & 20043)
+├── models/                      # Preserved v1.0-academic RaceStrategy-v0 weights
+├── results/v1/                  # 50-seed unseen benchmark tables & highlight seed logs
+├── scripts/                     # CLI entry points (run_pitwall_v1, record_pitwall_v1_video, benchmark_v1, train_*_v1)
+├── src/
+│   ├── agents/                  # PPOAgentV1, DQNAgentV1, ReactiveHeuristicBot (+ v0 agents)
+│   ├── envs/                    # RaceStrategy-v1 (config, dynamics, env) + untouched RaceStrategy-v0
+│   ├── evaluation/              # Common-random-numbers race runner, regime classifier, highlight scorer
+│   ├── training/                # Lock-step vectorized environment runner & disjoint seed ranges
+│   └── ui/                      # 1920x1080 60 FPS F1 Broadcast UI (pitwall_v1_ui, interlagos_renderer_v1, race_playback_v1)
+└── tests/                       # 88 unit, determinism, Markov, checkpoint & headless UI tests
+```
 
 ---
 
-## 6. Entregas dos Desafios
+## 5. Academic Baseline (`v1.0-academic` — `RaceStrategy-v0`)
 
-Projeto desenvolvido ao longo da disciplina de Inteligência Artificial (GBC063 — UFU).
+This project originated as a 3-stage academic benchmark for **Artificial Intelligence (GBC063 — UFU)**. The exact original deterministic benchmark (`RaceStrategy-v0`, $\mathcal{S} \subset \mathbb{R}^7$, $\mathcal{A} = \mathrm{Discrete}(6)$ dry compounds only) is permanently preserved under the annotated Git tag **`v1.0-academic`** and remains 100% runnable and tested alongside `v1`:
 
-- **Desafio 1 (29/10/2026):** Definição do problema e modelagem formal do Processo de Decisão de Markov — Ambiente, Estado Markoviano, Espaço de Ações e Função de Recompensa ([Slides PPTX](./docs/Desafio%201%20-%20RaceStrategy-v0%20(MDP).pptx) | [PDF](./docs/Desafio%201%20-%20RaceStrategy-v0%20(MDP).pdf)).
-- **Desafio 2 (07/11/2026):** Implementação do ambiente Gymnasium (`RaceStrategy-v0`), treinamento do agente **Deep Q-Network (DQN)** em PyTorch e análise gráfica comparativa de convergência e telemetria ([Slides PPTX](./docs/Desafio%202%20-%20Resultados%20DQN%20(RaceStrategy-v0).pptx) | [PDF](./docs/Desafio%202%20-%20Resultados%20DQN%20(RaceStrategy-v0).pdf)).
-- **Etapa Final:** Implementação do agente **PPO (Clip + GAE)**, benchmark comparativo direto (**PPO vs. Double-DQN vs. Heurística vs. Aleatório**) e dashboard ao vivo **Pit Wall UI** em Pygame.
+- **Reproduce or checkout the academic release:** `git checkout v1.0-academic` (or run `python scripts/compare_agents.py` and `python scripts/run_pitwall_ui.py` directly on `main` — all `v0` environments, [`models/`](models/) checkpoints, figures in [`docs/`](docs/), and `v0` tests are kept intact).
+- **Academic `RaceStrategy-v0` Summary (`20` evaluation seeds `42..61`):** Both **Double-DQN** (`-57.40`, `4,577.40s`) and **PPO-Clip + GAE** (`-58.04`, `4,578.04s`) independently discovered an aggressive **`2-Stop M -> S -> S`** strategy at `100%` FIA compliance and `0%` DNF, beating the deterministic 1-stop `M -> H` baseline (`4,647.96s`) by **`~70.5s`**.
+
+![Academic Baseline v0 — PPO vs. Double-DQN Learning Curves](docs/figures/ppo_vs_dqn_learning_curves.png)
 
 ---
 
-## 7. Referências Bibliográficas
+## 6. References
 
-1. **Sutton, R. S., & Barto, A. G. (2018).** *Reinforcement Learning: An Introduction* (2nd ed.). MIT Press. — Fundamentação teórica de Processos de Decisão de Markov finitos (Cap. 3), Propriedade de Markov e formulação de funções de recompensa orientadas a objetivos.
-2. **Puterman, M. L. (2014).** *Markov Decision Processes: Discrete Stochastic Dynamic Programming*. John Wiley & Sons. — Formalização matemática de controle ótimo sequencial estocástico em horizonte finito.
-3. **Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017).** *Proximal Policy Optimization Algorithms*. arXiv preprint arXiv:1707.06347. — Formulação do objetivo substituto clipado (PPO-Clip) e otimização Actor-Critic em múltiplas épocas.
-4. **Schulman, J., Moritz, P., Levine, S., Jordan, M., & Abbeel, P. (2016).** *High-Dimensional Continuous Control Using Generalized Advantage Estimation*. International Conference on Learning Representations (ICLR). — Estimativa de vantagem $\mathrm{GAE}(\gamma, \lambda)$ para redução de variância com controle explícito de viés.
-5. **Van Hasselt, H., Guez, A., & Silver, D. (2016).** *Deep Reinforcement Learning with Double Q-Learning*. Proceedings of the AAAI Conference on Artificial Intelligence, 30(1). — Desacoplamento entre seleção e avaliação de ações para mitigação do viés de superestimação em Q-Learning.
-6. **Heilmeier, A., Graf, M., & Lienkamp, M. (2018).** *A Race Simulation for Strategy Decisions in Circuit Motorsports*. 21st IEEE International Conference on Intelligent Transportation Systems (ITSC), pp. 2986–2993. — Modelagem física do tempo de volta ($T_{\mathrm{lap}}$) decomposto entre tempo base, sensibilidade linear à massa de combustível ($\lambda_{\mathrm{fuel}} \approx 0.033\;\mathrm{s/kg}$), degradação por composto de pneu e perda fixa de *pit lane* ($T_{\mathrm{pit}}$).
-7. **Pacejka, H. B. (2012).** *Tire and Vehicle Dynamics* (3rd ed.). Butterworth-Heinemann. — Dinâmica termomecânica de pneus e comportamento não-linear de perda de aderência após o limiar crítico de desgaste (*Tire Cliff*).
-8. **Fédération Internationale de l'Automobile — FIA (2026).** *FIA Formula One World Championship — Sporting Regulations*. — Regulamento desportivo referente à obrigatoriedade de utilização de pelo menos dois compostos distintos de pneus de pista seca durante a corrida (`unique_compounds_used` $\ge 2$).
+1. **Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017).** *Proximal Policy Optimization Algorithms*. arXiv:1707.06347.
+2. **Schulman, J., Moritz, P., Levine, S., Jordan, M., & Abbeel, P. (2016).** *High-Dimensional Continuous Control Using Generalized Advantage Estimation*. ICLR.
+3. **Van Hasselt, H., Guez, A., & Silver, D. (2016).** *Deep Reinforcement Learning with Double Q-Learning*. AAAI.
+4. **Sutton, R. S., & Barto, A. G. (2018).** *Reinforcement Learning: An Introduction* (2nd ed.). MIT Press.
+5. **Heilmeier, A., Graf, M., & Lienkamp, M. (2018).** *A Race Simulation for Strategy Decisions in Circuit Motorsports*. 21st IEEE ITSC, pp. 2986–2993.
+6. **Fédération Internationale de l'Automobile (FIA).** *Formula One Sporting Regulations* — Dry-weather two-compound requirement and wet-weather (`INTER` / `WET`) exemption.
