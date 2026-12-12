@@ -20,11 +20,13 @@ REGIME_LABELS = {
     REGIME_SC: "Safety Car (dry)",
     REGIME_WET: "Wet / Mixed",
 }
-POLICY_ORDER = ("ppo", "ddqn", "heuristic", "random")
+POLICY_ORDER = ("ppo", "ddqn", "forecast", "heuristic", "dry_fixed", "random")
 POLICY_LABELS = {
     "ppo": "PPO-Clip + GAE",
     "ddqn": "Double-DQN",
     "heuristic": "ReactiveHeuristicBot",
+    "forecast": "ForecastAwareHeuristicBot",
+    "dry_fixed": "Dry fixed three-stop",
     "random": "Random",
 }
 
@@ -36,6 +38,32 @@ def subset_seeds(
     return [r.seed for r in ref if regime == "overall" or r.regime == regime]
 
 
+def paired_deltas(
+    policy: list[RaceResult], reference: list[RaceResult]
+) -> list[tuple[int, float]]:
+    """Seed-paired seconds saved, restricted to joint finishers."""
+    by_seed = {race.seed: race for race in reference if not race.dnf}
+    return [
+        (race.seed, by_seed[race.seed].race_time - race.race_time)
+        for race in policy
+        if not race.dnf and race.seed in by_seed
+    ]
+
+
+def paired_summary(pairs: list[tuple[int, float]]) -> dict[str, Any]:
+    if not pairs:
+        return {"n": 0, "wins": 0, "mean": None, "iqr": None, "ci95": None}
+    deltas = np.array([delta for _, delta in pairs])
+    samples = np.random.default_rng(42).choice(deltas, (20_000, len(deltas))).mean(axis=1)
+    return {
+        "n": len(deltas),
+        "wins": int(np.count_nonzero(deltas > 0)),
+        "mean": float(deltas.mean()),
+        "iqr": np.percentile(deltas, [25, 75]).tolist(),
+        "ci95": np.percentile(samples, [2.5, 97.5]).tolist(),
+    }
+
+
 def summarize_policy(
     policy_results: list[RaceResult],
     heuristic_results: list[RaceResult],
@@ -44,29 +72,27 @@ def summarize_policy(
     """Aggregate metrics of one policy on ``seeds`` (paired against the heuristic)."""
     by_seed = {r.seed: r for r in policy_results}
     h_by_seed = {r.seed: r for r in heuristic_results}
-    rows = [by_seed[s] for s in seeds]
+    rows = [by_seed[s] for s in seeds if s in by_seed]
     n = len(rows)
     if n == 0:
         return {"n": 0}
     finishers = [r for r in rows if not r.dnf]
-    paired = [
-        h_by_seed[r.seed].race_time - r.race_time
-        for r in rows
-        if not r.dnf and not h_by_seed[r.seed].dnf
-    ]
+    paired = paired_deltas(rows, heuristic_results)
+    n_compliant = sum(r.fia_ok for r in finishers)
     return {
         "n": n,
         "mean_return": float(np.mean([r.total_reward for r in rows])),
         "std_return": float(np.std([r.total_reward for r in rows])),
-        "mean_race_time": float(np.mean([r.race_time for r in finishers])) if finishers else float("nan"),
+        "mean_race_time": float(np.mean([r.race_time for r in finishers])) if finishers else None,
         "n_finishers": len(finishers),
-        "time_saved_vs_heuristic": float(np.mean(paired)) if paired else float("nan"),
+        "time_saved_vs_heuristic": float(np.mean([delta for _, delta in paired])) if paired else None,
         "n_paired": len(paired),
         "return_delta_vs_heuristic": float(
             np.mean([r.total_reward - h_by_seed[r.seed].total_reward for r in rows])
         ),
         "dnf_rate_pct": 100.0 * float(np.mean([r.dnf for r in rows])),
-        "fia_compliance_pct": 100.0 * float(np.mean([r.fia_ok for r in rows])),
+        "n_compliant_finishers": n_compliant,
+        "fia_compliance_pct": 100.0 * n_compliant / len(finishers) if finishers else None,
         "mean_pit_stops": float(np.mean([r.pit_stops for r in rows])),
     }
 
@@ -75,15 +101,21 @@ def build_benchmark_table(results: dict[str, list[RaceResult]]) -> dict[str, dic
     """regime -> policy -> metrics (regimes: overall, dry_green, safety_car, wet_mixed)."""
     table: dict[str, dict[str, dict[str, Any]]] = {}
     heur = results["heuristic"]
+    general = {name: rows for name, rows in results.items() if name != "dry_fixed"}
     for regime in ("overall", REGIME_DRY, REGIME_SC, REGIME_WET):
         seeds = subset_seeds(results, regime)
+        policies = results if regime == REGIME_DRY else general
         table[regime] = {
-            name: summarize_policy(res, heur, seeds) for name, res in results.items()
+            name: summarize_policy(res, heur, seeds) for name, res in policies.items()
         }
     # Overlap view: wet races that also had a Safety Car / VSC
     wet_sc = [r.seed for r in heur if r.regime == REGIME_WET and r.neutral_laps > 0]
-    table["wet_and_sc"] = {name: summarize_policy(res, heur, wet_sc) for name, res in results.items()}
+    table["wet_and_sc"] = {name: summarize_policy(res, heur, wet_sc) for name, res in general.items()}
     return table
+
+
+def format_metric(value: float | None, spec: str = ".1f") -> str:
+    return "—" if value is None else format(value, spec)
 
 
 def format_markdown_table(table: dict[str, dict[str, dict[str, Any]]], seeds_info: str = "") -> str:
@@ -94,7 +126,7 @@ def format_markdown_table(table: dict[str, dict[str, dict[str, Any]]], seeds_inf
         label = REGIME_LABELS.get(regime, "Wet/Mixed with SC/VSC (subset of Wet)")
         lines.append(f"**{label}** — {any_policy['n']} races {seeds_info}\n")
         lines.append(
-            "| Policy | Mean return | Mean race time (s) | Time saved vs Heuristic (s) | DNF % | FIA % | Pits |"
+            "| Policy | Mean return | Mean finish time (s) | DNF | FIA rule among finishers | Mean pits |"
         )
         lines.append("|:--|--:|--:|--:|--:|--:|--:|")
         for name in POLICY_ORDER:
@@ -103,10 +135,15 @@ def format_markdown_table(table: dict[str, dict[str, dict[str, Any]]], seeds_inf
             m = block[name]
             if m["n"] == 0:
                 continue
-            saved = "—" if name == "heuristic" else f"{m['time_saved_vs_heuristic']:+.1f}"
+            n_finished = m["n_finishers"]
+            dnf = f"{m['n'] - n_finished}/{m['n']} ({m['dnf_rate_pct']:.1f}%)"
+            compliance = (
+                f"{m['n_compliant_finishers']}/{n_finished} ({m['fia_compliance_pct']:.1f}%)"
+                if n_finished else "—"
+            )
             lines.append(
-                f"| {POLICY_LABELS[name]} | {m['mean_return']:.1f} | {m['mean_race_time']:.1f} | "
-                f"{saved} | {m['dnf_rate_pct']:.1f} | {m['fia_compliance_pct']:.1f} | "
+                f"| {POLICY_LABELS[name]} | {m['mean_return']:.1f} | {format_metric(m['mean_race_time'])} | "
+                f"{dnf} | {compliance} | "
                 f"{m['mean_pit_stops']:.2f} |"
             )
         lines.append("")

@@ -53,6 +53,30 @@ def dry_options(**extra):
     return opts
 
 
+def test_strict_fuel_retires_car_without_a_finish_or_tyre_credit() -> None:
+    config = RaceConfigV1(initial_fuel=1.0, enforce_fuel_budget=True, tyre_credit_after_lap=True)
+    env = RaceStrategyV1Env(config)
+    env.reset(seed=42, options=dry_options())
+    _, _, terminated, _, info = env.step(RaceActionV1.PUSH)
+    assert terminated and info["dnf_reason"] == "fuel_exhausted"
+    assert info["fuel_kg"] == 0.0
+    assert info["fuel_at_finish"] is None
+    assert info["tyre_used"] is None
+
+
+@pytest.mark.parametrize("strict", [False, True])
+def test_lap_50_pit_credit_respects_sensitivity_mode(strict: bool) -> None:
+    config = RaceConfigV1(tyre_credit_after_lap=strict)
+    env = RaceStrategyV1Env(config)
+    actions = [RaceActionV1.CONSERVE] * 49 + [RaceActionV1.PIT_INTER]
+    _, _, info = rollout(env, 42, actions, dry_options())
+    assert not info["is_dnf"]
+    assert info["tyre_used"] == "MEDIUM"
+    assert info["tyres_run"] == ["MEDIUM"]
+    assert info["valid_strategy"] is not strict
+    assert info["fuel_at_finish"] > 0.0
+
+
 # --------------------------------------------------------------------------- #
 # Registration / spaces
 # --------------------------------------------------------------------------- #

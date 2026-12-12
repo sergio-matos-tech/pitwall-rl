@@ -1,0 +1,581 @@
+{
+  "validation_seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019,
+    10020,
+    10021,
+    10022,
+    10023,
+    10024,
+    10025,
+    10026,
+    10027,
+    10028,
+    10029,
+    10030,
+    10031,
+    10032,
+    10033,
+    10034,
+    10035,
+    10036,
+    10037,
+    10038,
+    10039,
+    10040,
+    10041,
+    10042,
+    10043,
+    10044,
+    10045,
+    10046,
+    10047,
+    10048,
+    10049,
+    10050,
+    10051,
+    10052,
+    10053,
+    10054,
+    10055,
+    10056,
+    10057,
+    10058,
+    10059,
+    10060,
+    10061,
+    10062,
+    10063
+  ],
+  "objective": "Maximum mean simulator return over the fixed validation seeds",
+  "grid": {
+    "inter_entry": [
+      0.24,
+      0.32,
+      0.4
+    ],
+    "slick_exit": [
+      0.17,
+      0.23
+    ],
+    "wet_entry": [
+      0.6,
+      0.69
+    ],
+    "dry_stop_wear": [
+      0.66,
+      0.77
+    ],
+    "neutral_stop_wear": [
+      0.38,
+      0.53
+    ]
+  },
+  "selected": {
+    "inter_entry": 0.4,
+    "slick_exit": 0.17,
+    "wet_entry": 0.69,
+    "dry_stop_wear": 0.77,
+    "neutral_stop_wear": 0.53
+  },
+  "trials": [
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -168.87102459911853
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -168.87102459911853
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -168.96779557415726
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -168.96779557415726
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -171.30399317336986
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -171.30399317336986
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -171.4280152893919
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -171.4280152893919
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -172.26332801262464
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -172.26332801262464
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -172.36009898766338
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -172.36009898766338
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -174.6903883331901
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -174.6903883331901
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -174.81441044921218
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -174.81441044921218
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -175.04189158748773
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -175.04189158748773
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -175.16591370350977
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -175.16591370350977
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -177.4708571221031
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -177.4708571221031
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -178.00072168300736
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -178.00072168300736
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -178.42585667844537
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -178.42585667844537
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -178.54987879446742
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.77,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -178.54987879446742
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -179.33740189546333
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -179.33740189546333
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -179.84001531538425
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -179.84001531538425
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -180.8631605356092
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -180.8631605356092
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -181.39302509651344
+    },
+    {
+      "config": {
+        "inter_entry": 0.4,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -181.39302509651344
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -182.7237970552836
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -182.7237970552836
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -183.2264104752045
+    },
+    {
+      "config": {
+        "inter_entry": 0.32,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -183.2264104752045
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -183.39872409787054
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -183.39872409787054
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.17,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -183.90133751779143
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.23,
+        "wet_entry": 0.69,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -183.90133751779143
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -186.7826891888282
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.38
+      },
+      "mean_return": -186.7826891888282
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.17,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -187.28530260874908
+    },
+    {
+      "config": {
+        "inter_entry": 0.24,
+        "slick_exit": 0.23,
+        "wet_entry": 0.6,
+        "dry_stop_wear": 0.66,
+        "neutral_stop_wear": 0.53
+      },
+      "mean_return": -187.28530260874908
+    }
+  ]
+}

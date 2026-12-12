@@ -9,6 +9,7 @@ import numpy as np
 import numpy.typing as npt
 
 from src.agents.reactive_heuristic_v1 import ReactiveHeuristicBot
+from src.agents.forecast_heuristic_v1 import ForecastAwareHeuristicBot
 from src.envs.race_strategy_env_v1 import RaceStrategyV1Env
 from src.envs.race_v1_config import Climate, RaceActionV1, TrackStatus
 
@@ -36,8 +37,13 @@ class BotPolicy:
 
     name = "heuristic"
 
-    def __init__(self, bot: ReactiveHeuristicBot | None = None) -> None:
-        self.bot = bot or ReactiveHeuristicBot()
+    def __init__(
+        self,
+        bot: ReactiveHeuristicBot | ForecastAwareHeuristicBot | None = None,
+        name: str = "heuristic",
+    ) -> None:
+        self.bot = bot if bot is not None else ReactiveHeuristicBot()
+        self.name = name
 
     def reset(self, seed: int) -> None:
         self.bot.reset()
@@ -76,6 +82,19 @@ class RandomPolicy:
         return int(self._rng.integers(0, self.n_actions))
 
 
+class DryThreeStopPolicy:
+    """Fixed dry-green reference: M → S → S → S, push between stops."""
+
+    name = "dry_fixed"
+
+    def reset(self, seed: int) -> None:
+        return None
+
+    def act(self, obs: npt.NDArray[np.float32]) -> int:
+        lap = round(float(obs[0]) * 50) + 1
+        return RaceActionV1.PIT_SOFT if lap in (13, 26, 39) else RaceActionV1.PUSH
+
+
 @dataclass
 class RaceResult:
     """Full outcome and telemetry of one race for one policy."""
@@ -102,6 +121,8 @@ class RaceResult:
     dry_out_lap: int | None
     neutral_windows: list[tuple[int, int, str]]
     laps_log: list[dict[str, Any]] = field(default_factory=list)
+    fuel_at_finish: float | None = None
+    tyres_run: list[str] = field(default_factory=list)
 
 
 def classify_regime(wetness: npt.NDArray[np.float64], status: npt.NDArray[np.int64], n_laps: int) -> str:
@@ -195,6 +216,11 @@ def run_race(
                     "reward": float(reward),
                     "is_spin": bool(info["is_spin"]),
                     "pit_loss": float(info["pit_loss"]),
+                    "pace_mode": info["pace_mode"],
+                    "tyre_used": info["tyre_used"],
+                    "fuel_kg": info["fuel_kg"],
+                    "incident_draw": info["incident_draw"],
+                    "crash_threshold": info["crash_threshold"],
                     **pre,
                 }
             )
@@ -214,6 +240,8 @@ def run_race(
         pit_calls=pit_calls,
         stints="->".join(stints),
         laps_log=log,
+        fuel_at_finish=info["fuel_at_finish"],
+        tyres_run=info["tyres_run"],
         **ctx,
     )
 

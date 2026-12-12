@@ -1,47 +1,113 @@
+# PitWall RL v2.1 benchmark
+
+The 50 test seeds were held out from checkpoint selection and heuristic calibration. Policies share seeded weather, neutralizations and random draws. The forecast-aware baseline uses the same noisy five-lap wetness scalar and remaining neutralization laps as the learned policies. Its thresholds were selected by mean validation return over 64 validation seeds and frozen before evaluation (48 candidates). [Calibration record](forecast_calibration.json)
+
+The dry three-stop reference pushes between SOFT stops on laps 13, 26 and 39. It is a diagnostic for the dry-green regime and was examined during the earlier release audit.
+
+## PPO paired finish-time comparisons
+
+Positive seconds favour PPO. W/N counts strict PPO wins among joint finishers. IQR lists the 25th and 75th percentiles. The 95% percentile bootstrap resamples paired seed deltas (20,000 draws, RNG seed 42). It measures race-seed variation for these checkpoints.
+
+| Regime | Reference | Paired N | PPO wins/N | Mean saved (s) | IQR (s) | 95% CI (s) |
+|:--|:--|--:|--:|--:|:--|:--|
+| overall | ForecastAwareHeuristicBot | 49 | 22/49 | +1.9 | [-8.7, +11.5] | [-4.8, +9.4] |
+| overall | ReactiveHeuristicBot | 49 | 47/49 | +60.1 | [+42.0, +64.8] | [+50.9, +69.9] |
+| overall | Double-DQN | 49 | 37/49 | +11.0 | [+0.5, +29.7] | [+4.6, +17.5] |
+| dry_green | ForecastAwareHeuristicBot | 9 | 0/9 | -8.8 | [-7.8, -5.0] | [-14.0, -5.5] |
+| dry_green | ReactiveHeuristicBot | 9 | 9/9 | +60.0 | [+60.4, +64.3] | [+54.6, +63.4] |
+| dry_green | Double-DQN | 9 | 7/9 | +7.4 | [+0.5, +9.3] | [-3.7, +19.7] |
+| dry_green | Dry fixed three-stop | 9 | 2/9 | -4.0 | [-3.7, +0.0] | [-9.0, -0.8] |
+| safety_car | ForecastAwareHeuristicBot | 10 | 4/10 | -5.4 | [-13.8, +3.9] | [-10.9, -0.0] |
+| safety_car | ReactiveHeuristicBot | 10 | 10/10 | +56.0 | [+47.2, +63.0] | [+50.2, +61.8] |
+| safety_car | Double-DQN | 10 | 7/10 | +4.4 | [+0.4, +8.8] | [-1.3, +9.3] |
+| wet_mixed | ForecastAwareHeuristicBot | 30 | 18/30 | +7.5 | [-8.2, +15.0] | [-2.8, +18.8] |
+| wet_mixed | ReactiveHeuristicBot | 30 | 28/30 | +61.5 | [+32.1, +72.0] | [+46.8, +77.3] |
+| wet_mixed | Double-DQN | 30 | 23/30 | +14.3 | [+1.8, +34.6] | [+4.5, +23.7] |
+| wet_and_sc | ForecastAwareHeuristicBot | 18 | 8/18 | +1.8 | [-18.9, +12.2] | [-12.7, +19.2] |
+| wet_and_sc | ReactiveHeuristicBot | 18 | 16/18 | +53.7 | [+26.2, +64.7] | [+34.9, +74.3] |
+| wet_and_sc | Double-DQN | 18 | 12/18 | +9.0 | [-7.3, +31.0] | [-4.3, +21.8] |
+
+## By race regime
+
 **Overall (all seeds)** — 50 races (seeds 20000..20049)
 
-| Policy | Mean return | Mean race time (s) | Time saved vs Heuristic (s) | DNF % | FIA % | Pits |
+| Policy | Mean return | Mean finish time (s) | DNF | FIA rule among finishers | Mean pits |
 |:--|--:|--:|--:|--:|--:|--:|
-| PPO-Clip + GAE | -248.2 | 4765.9 | +60.1 | 2.0 | 98.0 | 3.26 |
-| Double-DQN | -259.1 | 4776.9 | +49.1 | 2.0 | 98.0 | 2.68 |
-| ReactiveHeuristicBot | -307.6 | 4826.0 | — | 2.0 | 98.0 | 2.12 |
-| Random | -1051.3 | 5635.6 | -860.6 | 28.0 | 72.0 | 27.16 |
+| PPO-Clip + GAE | -248.2 | 4765.9 | 1/50 (2.0%) | 49/49 (100.0%) | 3.26 |
+| Double-DQN | -259.1 | 4776.9 | 1/50 (2.0%) | 49/49 (100.0%) | 2.68 |
+| ForecastAwareHeuristicBot | -250.1 | 4767.8 | 1/50 (2.0%) | 49/49 (100.0%) | 2.86 |
+| ReactiveHeuristicBot | -307.6 | 4826.0 | 1/50 (2.0%) | 49/49 (100.0%) | 2.12 |
+| Random | -1051.3 | 5635.6 | 14/50 (28.0%) | 36/36 (100.0%) | 27.16 |
 
 **Dry Green** — 9 races (seeds 20000..20049)
 
-| Policy | Mean return | Mean race time (s) | Time saved vs Heuristic (s) | DNF % | FIA % | Pits |
+| Policy | Mean return | Mean finish time (s) | DNF | FIA rule among finishers | Mean pits |
 |:--|--:|--:|--:|--:|--:|--:|
-| PPO-Clip + GAE | -70.7 | 4590.7 | +60.0 | 0.0 | 100.0 | 3.11 |
-| Double-DQN | -78.1 | 4598.1 | +52.6 | 0.0 | 100.0 | 2.33 |
-| ReactiveHeuristicBot | -130.7 | 4650.7 | — | 0.0 | 100.0 | 1.00 |
-| Random | -992.5 | 5512.5 | -861.8 | 0.0 | 100.0 | 29.67 |
+| PPO-Clip + GAE | -70.7 | 4590.7 | 0/9 (0.0%) | 9/9 (100.0%) | 3.11 |
+| Double-DQN | -78.1 | 4598.1 | 0/9 (0.0%) | 9/9 (100.0%) | 2.33 |
+| ForecastAwareHeuristicBot | -62.0 | 4582.0 | 0/9 (0.0%) | 9/9 (100.0%) | 2.00 |
+| ReactiveHeuristicBot | -130.7 | 4650.7 | 0/9 (0.0%) | 9/9 (100.0%) | 1.00 |
+| Dry fixed three-stop | -66.7 | 4586.7 | 0/9 (0.0%) | 9/9 (100.0%) | 3.00 |
+| Random | -992.5 | 5512.5 | 0/9 (0.0%) | 9/9 (100.0%) | 29.67 |
 
 **Safety Car (dry)** — 10 races (seeds 20000..20049)
 
-| Policy | Mean return | Mean race time (s) | Time saved vs Heuristic (s) | DNF % | FIA % | Pits |
+| Policy | Mean return | Mean finish time (s) | DNF | FIA rule among finishers | Mean pits |
 |:--|--:|--:|--:|--:|--:|--:|
-| PPO-Clip + GAE | -183.7 | 4703.7 | +56.0 | 0.0 | 100.0 | 3.20 |
-| Double-DQN | -188.1 | 4708.1 | +51.7 | 0.0 | 100.0 | 2.20 |
-| ReactiveHeuristicBot | -239.7 | 4759.7 | — | 0.0 | 100.0 | 1.00 |
-| Random | -1077.3 | 5597.3 | -837.6 | 0.0 | 100.0 | 32.10 |
+| PPO-Clip + GAE | -183.7 | 4703.7 | 0/10 (0.0%) | 10/10 (100.0%) | 3.20 |
+| Double-DQN | -188.1 | 4708.1 | 0/10 (0.0%) | 10/10 (100.0%) | 2.20 |
+| ForecastAwareHeuristicBot | -178.3 | 4698.3 | 0/10 (0.0%) | 10/10 (100.0%) | 2.00 |
+| ReactiveHeuristicBot | -239.7 | 4759.7 | 0/10 (0.0%) | 10/10 (100.0%) | 1.00 |
+| Random | -1077.3 | 5597.3 | 0/10 (0.0%) | 10/10 (100.0%) | 32.10 |
 
 **Wet / Mixed** — 31 races (seeds 20000..20049)
 
-| Policy | Mean return | Mean race time (s) | Time saved vs Heuristic (s) | DNF % | FIA % | Pits |
+| Policy | Mean return | Mean finish time (s) | DNF | FIA rule among finishers | Mean pits |
 |:--|--:|--:|--:|--:|--:|--:|
-| PPO-Clip + GAE | -320.6 | 4839.2 | +61.5 | 3.2 | 96.8 | 3.32 |
-| Double-DQN | -334.5 | 4853.6 | +47.2 | 3.2 | 96.8 | 2.94 |
-| ReactiveHeuristicBot | -380.9 | 4900.7 | — | 3.2 | 96.8 | 2.81 |
-| Random | -1060.0 | 5723.2 | -873.5 | 45.2 | 54.8 | 24.84 |
+| PPO-Clip + GAE | -320.6 | 4839.2 | 1/31 (3.2%) | 30/30 (100.0%) | 3.32 |
+| Double-DQN | -334.5 | 4853.6 | 1/31 (3.2%) | 30/30 (100.0%) | 2.94 |
+| ForecastAwareHeuristicBot | -327.9 | 4846.8 | 1/31 (3.2%) | 30/30 (100.0%) | 3.39 |
+| ReactiveHeuristicBot | -380.9 | 4900.7 | 1/31 (3.2%) | 30/30 (100.0%) | 2.81 |
+| Random | -1060.0 | 5723.2 | 14/31 (45.2%) | 17/17 (100.0%) | 24.84 |
 
 **Wet/Mixed with SC/VSC (subset of Wet)** — 18 races (seeds 20000..20049)
 
-| Policy | Mean return | Mean race time (s) | Time saved vs Heuristic (s) | DNF % | FIA % | Pits |
+| Policy | Mean return | Mean finish time (s) | DNF | FIA rule among finishers | Mean pits |
 |:--|--:|--:|--:|--:|--:|--:|
-| PPO-Clip + GAE | -385.6 | 4905.6 | +53.7 | 0.0 | 100.0 | 3.56 |
-| Double-DQN | -394.7 | 4914.7 | +44.7 | 0.0 | 100.0 | 3.11 |
-| ReactiveHeuristicBot | -439.4 | 4959.4 | — | 0.0 | 100.0 | 3.11 |
-| Random | -1145.0 | 5785.5 | -891.2 | 38.9 | 61.1 | 26.44 |
+| PPO-Clip + GAE | -385.6 | 4905.6 | 0/18 (0.0%) | 18/18 (100.0%) | 3.56 |
+| Double-DQN | -394.7 | 4914.7 | 0/18 (0.0%) | 18/18 (100.0%) | 3.11 |
+| ForecastAwareHeuristicBot | -387.4 | 4907.4 | 0/18 (0.0%) | 18/18 (100.0%) | 3.44 |
+| ReactiveHeuristicBot | -439.4 | 4959.4 | 0/18 (0.0%) | 18/18 (100.0%) | 3.11 |
+| Random | -1145.0 | 5785.5 | 7/18 (38.9%) | 11/11 (100.0%) | 26.44 |
+
+
+## Seed 20036 failure replay
+
+The shared lap-2 incident draw was below the crash threshold for PPO, DDQN and the reactive heuristic. A pit call changes the compound after the timed lap, so a lap-2 WET call still evaluates lap-2 risk on INTER.
+
+| Policy | Lap | Action | Tyre on entry | Wetness | Incident draw | Crash threshold | Outcome |
+|:--|--:|:--|:--|--:|--:|--:|:--|
+| PPO-Clip + GAE | 2 | PUSH | INTER | 75.7% | 0.000072 | 0.024614 | crash |
+| Double-DQN | 2 | CONSERVE | INTER | 75.7% | 0.000072 | 0.013675 | crash |
+| ReactiveHeuristicBot | 2 | PIT_WET | INTER | 75.7% | 0.000072 | 0.018233 | crash |
+| ForecastAwareHeuristicBot | 2 | CONSERVE | INTER | 75.7% | 0.000072 | 0.013675 | crash |
+
+## Frozen-checkpoint sensitivity
+
+The main tables use v2.0 physics. The following replays use the same checkpoints and seeds with the listed switches. Fuel enforcement retires the car on the first attempted lap whose burn exceeds the remaining fuel. Post-lap tyre credit counts a compound after a completed lap on that compound. It also updates the rule flag in the policy observation.
+
+| Rules | Policy | DNF | FIA rule among finishers | Mean finish time (s) | Finishers at zero fuel |
+|:--|:--|:--|:--|--:|:--|
+| v2.0 baseline | PPO-Clip + GAE | 1/50 (crash: 1) | 49/49 | 4765.9 | 45/49 |
+| v2.0 baseline | Double-DQN | 1/50 (crash: 1) | 49/49 | 4776.9 | 21/49 |
+| Strict fuel | PPO-Clip + GAE | 46/50 (crash: 1, fuel_exhausted: 45) | 4/4 | 5071.7 | 0/4 |
+| Strict fuel | Double-DQN | 22/50 (crash: 1, fuel_exhausted: 21) | 28/28 | 4867.5 | 0/28 |
+| Post-lap tyre credit | PPO-Clip + GAE | 1/50 (crash: 1) | 49/49 | 4767.0 | 45/49 |
+| Post-lap tyre credit | Double-DQN | 1/50 (crash: 1) | 49/49 | 4776.4 | 22/49 |
+| Both | PPO-Clip + GAE | 46/50 (crash: 1, fuel_exhausted: 45) | 4/4 | 5071.7 | 0/4 |
+| Both | Double-DQN | 23/50 (crash: 1, fuel_exhausted: 22) | 27/27 | 4870.5 | 0/27 |
+
+Mean finish times in this table use each row’s finishers. The seed set can change across rows.
 
 ## Top highlight seeds (PPO vs ReactiveHeuristicBot)
 

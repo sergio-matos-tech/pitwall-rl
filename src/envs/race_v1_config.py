@@ -330,6 +330,11 @@ class RaceConfigV1:
     dnf_penalty_base: float = 100.0
     dnf_penalty_per_remaining_lap: float = 5.0
 
+    # Opt-in counterfactuals for checkpoint sensitivity. Released v2.0
+    # dynamics remain the default for training, replay and the main benchmark.
+    enforce_fuel_budget: bool = False
+    tyre_credit_after_lap: bool = False
+
     # Observation normalization constants
     pit_count_norm: float = 5.0
     lap_delta_norm: float = 60.0

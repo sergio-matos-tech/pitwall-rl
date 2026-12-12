@@ -100,6 +100,7 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
         self._last_lap_time = self.config.base_lap_time
         self._used_dry: set[int] = set()
         self._used_wet_weather = False
+        self._tyres_run: set[CompoundV1] = set()
         self._traffic = 0.5
         self._cum_time = 0.0
         self._dnf_reason: str | None = None
@@ -153,8 +154,9 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
         self._fuel = float(self.config.initial_fuel)
         self._pits = 0
         self._last_lap_time = float(self.config.base_lap_time)
-        self._used_dry = {int(start)} if start in DRY_COMPOUNDS else set()
-        self._used_wet_weather = start in WET_WEATHER_COMPOUNDS
+        self._used_dry = {int(start)} if start in DRY_COMPOUNDS and not self.config.tyre_credit_after_lap else set()
+        self._used_wet_weather = start in WET_WEATHER_COMPOUNDS and not self.config.tyre_credit_after_lap
+        self._tyres_run.clear()
         self._traffic = float(sched.traffic_initial)
         self._cum_time = 0.0
         self._dnf_reason = None
@@ -253,7 +255,9 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
         fuel_consumed = max(
             0.5, cfg.fuel_burn_base * pace_fuel_mult + float(sched.fuel_noise[t])
         )
-        self._fuel = max(0.0, self._fuel - fuel_consumed)
+        fuel_after = self._fuel - fuel_consumed
+        fuel_shortfall = cfg.enforce_fuel_budget and fuel_after < 0.0
+        self._fuel = max(0.0, fuel_after)
 
         # --- Spin / crash (compound-wetness mismatch) -------------------------
         risk = incident_risk(compound, wetness, cfg.wetness) * risk_pace_mult
@@ -286,15 +290,20 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
         self._last_lap_time = lap_time
         self._cum_time += lap_time
 
+        completed_lap = not (is_puncture or is_crash or fuel_shortfall)
+        tyre_used = compound.name if completed_lap else None
+        if completed_lap:
+            self._tyres_run.add(compound)
+            if cfg.tyre_credit_after_lap:
+                self._credit_compound(compound)
+
         if is_pit:
             new_compound = PIT_ACTION_TO_COMPOUND[act]
             self._compound = new_compound
             self._wear = 0.0
             self._pits += 1
-            if new_compound in DRY_COMPOUNDS:
-                self._used_dry.add(int(new_compound))
-            else:
-                self._used_wet_weather = True
+            if not cfg.tyre_credit_after_lap:
+                self._credit_compound(new_compound)
         else:
             wear_step = (
                 props.base_wear_rate
@@ -314,6 +323,8 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
             self._dnf_reason = "puncture"
         elif is_crash:
             self._dnf_reason = "crash"
+        elif fuel_shortfall:
+            self._dnf_reason = "fuel_exhausted"
         is_dnf = self._dnf_reason is not None
         terminated = bool(is_dnf or self._lap >= cfg.total_laps)
 
@@ -352,6 +363,10 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
                 "lap_wetness": wetness,
                 "lap_traffic": traffic,
                 "incident_risk": risk,
+                "incident_draw": u,
+                "crash_threshold": risk * cfg.wetness.crash_fraction,
+                "tyre_used": tyre_used,
+                "fuel_at_finish": self._fuel if terminated and not is_dnf else None,
             }
         )
         self._lap_history.append(
@@ -401,6 +416,12 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
             return True
         return self._used_wet_weather or len(self._used_dry) >= 2
 
+    def _credit_compound(self, compound: CompoundV1) -> None:
+        if compound in DRY_COMPOUNDS:
+            self._used_dry.add(int(compound))
+        else:
+            self._used_wet_weather = True
+
     def _get_observation(self) -> npt.NDArray[np.float32]:
         cfg = self.config
         sched = self._schedule
@@ -449,6 +470,7 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
             + (["WET_WEATHER"] if self._used_wet_weather else []),
             "valid_strategy": self._fia_satisfied(),
             "fia_waived_by_wet_tire": self._used_wet_weather,
+            "tyres_run": sorted(compound.name for compound in self._tyres_run),
             "track_wetness": float(sched.wetness[t]),
             "track_status": TrackStatus(int(sched.status[t])).name,
             "traffic": self._traffic,
@@ -483,6 +505,7 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
                 "last_lap_time": self._last_lap_time,
                 "used_dry": self._used_dry,
                 "used_wet_weather": self._used_wet_weather,
+                "tyres_run": self._tyres_run,
                 "traffic": self._traffic,
                 "cum_time": self._cum_time,
                 "dnf_reason": self._dnf_reason,
@@ -501,6 +524,7 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
         self._last_lap_time = s["last_lap_time"]
         self._used_dry = s["used_dry"]
         self._used_wet_weather = s["used_wet_weather"]
+        self._tyres_run = s.get("tyres_run", set())
         self._traffic = s["traffic"]
         self._cum_time = s["cum_time"]
         self._dnf_reason = s["dnf_reason"]
