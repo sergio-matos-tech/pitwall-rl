@@ -1,0 +1,959 @@
+[
+ {
+  "seed": 20003,
+  "score": 241.0,
+  "drama_points": 55.0,
+  "return_delta": 142.9239477718911,
+  "time_gap": 142.9239477718902,
+  "tags": [
+   "mid-race rain (lap 14)",
+   "track dries (lap 48)",
+   "SC/VSC L17-17 VSC",
+   "rain + Safety Car",
+   "pit anticipated the rain (forecast)",
+   "comeback from -11.8s deficit"
+  ],
+  "summary": {
+   "seed": 20003,
+   "climate": "PASSING_SHOWERS",
+   "regime": "wet_mixed",
+   "rain_onset_lap": 14,
+   "dry_out_lap": 48,
+   "max_wetness": 0.765,
+   "neutral_windows": [
+    [
+     17,
+     17,
+     "VSC"
+    ]
+   ],
+   "agent_pits": [
+    [
+     13,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     31,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     45,
+     "GREEN",
+     "SOFT"
+    ]
+   ],
+   "heuristic_pits": [
+    [
+     14,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     32,
+     "GREEN",
+     "MEDIUM"
+    ],
+    [
+     34,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     36,
+     "GREEN",
+     "WET"
+    ],
+    [
+     42,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     48,
+     "GREEN",
+     "SOFT"
+    ]
+   ],
+   "agent_stints": "M->I->I->S",
+   "heuristic_stints": "M->I->M->I->W->I->S",
+   "agent_time": 4805.65,
+   "heuristic_time": 4948.57,
+   "agent_return": -285.65,
+   "heuristic_return": -428.57,
+   "agent_dnf": null,
+   "heuristic_dnf": null,
+   "final_gap_s": 142.92,
+   "gap_series": [
+    [
+     1,
+     0.9
+    ],
+    [
+     2,
+     1.79
+    ],
+    [
+     3,
+     2.68
+    ],
+    [
+     4,
+     3.55
+    ],
+    [
+     5,
+     4.43
+    ],
+    [
+     6,
+     5.29
+    ],
+    [
+     7,
+     6.15
+    ],
+    [
+     8,
+     7.0
+    ],
+    [
+     9,
+     7.84
+    ],
+    [
+     10,
+     8.68
+    ],
+    [
+     11,
+     9.51
+    ],
+    [
+     12,
+     10.33
+    ],
+    [
+     13,
+     -11.76
+    ],
+    [
+     14,
+     12.4
+    ],
+    [
+     15,
+     13.1
+    ],
+    [
+     16,
+     13.76
+    ],
+    [
+     17,
+     13.76
+    ],
+    [
+     18,
+     14.73
+    ],
+    [
+     19,
+     15.69
+    ],
+    [
+     20,
+     16.64
+    ],
+    [
+     21,
+     17.58
+    ],
+    [
+     22,
+     18.51
+    ],
+    [
+     23,
+     19.43
+    ],
+    [
+     24,
+     20.35
+    ],
+    [
+     25,
+     21.25
+    ],
+    [
+     26,
+     22.15
+    ],
+    [
+     27,
+     23.03
+    ],
+    [
+     28,
+     23.91
+    ],
+    [
+     29,
+     24.77
+    ],
+    [
+     30,
+     25.61
+    ],
+    [
+     31,
+     3.55
+    ],
+    [
+     32,
+     26.92
+    ],
+    [
+     33,
+     24.52
+    ],
+    [
+     34,
+     53.27
+    ],
+    [
+     35,
+     53.98
+    ],
+    [
+     36,
+     76.68
+    ],
+    [
+     37,
+     76.83
+    ],
+    [
+     38,
+     79.46
+    ],
+    [
+     39,
+     83.61
+    ],
+    [
+     40,
+     89.21
+    ],
+    [
+     41,
+     96.16
+    ],
+    [
+     42,
+     126.38
+    ],
+    [
+     43,
+     127.44
+    ],
+    [
+     44,
+     128.33
+    ],
+    [
+     45,
+     106.24
+    ],
+    [
+     46,
+     110.21
+    ],
+    [
+     47,
+     115.19
+    ],
+    [
+     48,
+     142.63
+    ],
+    [
+     49,
+     142.82
+    ],
+    [
+     50,
+     142.92
+    ]
+   ]
+  },
+  "timeline": [
+   "L13: PPO BOX -> INTER (GREEN, wetness 0.00, wear 43%, pit loss 22s) | gap vs heuristic -11.8s",
+   "L14: RAIN onset (wetness 0.26, forecast 0.49); Heuristic BOX -> INTER (GREEN, wetness 0.26) | gap vs heuristic +12.4s",
+   "L17: VSC deployed | gap vs heuristic +13.8s",
+   "L18: back to GREEN | gap vs heuristic +14.7s",
+   "L31: PPO BOX -> INTER (GREEN, wetness 0.17, wear 67%, pit loss 22s) | gap vs heuristic +3.5s",
+   "L32: Heuristic BOX -> MEDIUM (GREEN, wetness 0.14) | gap vs heuristic +26.9s",
+   "L34: Heuristic BOX -> INTER (GREEN, wetness 0.33) | gap vs heuristic +53.3s",
+   "L36: Heuristic BOX -> WET (GREEN, wetness 0.77) | gap vs heuristic +76.7s",
+   "L42: Heuristic BOX -> INTER (GREEN, wetness 0.40) | gap vs heuristic +126.4s",
+   "L45: PPO BOX -> SOFT (GREEN, wetness 0.26, wear 59%, pit loss 22s) | gap vs heuristic +106.2s",
+   "L48: track drying (wetness 0.15); Heuristic BOX -> SOFT (GREEN, wetness 0.15) | gap vs heuristic +142.6s"
+  ],
+  "ddqn": {
+   "race_time": 4854.57697847417,
+   "return": -334.576978474169,
+   "pit_calls": [
+    [
+     14,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     36,
+     "GREEN",
+     "WET"
+    ],
+    [
+     39,
+     "GREEN",
+     "INTER"
+    ]
+   ],
+   "dnf": null
+  }
+ },
+ {
+  "seed": 20043,
+  "score": 180.98841843648609,
+  "drama_points": 63.0,
+  "return_delta": 42.38841843648413,
+  "time_gap": 42.38841843648606,
+  "tags": [
+   "mid-race rain (lap 23)",
+   "track dries (lap 43)",
+   "SC/VSC L42-45 SC",
+   "rain + Safety Car",
+   "cheap stop under SC",
+   "pit anticipated the rain (forecast)",
+   "comeback from -12.5s deficit"
+  ],
+  "summary": {
+   "seed": 20043,
+   "climate": "PASSING_SHOWERS",
+   "regime": "wet_mixed",
+   "rain_onset_lap": 23,
+   "dry_out_lap": 43,
+   "max_wetness": 0.584,
+   "neutral_windows": [
+    [
+     42,
+     45,
+     "SC"
+    ]
+   ],
+   "agent_pits": [
+    [
+     12,
+     "GREEN",
+     "SOFT"
+    ],
+    [
+     22,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     39,
+     "GREEN",
+     "SOFT"
+    ],
+    [
+     45,
+     "SC",
+     "INTER"
+    ]
+   ],
+   "heuristic_pits": [
+    [
+     23,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     42,
+     "SC",
+     "INTER"
+    ],
+    [
+     43,
+     "SC",
+     "SOFT"
+    ],
+    [
+     44,
+     "SC",
+     "INTER"
+    ]
+   ],
+   "agent_stints": "M->S->I->S->I",
+   "heuristic_stints": "M->I->I->S->I",
+   "agent_time": 4880.28,
+   "heuristic_time": 4922.67,
+   "agent_return": -360.28,
+   "heuristic_return": -402.67,
+   "agent_dnf": null,
+   "heuristic_dnf": null,
+   "final_gap_s": 42.39,
+   "gap_series": [
+    [
+     1,
+     0.9
+    ],
+    [
+     2,
+     1.79
+    ],
+    [
+     3,
+     2.68
+    ],
+    [
+     4,
+     3.56
+    ],
+    [
+     5,
+     4.44
+    ],
+    [
+     6,
+     5.31
+    ],
+    [
+     7,
+     6.17
+    ],
+    [
+     8,
+     7.02
+    ],
+    [
+     9,
+     7.87
+    ],
+    [
+     10,
+     8.71
+    ],
+    [
+     11,
+     9.54
+    ],
+    [
+     12,
+     -12.54
+    ],
+    [
+     13,
+     -10.08
+    ],
+    [
+     14,
+     -7.6
+    ],
+    [
+     15,
+     -5.13
+    ],
+    [
+     16,
+     -2.71
+    ],
+    [
+     17,
+     -0.35
+    ],
+    [
+     18,
+     1.96
+    ],
+    [
+     19,
+     4.21
+    ],
+    [
+     20,
+     6.4
+    ],
+    [
+     21,
+     8.53
+    ],
+    [
+     22,
+     -12.3
+    ],
+    [
+     23,
+     12.3
+    ],
+    [
+     24,
+     13.72
+    ],
+    [
+     25,
+     15.09
+    ],
+    [
+     26,
+     16.3
+    ],
+    [
+     27,
+     17.41
+    ],
+    [
+     28,
+     18.46
+    ],
+    [
+     29,
+     19.51
+    ],
+    [
+     30,
+     20.55
+    ],
+    [
+     31,
+     21.58
+    ],
+    [
+     32,
+     22.61
+    ],
+    [
+     33,
+     23.71
+    ],
+    [
+     34,
+     24.78
+    ],
+    [
+     35,
+     25.83
+    ],
+    [
+     36,
+     26.85
+    ],
+    [
+     37,
+     27.85
+    ],
+    [
+     38,
+     28.84
+    ],
+    [
+     39,
+     6.87
+    ],
+    [
+     40,
+     9.57
+    ],
+    [
+     41,
+     13.89
+    ],
+    [
+     42,
+     24.89
+    ],
+    [
+     43,
+     35.89
+    ],
+    [
+     44,
+     46.89
+    ],
+    [
+     45,
+     35.89
+    ],
+    [
+     46,
+     37.21
+    ],
+    [
+     47,
+     38.52
+    ],
+    [
+     48,
+     39.81
+    ],
+    [
+     49,
+     41.11
+    ],
+    [
+     50,
+     42.39
+    ]
+   ]
+  },
+  "timeline": [
+   "L12: PPO BOX -> SOFT (GREEN, wetness 0.00, wear 38%, pit loss 22s) | gap vs heuristic -12.5s",
+   "L22: PPO BOX -> INTER (GREEN, wetness 0.00, wear 51%, pit loss 22s) | gap vs heuristic -12.3s",
+   "L23: RAIN onset (wetness 0.26, forecast 0.41); Heuristic BOX -> INTER (GREEN, wetness 0.26) | gap vs heuristic +12.3s",
+   "L39: PPO BOX -> SOFT (GREEN, wetness 0.30, wear 66%, pit loss 22s) | gap vs heuristic +6.9s",
+   "L42: SC deployed; Heuristic BOX -> INTER (SC, wetness 0.18) | gap vs heuristic +24.9s",
+   "L43: track drying (wetness 0.14); Heuristic BOX -> SOFT (SC, wetness 0.14) | gap vs heuristic +35.9s",
+   "L44: Heuristic BOX -> INTER (SC, wetness 0.29) | gap vs heuristic +46.9s",
+   "L45: PPO BOX -> INTER (SC, wetness 0.38, wear 15%, pit loss 11s) | gap vs heuristic +35.9s",
+   "L46: back to GREEN | gap vs heuristic +37.2s"
+  ],
+  "ddqn": {
+   "race_time": 4882.155814389083,
+   "return": -362.1558143890834,
+   "pit_calls": [
+    [
+     23,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     49,
+     "GREEN",
+     "INTER"
+    ]
+   ],
+   "dnf": null
+  }
+ },
+ {
+  "seed": 20016,
+  "score": 179.2804355223372,
+  "drama_points": 51.0,
+  "return_delta": 67.08043552233647,
+  "time_gap": 67.08043552233721,
+  "tags": [
+   "mid-race rain (lap 33)",
+   "SC/VSC L41-43 SC",
+   "rain + Safety Car",
+   "pit anticipated the rain (forecast)",
+   "comeback from -11.8s deficit"
+  ],
+  "summary": {
+   "seed": 20016,
+   "climate": "PASSING_SHOWERS",
+   "regime": "wet_mixed",
+   "rain_onset_lap": 33,
+   "dry_out_lap": null,
+   "max_wetness": 0.973,
+   "neutral_windows": [
+    [
+     41,
+     43,
+     "SC"
+    ]
+   ],
+   "agent_pits": [
+    [
+     13,
+     "GREEN",
+     "SOFT"
+    ],
+    [
+     27,
+     "GREEN",
+     "SOFT"
+    ],
+    [
+     32,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     37,
+     "GREEN",
+     "WET"
+    ]
+   ],
+   "heuristic_pits": [
+    [
+     26,
+     "GREEN",
+     "HARD"
+    ],
+    [
+     33,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     36,
+     "GREEN",
+     "WET"
+    ],
+    [
+     49,
+     "GREEN",
+     "INTER"
+    ]
+   ],
+   "agent_stints": "M->S->S->I->W",
+   "heuristic_stints": "M->H->I->W->I",
+   "agent_time": 4881.12,
+   "heuristic_time": 4948.2,
+   "agent_return": -361.12,
+   "heuristic_return": -428.2,
+   "agent_dnf": null,
+   "heuristic_dnf": null,
+   "final_gap_s": 67.08,
+   "gap_series": [
+    [
+     1,
+     0.9
+    ],
+    [
+     2,
+     1.79
+    ],
+    [
+     3,
+     2.68
+    ],
+    [
+     4,
+     3.56
+    ],
+    [
+     5,
+     4.43
+    ],
+    [
+     6,
+     5.29
+    ],
+    [
+     7,
+     6.15
+    ],
+    [
+     8,
+     7.0
+    ],
+    [
+     9,
+     7.85
+    ],
+    [
+     10,
+     8.68
+    ],
+    [
+     11,
+     9.51
+    ],
+    [
+     12,
+     10.33
+    ],
+    [
+     13,
+     -11.76
+    ],
+    [
+     14,
+     -8.84
+    ],
+    [
+     15,
+     -6.26
+    ],
+    [
+     16,
+     -3.73
+    ],
+    [
+     17,
+     -1.25
+    ],
+    [
+     18,
+     1.17
+    ],
+    [
+     19,
+     3.53
+    ],
+    [
+     20,
+     5.84
+    ],
+    [
+     21,
+     8.08
+    ],
+    [
+     22,
+     10.27
+    ],
+    [
+     23,
+     12.4
+    ],
+    [
+     24,
+     14.46
+    ],
+    [
+     25,
+     16.45
+    ],
+    [
+     26,
+     40.37
+    ],
+    [
+     27,
+     19.34
+    ],
+    [
+     28,
+     22.77
+    ],
+    [
+     29,
+     26.08
+    ],
+    [
+     30,
+     29.32
+    ],
+    [
+     31,
+     32.48
+    ],
+    [
+     32,
+     12.74
+    ],
+    [
+     33,
+     43.85
+    ],
+    [
+     34,
+     45.25
+    ],
+    [
+     35,
+     46.69
+    ],
+    [
+     36,
+     70.08
+    ],
+    [
+     37,
+     40.58
+    ],
+    [
+     38,
+     41.85
+    ],
+    [
+     39,
+     43.13
+    ],
+    [
+     40,
+     44.4
+    ],
+    [
+     41,
+     44.4
+    ],
+    [
+     42,
+     44.4
+    ],
+    [
+     43,
+     44.4
+    ],
+    [
+     44,
+     45.67
+    ],
+    [
+     45,
+     46.94
+    ],
+    [
+     46,
+     48.2
+    ],
+    [
+     47,
+     49.46
+    ],
+    [
+     48,
+     50.71
+    ],
+    [
+     49,
+     73.94
+    ],
+    [
+     50,
+     67.08
+    ]
+   ]
+  },
+  "timeline": [
+   "L13: PPO BOX -> SOFT (GREEN, wetness 0.00, wear 43%, pit loss 22s) | gap vs heuristic -11.8s",
+   "L26: Heuristic BOX -> HARD (GREEN, wetness 0.00) | gap vs heuristic +40.4s",
+   "L27: PPO BOX -> SOFT (GREEN, wetness 0.00, wear 76%, pit loss 22s) | gap vs heuristic +19.3s",
+   "L32: PPO BOX -> INTER (GREEN, wetness 0.23, wear 22%, pit loss 22s) | gap vs heuristic +12.7s",
+   "L33: RAIN onset (wetness 0.34, forecast 0.62); Heuristic BOX -> INTER (GREEN, wetness 0.34) | gap vs heuristic +43.9s",
+   "L36: Heuristic BOX -> WET (GREEN, wetness 0.71) | gap vs heuristic +70.1s",
+   "L37: PPO BOX -> WET (GREEN, wetness 0.84, wear 16%, pit loss 22s) | gap vs heuristic +40.6s",
+   "L41: SC deployed | gap vs heuristic +44.4s",
+   "L44: back to GREEN | gap vs heuristic +45.7s",
+   "L49: Heuristic BOX -> INTER (GREEN, wetness 0.43) | gap vs heuristic +73.9s"
+  ],
+  "ddqn": {
+   "race_time": 4875.951448088421,
+   "return": -355.951448088422,
+   "pit_calls": [
+    [
+     22,
+     "GREEN",
+     "SOFT"
+    ],
+    [
+     30,
+     "GREEN",
+     "INTER"
+    ],
+    [
+     36,
+     "GREEN",
+     "WET"
+    ]
+   ],
+   "dnf": null
+  }
+ }
+]

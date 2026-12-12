@@ -1,0 +1,11139 @@
+{
+ "seeds": [
+  20000,
+  20001,
+  20002,
+  20003,
+  20004,
+  20005,
+  20006,
+  20007,
+  20008,
+  20009,
+  20010,
+  20011,
+  20012,
+  20013,
+  20014,
+  20015,
+  20016,
+  20017,
+  20018,
+  20019,
+  20020,
+  20021,
+  20022,
+  20023,
+  20024,
+  20025,
+  20026,
+  20027,
+  20028,
+  20029,
+  20030,
+  20031,
+  20032,
+  20033,
+  20034,
+  20035,
+  20036,
+  20037,
+  20038,
+  20039,
+  20040,
+  20041,
+  20042,
+  20043,
+  20044,
+  20045,
+  20046,
+  20047,
+  20048,
+  20049
+ ],
+ "table": {
+  "overall": {
+   "ppo": {
+    "n": 50,
+    "mean_return": -248.23298292462067,
+    "std_return": 159.02080343235124,
+    "mean_race_time": 4765.92275880617,
+    "n_finishers": 49,
+    "time_saved_vs_heuristic": 60.1113541858034,
+    "n_paired": 49,
+    "return_delta_vs_heuristic": 59.3849977420872,
+    "dnf_rate_pct": 2.0,
+    "fia_compliance_pct": 98.0,
+    "mean_pit_stops": 3.26
+   },
+   "ddqn": {
+    "n": 50,
+    "mean_return": -259.0695953739065,
+    "std_return": 162.7202046264918,
+    "mean_race_time": 4776.943791917687,
+    "n_finishers": 49,
+    "time_saved_vs_heuristic": 49.09032107428698,
+    "n_paired": 49,
+    "return_delta_vs_heuristic": 48.54838529280137,
+    "dnf_rate_pct": 2.0,
+    "fia_compliance_pct": 98.0,
+    "mean_pit_stops": 2.68
+   },
+   "heuristic": {
+    "n": 50,
+    "mean_return": -307.61798066670787,
+    "std_return": 156.09193921640082,
+    "mean_race_time": 4826.034112991974,
+    "n_finishers": 49,
+    "time_saved_vs_heuristic": 0.0,
+    "n_paired": 49,
+    "return_delta_vs_heuristic": 0.0,
+    "dnf_rate_pct": 2.0,
+    "fia_compliance_pct": 98.0,
+    "mean_pit_stops": 2.12
+   },
+   "random": {
+    "n": 50,
+    "mean_return": -1051.3361206078384,
+    "std_return": 207.39165210026417,
+    "mean_race_time": 5635.551340271948,
+    "n_finishers": 36,
+    "time_saved_vs_heuristic": -860.6214983220515,
+    "n_paired": 36,
+    "return_delta_vs_heuristic": -743.7181399411306,
+    "dnf_rate_pct": 28.000000000000004,
+    "fia_compliance_pct": 72.0,
+    "mean_pit_stops": 27.16
+   }
+  },
+  "dry_green": {
+   "ppo": {
+    "n": 9,
+    "mean_return": -70.70920078644798,
+    "std_return": 7.464287575539915,
+    "mean_race_time": 4590.7092007864485,
+    "n_finishers": 9,
+    "time_saved_vs_heuristic": 60.000778099640634,
+    "n_paired": 9,
+    "return_delta_vs_heuristic": 60.00077809964081,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 3.111111111111111
+   },
+   "ddqn": {
+    "n": 9,
+    "mean_return": -78.12016760856264,
+    "std_return": 17.188591430378892,
+    "mean_race_time": 4598.120167608563,
+    "n_finishers": 9,
+    "time_saved_vs_heuristic": 52.58981127752597,
+    "n_paired": 9,
+    "return_delta_vs_heuristic": 52.589811277526145,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 2.3333333333333335
+   },
+   "heuristic": {
+    "n": 9,
+    "mean_return": -130.70997888608878,
+    "std_return": 2.214885345230998,
+    "mean_race_time": 4650.709978886088,
+    "n_finishers": 9,
+    "time_saved_vs_heuristic": 0.0,
+    "n_paired": 9,
+    "return_delta_vs_heuristic": 0.0,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 1.0
+   },
+   "random": {
+    "n": 9,
+    "mean_return": -992.4950468042977,
+    "std_return": 100.0783544426606,
+    "mean_race_time": 5512.495046804296,
+    "n_finishers": 9,
+    "time_saved_vs_heuristic": -861.7850679182084,
+    "n_paired": 9,
+    "return_delta_vs_heuristic": -861.7850679182089,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 29.666666666666668
+   }
+  },
+  "safety_car": {
+   "ppo": {
+    "n": 10,
+    "mean_return": -183.6698352053756,
+    "std_return": 74.32837575809656,
+    "mean_race_time": 4703.669835205375,
+    "n_finishers": 10,
+    "time_saved_vs_heuristic": 56.03576632512768,
+    "n_paired": 10,
+    "return_delta_vs_heuristic": 56.035766325127554,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 3.2
+   },
+   "ddqn": {
+    "n": 10,
+    "mean_return": -188.05441278493424,
+    "std_return": 70.76372933657274,
+    "mean_race_time": 4708.054412784934,
+    "n_finishers": 10,
+    "time_saved_vs_heuristic": 51.65118874556865,
+    "n_paired": 10,
+    "return_delta_vs_heuristic": 51.6511887455689,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 2.2
+   },
+   "heuristic": {
+    "n": 10,
+    "mean_return": -239.7056015305031,
+    "std_return": 67.34820603659914,
+    "mean_race_time": 4759.705601530503,
+    "n_finishers": 10,
+    "time_saved_vs_heuristic": 0.0,
+    "n_paired": 10,
+    "return_delta_vs_heuristic": 0.0,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 1.0
+   },
+   "random": {
+    "n": 10,
+    "mean_return": -1077.3475733748046,
+    "std_return": 82.60441163960037,
+    "mean_race_time": 5597.347573374804,
+    "n_finishers": 10,
+    "time_saved_vs_heuristic": -837.6419718443009,
+    "n_paired": 10,
+    "return_delta_vs_heuristic": -837.6419718443016,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 32.1
+   }
+  },
+  "wet_mixed": {
+   "ppo": {
+    "n": 31,
+    "mean_return": -320.59896732578216,
+    "std_return": 152.50321364983,
+    "mean_race_time": 4839.237800745686,
+    "n_finishers": 30,
+    "time_saved_vs_heuristic": 61.50305629854414,
+    "n_paired": 30,
+    "return_delta_vs_heuristic": 60.28662003084895,
+    "dnf_rate_pct": 3.225806451612903,
+    "fia_compliance_pct": 96.7741935483871,
+    "mean_pit_stops": 3.3225806451612905
+   },
+   "ddqn": {
+    "n": 31,
+    "mean_return": -334.51142362480385,
+    "std_return": 155.50207897231272,
+    "mean_race_time": 4853.554005588007,
+    "n_finishers": 30,
+    "time_saved_vs_heuristic": 47.18685145622139,
+    "n_paired": 30,
+    "return_delta_vs_heuristic": 46.37416373182722,
+    "dnf_rate_pct": 3.225806451612903,
+    "fia_compliance_pct": 96.7741935483871,
+    "mean_pit_stops": 2.935483870967742
+   },
+   "heuristic": {
+    "n": 31,
+    "mean_return": -380.88558735663105,
+    "std_return": 147.9572109311061,
+    "mean_race_time": 4900.74085704423,
+    "n_finishers": 30,
+    "time_saved_vs_heuristic": 0.0,
+    "n_paired": 30,
+    "return_delta_vs_heuristic": 0.0,
+    "dnf_rate_pct": 3.225806451612903,
+    "fia_compliance_pct": 96.7741935483871,
+    "mean_pit_stops": 2.806451612903226
+   },
+   "random": {
+    "n": 31,
+    "mean_return": -1060.0282217872643,
+    "std_return": 250.9286205413975,
+    "mean_race_time": 5723.171593811968,
+    "n_finishers": 17,
+    "time_saved_vs_heuristic": -873.5228594051156,
+    "n_paired": 17,
+    "return_delta_vs_heuristic": -679.1426344306333,
+    "dnf_rate_pct": 45.16129032258064,
+    "fia_compliance_pct": 54.83870967741935,
+    "mean_pit_stops": 24.838709677419356
+   }
+  },
+  "wet_and_sc": {
+   "ppo": {
+    "n": 18,
+    "mean_return": -385.6496899819475,
+    "std_return": 151.11771505569615,
+    "mean_race_time": 4905.649689981947,
+    "n_finishers": 18,
+    "time_saved_vs_heuristic": 53.71889885671135,
+    "n_paired": 18,
+    "return_delta_vs_heuristic": 53.718898856711064,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 3.5555555555555554
+   },
+   "ddqn": {
+    "n": 18,
+    "mean_return": -394.66411456620096,
+    "std_return": 160.8057976023398,
+    "mean_race_time": 4914.6641145662015,
+    "n_finishers": 18,
+    "time_saved_vs_heuristic": 44.704474272457546,
+    "n_paired": 18,
+    "return_delta_vs_heuristic": 44.704474272457574,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 3.111111111111111
+   },
+   "heuristic": {
+    "n": 18,
+    "mean_return": -439.3685888386586,
+    "std_return": 154.04082597177094,
+    "mean_race_time": 4959.368588838658,
+    "n_finishers": 18,
+    "time_saved_vs_heuristic": 0.0,
+    "n_paired": 18,
+    "return_delta_vs_heuristic": 0.0,
+    "dnf_rate_pct": 0.0,
+    "fia_compliance_pct": 100.0,
+    "mean_pit_stops": 3.111111111111111
+   },
+   "random": {
+    "n": 18,
+    "mean_return": -1145.0433628166193,
+    "std_return": 235.65700022768291,
+    "mean_race_time": 5785.47066000698,
+    "n_finishers": 11,
+    "time_saved_vs_heuristic": -891.2403313737796,
+    "n_paired": 11,
+    "return_delta_vs_heuristic": -705.6747739779606,
+    "dnf_rate_pct": 38.88888888888889,
+    "fia_compliance_pct": 61.111111111111114,
+    "mean_pit_stops": 26.444444444444443
+   }
+  }
+ },
+ "per_seed": {
+  "ppo": [
+   {
+    "seed": 20000,
+    "regime": "wet_mixed",
+    "return": -283.0554829059414,
+    "time": 4803.055482905941,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      47,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20001,
+    "regime": "dry_green",
+    "return": -63.697458167488406,
+    "time": 4583.697458167489,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20002,
+    "regime": "wet_mixed",
+    "return": -171.16673328546082,
+    "time": 4691.16673328546,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      35,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20003,
+    "regime": "wet_mixed",
+    "return": -285.64829783715504,
+    "time": 4805.648297837155,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      45,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20004,
+    "regime": "wet_mixed",
+    "return": -387.25017921039796,
+    "time": 4907.250179210399,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      11,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20005,
+    "regime": "wet_mixed",
+    "return": -136.7571644522322,
+    "time": 4656.757164452232,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      18,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20006,
+    "regime": "dry_green",
+    "return": -65.73626957746733,
+    "time": 4585.736269577467,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20007,
+    "regime": "wet_mixed",
+    "return": -317.10868195939366,
+    "time": 4837.108681959395,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      11,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "SC",
+      "SOFT"
+     ],
+     [
+      36,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "VSC",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20008,
+    "regime": "wet_mixed",
+    "return": -762.212186977333,
+    "time": 5282.212186977335,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "WET"
+     ],
+     [
+      27,
+      "GREEN",
+      "WET"
+     ],
+     [
+      44,
+      "SC",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20009,
+    "regime": "safety_car",
+    "return": -314.32512930201204,
+    "time": 4834.325129302013,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      23,
+      "SC",
+      "SOFT"
+     ],
+     [
+      31,
+      "SC",
+      "SOFT"
+     ],
+     [
+      46,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20010,
+    "regime": "wet_mixed",
+    "return": -233.7183302532807,
+    "time": 4753.71833025328,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      10,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20011,
+    "regime": "safety_car",
+    "return": -218.0719846457621,
+    "time": 4738.071984645762,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "SC",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20012,
+    "regime": "dry_green",
+    "return": -68.76676921074879,
+    "time": 4588.766769210749,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20013,
+    "regime": "wet_mixed",
+    "return": -258.69182765957083,
+    "time": 4778.69182765957,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20014,
+    "regime": "wet_mixed",
+    "return": -402.7901922828339,
+    "time": 4922.790192282834,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      14,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      42,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20015,
+    "regime": "safety_car",
+    "return": -99.0553589788413,
+    "time": 4619.05535897884,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20016,
+    "regime": "wet_mixed",
+    "return": -361.12452299245115,
+    "time": 4881.124522992452,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      32,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      37,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20017,
+    "regime": "dry_green",
+    "return": -73.80442090754862,
+    "time": 4593.804420907549,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      14,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20018,
+    "regime": "wet_mixed",
+    "return": -266.9893575425774,
+    "time": 4786.989357542577,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      41,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20019,
+    "regime": "safety_car",
+    "return": -88.95354872398362,
+    "time": 4608.953548723984,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      11,
+      "VSC",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      37,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20020,
+    "regime": "wet_mixed",
+    "return": -244.04970177233884,
+    "time": 4764.049701772339,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      30,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      37,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20021,
+    "regime": "safety_car",
+    "return": -125.0089427749814,
+    "time": 4645.00894277498,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20022,
+    "regime": "wet_mixed",
+    "return": -203.79429992617327,
+    "time": 4723.794299926172,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      42,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20023,
+    "regime": "wet_mixed",
+    "return": -127.03304124812274,
+    "time": 4647.033041248123,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20024,
+    "regime": "safety_car",
+    "return": -222.7496655456036,
+    "time": 4742.749665545604,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "SC",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20025,
+    "regime": "wet_mixed",
+    "return": -287.65624335717257,
+    "time": 4807.656243357172,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      46,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20026,
+    "regime": "safety_car",
+    "return": -231.63764411601642,
+    "time": 4751.637644116017,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      36,
+      "SC",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20027,
+    "regime": "wet_mixed",
+    "return": -389.65323153208146,
+    "time": 4909.653231532083,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      39,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20028,
+    "regime": "safety_car",
+    "return": -202.8737632755213,
+    "time": 4722.87376327552,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20029,
+    "regime": "dry_green",
+    "return": -65.30084514131397,
+    "time": 4585.300845141315,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20030,
+    "regime": "dry_green",
+    "return": -70.82293756049215,
+    "time": 4590.8229375604915,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20031,
+    "regime": "wet_mixed",
+    "return": -268.43975195331666,
+    "time": 4788.439751953316,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20032,
+    "regime": "wet_mixed",
+    "return": -364.60206701134376,
+    "time": 4884.602067011343,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      23,
+      "GREEN",
+      "WET"
+     ],
+     [
+      42,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20033,
+    "regime": "wet_mixed",
+    "return": -121.36483636415784,
+    "time": 4641.364836364158,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20034,
+    "regime": "dry_green",
+    "return": -90.1188074056851,
+    "time": 4610.1188074056845,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      37,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20035,
+    "regime": "safety_car",
+    "return": -87.42184250484455,
+    "time": 4607.421842504845,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "VSC",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20036,
+    "regime": "wet_mixed",
+    "return": -361.433964728669,
+    "time": 201.43396472866905,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": []
+   },
+   {
+    "seed": 20037,
+    "regime": "wet_mixed",
+    "return": -507.08738339375816,
+    "time": 5027.087383393757,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      35,
+      "GREEN",
+      "WET"
+     ],
+     [
+      50,
+      "VSC",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20038,
+    "regime": "wet_mixed",
+    "return": -178.90287243006662,
+    "time": 4698.902872430067,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      14,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20039,
+    "regime": "wet_mixed",
+    "return": -434.3879287576376,
+    "time": 4954.387928757637,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      38,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20040,
+    "regime": "wet_mixed",
+    "return": -495.77469763258887,
+    "time": 5015.774697632588,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      16,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      35,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      45,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20041,
+    "regime": "wet_mixed",
+    "return": -740.7384710823346,
+    "time": 5260.7384710823335,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      16,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      27,
+      "GREEN",
+      "WET"
+     ],
+     [
+      47,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20042,
+    "regime": "wet_mixed",
+    "return": -310.58208289760023,
+    "time": 4830.5820828976,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "SC",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20043,
+    "regime": "wet_mixed",
+    "return": -360.28012385624965,
+    "time": 4880.280123856249,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "SC",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20044,
+    "regime": "wet_mixed",
+    "return": -126.24937783509961,
+    "time": 4646.2493778351,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20045,
+    "regime": "dry_green",
+    "return": -70.25230917853816,
+    "time": 4590.252309178537,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20046,
+    "regime": "dry_green",
+    "return": -67.88298992874935,
+    "time": 4587.882989928749,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20047,
+    "regime": "wet_mixed",
+    "return": -354.4873051337398,
+    "time": 4874.487305133741,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20048,
+    "regime": "wet_mixed",
+    "return": -195.53764882816566,
+    "time": 4715.5376488281645,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20049,
+    "regime": "safety_car",
+    "return": -246.60047218618965,
+    "time": 4766.600472186191,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      47,
+      "SC",
+      "SOFT"
+     ]
+    ]
+   }
+  ],
+  "ddqn": [
+   {
+    "seed": 20000,
+    "regime": "wet_mixed",
+    "return": -268.9024836262731,
+    "time": 4788.902483626272,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      22,
+      "SC",
+      "INTER"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20001,
+    "regime": "dry_green",
+    "return": -64.35642215330039,
+    "time": 4584.356422153299,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      19,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20002,
+    "regime": "wet_mixed",
+    "return": -176.93213941103284,
+    "time": 4696.932139411034,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      7,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20003,
+    "regime": "wet_mixed",
+    "return": -334.576978474169,
+    "time": 4854.57697847417,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      39,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20004,
+    "regime": "wet_mixed",
+    "return": -431.0383087019463,
+    "time": 4951.038308701947,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      10,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      40,
+      "SC",
+      "HARD"
+     ],
+     [
+      41,
+      "SC",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20005,
+    "regime": "wet_mixed",
+    "return": -181.22185904312298,
+    "time": 4701.221859043123,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      6,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      18,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20006,
+    "regime": "dry_green",
+    "return": -66.85162026117004,
+    "time": 4586.851620261171,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      18,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20007,
+    "regime": "wet_mixed",
+    "return": -318.832046907552,
+    "time": 4838.832046907553,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      10,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20008,
+    "regime": "wet_mixed",
+    "return": -754.1939219138837,
+    "time": 5274.193921913886,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      13,
+      "GREEN",
+      "WET"
+     ],
+     [
+      36,
+      "VSC",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20009,
+    "regime": "safety_car",
+    "return": -310.3364007938844,
+    "time": 4830.336400793885,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      19,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      32,
+      "SC",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20010,
+    "regime": "wet_mixed",
+    "return": -243.03492886401187,
+    "time": 4763.034928864012,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20011,
+    "regime": "safety_car",
+    "return": -226.5910716259841,
+    "time": 4746.591071625985,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20012,
+    "regime": "dry_green",
+    "return": -69.27029125110036,
+    "time": 4589.2702912511,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20013,
+    "regime": "wet_mixed",
+    "return": -320.10334594274434,
+    "time": 4840.1033459427435,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20014,
+    "regime": "wet_mixed",
+    "return": -446.897755767934,
+    "time": 4966.8977557679345,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      19,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20015,
+    "regime": "safety_car",
+    "return": -105.87031277597475,
+    "time": 4625.870312775973,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20016,
+    "regime": "wet_mixed",
+    "return": -355.951448088422,
+    "time": 4875.951448088421,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20017,
+    "regime": "dry_green",
+    "return": -83.10690207138092,
+    "time": 4603.10690207138,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20018,
+    "regime": "wet_mixed",
+    "return": -282.06873005246325,
+    "time": 4802.068730052463,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      19,
+      "VSC",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      48,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20019,
+    "regime": "safety_car",
+    "return": -105.79468684055483,
+    "time": 4625.794686840555,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20020,
+    "regime": "wet_mixed",
+    "return": -273.76714967445446,
+    "time": 4793.767149674454,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      37,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20021,
+    "regime": "safety_car",
+    "return": -123.2454910010983,
+    "time": 4643.245491001099,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      23,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      37,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20022,
+    "regime": "wet_mixed",
+    "return": -214.61769692140984,
+    "time": 4734.61769692141,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      47,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20023,
+    "regime": "wet_mixed",
+    "return": -154.04857766547227,
+    "time": 4674.048577665472,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20024,
+    "regime": "safety_car",
+    "return": -231.69016738659118,
+    "time": 4751.690167386593,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      21,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20025,
+    "regime": "wet_mixed",
+    "return": -230.3614127095654,
+    "time": 4750.361412709565,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "SC",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20026,
+    "regime": "safety_car",
+    "return": -241.42202651339346,
+    "time": 4761.422026513394,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20027,
+    "regime": "wet_mixed",
+    "return": -362.9852638249274,
+    "time": 4882.985263824928,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      14,
+      "SC",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      28,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20028,
+    "regime": "safety_car",
+    "return": -209.9383810800588,
+    "time": 4729.938381080059,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      18,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "SC",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20029,
+    "regime": "dry_green",
+    "return": -69.19995491481603,
+    "time": 4589.199954914818,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      18,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20030,
+    "regime": "dry_green",
+    "return": -108.53340962123,
+    "time": 4628.53340962123,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      6,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20031,
+    "regime": "wet_mixed",
+    "return": -306.55506043927204,
+    "time": 4826.55506043927,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20032,
+    "regime": "wet_mixed",
+    "return": -339.50890822963913,
+    "time": 4859.508908229641,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "WET"
+     ],
+     [
+      32,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20033,
+    "regime": "wet_mixed",
+    "return": -129.4434099511309,
+    "time": 4649.443409951132,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20034,
+    "regime": "dry_green",
+    "return": -69.54859013578579,
+    "time": 4589.548590135787,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20035,
+    "regime": "safety_car",
+    "return": -94.22693399074296,
+    "time": 4614.2269339907425,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20036,
+    "regime": "wet_mixed",
+    "return": -363.2339647286691,
+    "time": 203.23396472866906,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": []
+   },
+   {
+    "seed": 20037,
+    "regime": "wet_mixed",
+    "return": -526.8117986373918,
+    "time": 5046.811798637393,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      11,
+      "GREEN",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20038,
+    "regime": "wet_mixed",
+    "return": -209.248180296562,
+    "time": 4729.248180296561,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20039,
+    "regime": "wet_mixed",
+    "return": -468.76221189857745,
+    "time": 4988.762211898577,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      36,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20040,
+    "regime": "wet_mixed",
+    "return": -505.27602062118575,
+    "time": 5025.276020621186,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      28,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      45,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20041,
+    "regime": "wet_mixed",
+    "return": -795.2418149093053,
+    "time": 5315.2418149093055,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "WET"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      27,
+      "GREEN",
+      "WET"
+     ],
+     [
+      37,
+      "SC",
+      "INTER"
+     ],
+     [
+      47,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20042,
+    "regime": "wet_mixed",
+    "return": -345.29280689603365,
+    "time": 4865.292806896035,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "SC",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      44,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20043,
+    "regime": "wet_mixed",
+    "return": -362.1558143890834,
+    "time": 4882.155814389083,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      23,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      49,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20044,
+    "regime": "wet_mixed",
+    "return": -128.45756597521307,
+    "time": 4648.457565975213,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      14,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      32,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20045,
+    "regime": "dry_green",
+    "return": -108.84291181651659,
+    "time": 4628.842911816516,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      14,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20046,
+    "regime": "dry_green",
+    "return": -63.37140625176373,
+    "time": 4583.371406251762,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      18,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20047,
+    "regime": "wet_mixed",
+    "return": -362.74606175046426,
+    "time": 4882.746061750464,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      23,
+      "SC",
+      "INTER"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20048,
+    "regime": "wet_mixed",
+    "return": -177.5864660570059,
+    "time": 4697.586466057005,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      16,
+      "VSC",
+      "SOFT"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      49,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20049,
+    "regime": "safety_car",
+    "return": -231.42865584105965,
+    "time": 4751.42865584106,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   }
+  ],
+  "heuristic": [
+   {
+    "seed": 20000,
+    "regime": "wet_mixed",
+    "return": -298.52194294156357,
+    "time": 4818.521942941566,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      33,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20001,
+    "regime": "dry_green",
+    "return": -127.97131667435795,
+    "time": 4647.971316674358,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20002,
+    "regime": "wet_mixed",
+    "return": -247.97379863863844,
+    "time": 4767.973798638638,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      6,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      13,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20003,
+    "regime": "wet_mixed",
+    "return": -428.57224560904615,
+    "time": 4948.572245609045,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      32,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      34,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      42,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      48,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20004,
+    "regime": "wet_mixed",
+    "return": -444.5861642069938,
+    "time": 4964.586164206993,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      11,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20005,
+    "regime": "wet_mixed",
+    "return": -202.00012268971022,
+    "time": 4722.000122689709,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      17,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20006,
+    "regime": "dry_green",
+    "return": -128.31275855550237,
+    "time": 4648.312758555501,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20007,
+    "regime": "wet_mixed",
+    "return": -377.39319306423306,
+    "time": 4897.393193064233,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      7,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      14,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20008,
+    "regime": "wet_mixed",
+    "return": -786.0195149620104,
+    "time": 5306.019514962009,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "VSC",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      45,
+      "SC",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20009,
+    "regime": "safety_car",
+    "return": -356.35099836699794,
+    "time": 4876.3509983669965,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      22,
+      "SC",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20010,
+    "regime": "wet_mixed",
+    "return": -287.08843366558693,
+    "time": 4807.088433665586,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      6,
+      "SC",
+      "INTER"
+     ],
+     [
+      13,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20011,
+    "regime": "safety_car",
+    "return": -272.51376763323253,
+    "time": 4792.513767633232,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      24,
+      "SC",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20012,
+    "regime": "dry_green",
+    "return": -133.1935922479529,
+    "time": 4653.193592247952,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20013,
+    "regime": "wet_mixed",
+    "return": -397.29869053864377,
+    "time": 4917.298690538644,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "WET"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      19,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      31,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      46,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20014,
+    "regime": "wet_mixed",
+    "return": -562.4094994237851,
+    "time": 5082.409499423786,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      6,
+      "GREEN",
+      "WET"
+     ],
+     [
+      12,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      19,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      24,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      38,
+      "GREEN",
+      "WET"
+     ],
+     [
+      43,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20015,
+    "regime": "safety_car",
+    "return": -162.46976239424356,
+    "time": 4682.469762394244,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20016,
+    "regime": "wet_mixed",
+    "return": -428.2049585147876,
+    "time": 4948.204958514789,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      49,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20017,
+    "regime": "dry_green",
+    "return": -133.83560881061413,
+    "time": 4653.835608810614,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20018,
+    "regime": "wet_mixed",
+    "return": -331.2762157745371,
+    "time": 4851.276215774537,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      30,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      31,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20019,
+    "regime": "safety_car",
+    "return": -160.67514728389492,
+    "time": 4680.675147283895,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20020,
+    "regime": "wet_mixed",
+    "return": -283.66009076032924,
+    "time": 4803.660090760331,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      22,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      33,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      37,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      48,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20021,
+    "regime": "safety_car",
+    "return": -184.35745254192972,
+    "time": 4704.357452541929,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20022,
+    "regime": "wet_mixed",
+    "return": -234.9166803692113,
+    "time": 4754.91668036921,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20023,
+    "regime": "wet_mixed",
+    "return": -271.44763800485157,
+    "time": 4791.447638004851,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "WET"
+     ],
+     [
+      7,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      14,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20024,
+    "regime": "safety_car",
+    "return": -276.11279911236045,
+    "time": 4796.112799112361,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      23,
+      "SC",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20025,
+    "regime": "wet_mixed",
+    "return": -269.84588395761347,
+    "time": 4789.845883957614,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      28,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20026,
+    "regime": "safety_car",
+    "return": -295.7000394096715,
+    "time": 4815.700039409671,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20027,
+    "regime": "wet_mixed",
+    "return": -409.13911466753814,
+    "time": 4929.139114667539,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      29,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      48,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20028,
+    "regime": "safety_car",
+    "return": -247.77306797890253,
+    "time": 4767.773067978904,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20029,
+    "regime": "dry_green",
+    "return": -129.74580684943606,
+    "time": 4649.745806849435,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20030,
+    "regime": "dry_green",
+    "return": -132.00960787481844,
+    "time": 4652.00960787482,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20031,
+    "regime": "wet_mixed",
+    "return": -293.01247235802225,
+    "time": 4813.012472358021,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      7,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      29,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20032,
+    "regime": "wet_mixed",
+    "return": -437.0982509863954,
+    "time": 4957.098250986396,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      16,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      21,
+      "GREEN",
+      "WET"
+     ],
+     [
+      48,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20033,
+    "regime": "wet_mixed",
+    "return": -191.80829415289173,
+    "time": 4711.808294152891,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      42,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20034,
+    "regime": "dry_green",
+    "return": -129.8476576743854,
+    "time": 4649.847657674385,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20035,
+    "regime": "safety_car",
+    "return": -149.34413822555842,
+    "time": 4669.34413822556,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "VSC",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20036,
+    "regime": "wet_mixed",
+    "return": -385.22749672866905,
+    "time": 225.22749672866908,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20037,
+    "regime": "wet_mixed",
+    "return": -505.69297810154603,
+    "time": 5025.692978101547,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      14,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20038,
+    "regime": "wet_mixed",
+    "return": -298.9442845082589,
+    "time": 4818.944284508259,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "WET"
+     ],
+     [
+      11,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20039,
+    "regime": "wet_mixed",
+    "return": -466.0300417243469,
+    "time": 4986.030041724347,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      15,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20040,
+    "regime": "wet_mixed",
+    "return": -560.0820777420479,
+    "time": 5080.0820777420495,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      45,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20041,
+    "regime": "wet_mixed",
+    "return": -805.5461751162841,
+    "time": 5325.546175116284,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "WET"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      27,
+      "GREEN",
+      "WET"
+     ],
+     [
+      40,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      42,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20042,
+    "regime": "wet_mixed",
+    "return": -391.105699230714,
+    "time": 4911.105699230716,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      17,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      46,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20043,
+    "regime": "wet_mixed",
+    "return": -402.6685422927338,
+    "time": 4922.668542292735,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      23,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      42,
+      "SC",
+      "INTER"
+     ],
+     [
+      43,
+      "SC",
+      "SOFT"
+     ],
+     [
+      44,
+      "SC",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20044,
+    "regime": "wet_mixed",
+    "return": -189.40074749973917,
+    "time": 4709.40074749974,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      16,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20045,
+    "regime": "dry_green",
+    "return": -133.1453534498655,
+    "time": 4653.145353449864,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20046,
+    "regime": "dry_green",
+    "return": -128.32810783786638,
+    "time": 4648.328107837867,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20047,
+    "regime": "wet_mixed",
+    "return": -391.6521310601997,
+    "time": 4911.652131060199,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      19,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      43,
+      "VSC",
+      "INTER"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20048,
+    "regime": "wet_mixed",
+    "return": -228.82982876463385,
+    "time": 4748.829828764631,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20049,
+    "regime": "safety_car",
+    "return": -291.7588423582399,
+    "time": 4811.75884235824,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   }
+  ],
+  "random": [
+   {
+    "seed": 20000,
+    "regime": "wet_mixed",
+    "return": -948.9293796177141,
+    "time": 3163.929379617715,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "WET"
+     ],
+     [
+      3,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      4,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      7,
+      "GREEN",
+      "WET"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      13,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      14,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      17,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      18,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      20,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      21,
+      "GREEN",
+      "WET"
+     ],
+     [
+      22,
+      "SC",
+      "MEDIUM"
+     ],
+     [
+      26,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20001,
+    "regime": "dry_green",
+    "return": -947.3309662818986,
+    "time": 5467.330966281897,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      6,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      7,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      8,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      9,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      10,
+      "GREEN",
+      "WET"
+     ],
+     [
+      15,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      27,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "WET"
+     ],
+     [
+      30,
+      "GREEN",
+      "WET"
+     ],
+     [
+      31,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      32,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      34,
+      "GREEN",
+      "WET"
+     ],
+     [
+      35,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      38,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "WET"
+     ],
+     [
+      43,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      44,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      47,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20002,
+    "regime": "wet_mixed",
+    "return": -1081.4253866453214,
+    "time": 5601.425386645321,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      6,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      8,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      10,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      11,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      12,
+      "GREEN",
+      "WET"
+     ],
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      24,
+      "GREEN",
+      "WET"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      28,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      29,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      34,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      35,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      43,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      44,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      46,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      47,
+      "GREEN",
+      "WET"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20003,
+    "regime": "wet_mixed",
+    "return": -1401.5057991187982,
+    "time": 5921.5057991188,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "WET"
+     ],
+     [
+      3,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      4,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      9,
+      "GREEN",
+      "WET"
+     ],
+     [
+      10,
+      "GREEN",
+      "WET"
+     ],
+     [
+      11,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      12,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      14,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      19,
+      "GREEN",
+      "WET"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      23,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "WET"
+     ],
+     [
+      29,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      30,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      32,
+      "GREEN",
+      "WET"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      36,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      40,
+      "GREEN",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      42,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      43,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "WET"
+     ],
+     [
+      47,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      48,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      49,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20004,
+    "regime": "wet_mixed",
+    "return": -1051.5043823496358,
+    "time": 4026.504382349637,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      4,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      5,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      7,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      8,
+      "GREEN",
+      "WET"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      12,
+      "GREEN",
+      "WET"
+     ],
+     [
+      14,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      21,
+      "GREEN",
+      "WET"
+     ],
+     [
+      22,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      23,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      25,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      26,
+      "GREEN",
+      "WET"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      28,
+      "GREEN",
+      "WET"
+     ],
+     [
+      29,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20005,
+    "regime": "wet_mixed",
+    "return": -1068.810593740253,
+    "time": 5588.810593740253,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      3,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      6,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      10,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      12,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      16,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      19,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      25,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      28,
+      "GREEN",
+      "WET"
+     ],
+     [
+      29,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      30,
+      "GREEN",
+      "WET"
+     ],
+     [
+      31,
+      "GREEN",
+      "WET"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      34,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      35,
+      "GREEN",
+      "WET"
+     ],
+     [
+      36,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      41,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      44,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      45,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      46,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      47,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      48,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      49,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20006,
+    "regime": "dry_green",
+    "return": -877.9134051342985,
+    "time": 5397.913405134298,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "WET"
+     ],
+     [
+      4,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      6,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      7,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      10,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "WET"
+     ],
+     [
+      13,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      15,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      18,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      19,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      21,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      23,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      27,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "WET"
+     ],
+     [
+      32,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      33,
+      "GREEN",
+      "WET"
+     ],
+     [
+      34,
+      "GREEN",
+      "WET"
+     ],
+     [
+      35,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      36,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      42,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      45,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      46,
+      "GREEN",
+      "WET"
+     ],
+     [
+      48,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      49,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20007,
+    "regime": "wet_mixed",
+    "return": -1003.0266212793057,
+    "time": 5523.026621279304,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "WET"
+     ],
+     [
+      2,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      5,
+      "GREEN",
+      "WET"
+     ],
+     [
+      6,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      7,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "WET"
+     ],
+     [
+      12,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      16,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      17,
+      "GREEN",
+      "WET"
+     ],
+     [
+      18,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "SC",
+      "SOFT"
+     ],
+     [
+      22,
+      "SC",
+      "MEDIUM"
+     ],
+     [
+      23,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      27,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      30,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      31,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      35,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      39,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      40,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      43,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      44,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      47,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20008,
+    "regime": "wet_mixed",
+    "return": -675.5275553802421,
+    "time": 1085.5275553802421,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      2,
+      "GREEN",
+      "WET"
+     ],
+     [
+      3,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      4,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      5,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      6,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      7,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20009,
+    "regime": "safety_car",
+    "return": -1151.4370307535698,
+    "time": 5671.437030753569,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      4,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      10,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      12,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      14,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      18,
+      "GREEN",
+      "WET"
+     ],
+     [
+      20,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      21,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "SC",
+      "INTER"
+     ],
+     [
+      23,
+      "SC",
+      "WET"
+     ],
+     [
+      24,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      26,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      28,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      29,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      30,
+      "SC",
+      "WET"
+     ],
+     [
+      32,
+      "SC",
+      "WET"
+     ],
+     [
+      35,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      42,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      43,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      48,
+      "GREEN",
+      "WET"
+     ],
+     [
+      49,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      50,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20010,
+    "regime": "wet_mixed",
+    "return": -1239.9085054867453,
+    "time": 5759.908505486744,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "SC",
+      "MEDIUM"
+     ],
+     [
+      6,
+      "SC",
+      "INTER"
+     ],
+     [
+      8,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      10,
+      "GREEN",
+      "WET"
+     ],
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      15,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      16,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      17,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      23,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      26,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      27,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      28,
+      "GREEN",
+      "WET"
+     ],
+     [
+      29,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      30,
+      "GREEN",
+      "WET"
+     ],
+     [
+      32,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      37,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      38,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      40,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      41,
+      "GREEN",
+      "WET"
+     ],
+     [
+      42,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      44,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      46,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      47,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      48,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      49,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20011,
+    "regime": "safety_car",
+    "return": -1120.0481201600142,
+    "time": 5640.048120160014,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      4,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      7,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      11,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      12,
+      "GREEN",
+      "WET"
+     ],
+     [
+      13,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      14,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      17,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      18,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "WET"
+     ],
+     [
+      22,
+      "GREEN",
+      "WET"
+     ],
+     [
+      23,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      24,
+      "SC",
+      "INTER"
+     ],
+     [
+      25,
+      "SC",
+      "WET"
+     ],
+     [
+      27,
+      "SC",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      34,
+      "GREEN",
+      "WET"
+     ],
+     [
+      36,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      39,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "WET"
+     ],
+     [
+      45,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      48,
+      "GREEN",
+      "WET"
+     ],
+     [
+      49,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20012,
+    "regime": "dry_green",
+    "return": -991.3602535632931,
+    "time": 5511.360253563292,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "GREEN",
+      "WET"
+     ],
+     [
+      8,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      11,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      13,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      14,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      20,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      28,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      29,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      31,
+      "GREEN",
+      "WET"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      36,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      37,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      38,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      42,
+      "GREEN",
+      "WET"
+     ],
+     [
+      43,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      44,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      45,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      47,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      48,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20013,
+    "regime": "wet_mixed",
+    "return": -1041.377904102173,
+    "time": 3731.377904102173,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "WET"
+     ],
+     [
+      3,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      4,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      7,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      11,
+      "GREEN",
+      "WET"
+     ],
+     [
+      13,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      15,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      21,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      23,
+      "GREEN",
+      "WET"
+     ],
+     [
+      24,
+      "GREEN",
+      "WET"
+     ],
+     [
+      25,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      26,
+      "GREEN",
+      "WET"
+     ],
+     [
+      28,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      30,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20014,
+    "regime": "wet_mixed",
+    "return": -1559.9602061052533,
+    "time": 6079.960206105251,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      2,
+      "GREEN",
+      "WET"
+     ],
+     [
+      3,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      4,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      7,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      11,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      15,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      16,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      17,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      18,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      23,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "SC",
+      "HARD"
+     ],
+     [
+      28,
+      "SC",
+      "INTER"
+     ],
+     [
+      29,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      30,
+      "GREEN",
+      "WET"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      37,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      39,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      42,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      43,
+      "GREEN",
+      "WET"
+     ],
+     [
+      44,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      45,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      47,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      48,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20015,
+    "regime": "safety_car",
+    "return": -917.4189402837295,
+    "time": 5437.418940283727,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      2,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      3,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      4,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      6,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      7,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      8,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      9,
+      "GREEN",
+      "WET"
+     ],
+     [
+      10,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      11,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      12,
+      "VSC",
+      "MEDIUM"
+     ],
+     [
+      13,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      15,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      18,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      19,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      21,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      27,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      28,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      32,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      33,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      40,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      41,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      43,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      46,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      47,
+      "GREEN",
+      "WET"
+     ],
+     [
+      48,
+      "GREEN",
+      "WET"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20016,
+    "regime": "wet_mixed",
+    "return": -1357.4877114601381,
+    "time": 5877.487711460138,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "WET"
+     ],
+     [
+      2,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      6,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      7,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      11,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      13,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      16,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      23,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      24,
+      "GREEN",
+      "WET"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      28,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      30,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      35,
+      "GREEN",
+      "WET"
+     ],
+     [
+      36,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      38,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      43,
+      "SC",
+      "SOFT"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      46,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      47,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20017,
+    "regime": "dry_green",
+    "return": -1230.8358910779373,
+    "time": 5750.835891077938,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      4,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      6,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      7,
+      "GREEN",
+      "WET"
+     ],
+     [
+      8,
+      "GREEN",
+      "WET"
+     ],
+     [
+      10,
+      "GREEN",
+      "WET"
+     ],
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      16,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      18,
+      "GREEN",
+      "WET"
+     ],
+     [
+      20,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      22,
+      "GREEN",
+      "WET"
+     ],
+     [
+      23,
+      "GREEN",
+      "WET"
+     ],
+     [
+      24,
+      "GREEN",
+      "WET"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      26,
+      "GREEN",
+      "WET"
+     ],
+     [
+      27,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      28,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      30,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "WET"
+     ],
+     [
+      34,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      35,
+      "GREEN",
+      "WET"
+     ],
+     [
+      36,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      37,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      43,
+      "GREEN",
+      "WET"
+     ],
+     [
+      46,
+      "GREEN",
+      "WET"
+     ],
+     [
+      48,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      49,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20018,
+    "regime": "wet_mixed",
+    "return": -1133.1822896745966,
+    "time": 5653.182289674596,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "WET"
+     ],
+     [
+      2,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      3,
+      "GREEN",
+      "WET"
+     ],
+     [
+      7,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      10,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      13,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      17,
+      "GREEN",
+      "WET"
+     ],
+     [
+      18,
+      "VSC",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      22,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      23,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "WET"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      35,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      43,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      44,
+      "GREEN",
+      "WET"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20019,
+    "regime": "safety_car",
+    "return": -1098.635157230945,
+    "time": 5618.635157230944,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      3,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      6,
+      "GREEN",
+      "WET"
+     ],
+     [
+      7,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      10,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      11,
+      "VSC",
+      "INTER"
+     ],
+     [
+      13,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      23,
+      "GREEN",
+      "WET"
+     ],
+     [
+      25,
+      "GREEN",
+      "WET"
+     ],
+     [
+      28,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      30,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      31,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      35,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      37,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      38,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      39,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      40,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      41,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      43,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      46,
+      "GREEN",
+      "WET"
+     ],
+     [
+      47,
+      "GREEN",
+      "WET"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20020,
+    "regime": "wet_mixed",
+    "return": -1047.7286108078526,
+    "time": 5567.728610807854,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      3,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      4,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      17,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      18,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      23,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      26,
+      "GREEN",
+      "WET"
+     ],
+     [
+      27,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      28,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      29,
+      "GREEN",
+      "WET"
+     ],
+     [
+      30,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      32,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      38,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      42,
+      "GREEN",
+      "WET"
+     ],
+     [
+      43,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      46,
+      "GREEN",
+      "WET"
+     ],
+     [
+      47,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20021,
+    "regime": "safety_car",
+    "return": -1055.5621669434536,
+    "time": 5575.562166943455,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "WET"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      7,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      10,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      11,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      12,
+      "GREEN",
+      "WET"
+     ],
+     [
+      13,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      14,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      16,
+      "GREEN",
+      "WET"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "WET"
+     ],
+     [
+      27,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      29,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      30,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      31,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      32,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      33,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      35,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      37,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      38,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      39,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      42,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      43,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      45,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      46,
+      "VSC",
+      "SOFT"
+     ],
+     [
+      47,
+      "VSC",
+      "HARD"
+     ],
+     [
+      48,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20022,
+    "regime": "wet_mixed",
+    "return": -936.3899240867173,
+    "time": 3911.389924086718,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      4,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      7,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      8,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      9,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      12,
+      "GREEN",
+      "WET"
+     ],
+     [
+      14,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      16,
+      "GREEN",
+      "WET"
+     ],
+     [
+      18,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      19,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      20,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      26,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      28,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      29,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      30,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      31,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20023,
+    "regime": "wet_mixed",
+    "return": -1033.3937936751731,
+    "time": 5553.393793675173,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      2,
+      "GREEN",
+      "WET"
+     ],
+     [
+      4,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      6,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      9,
+      "GREEN",
+      "WET"
+     ],
+     [
+      10,
+      "GREEN",
+      "WET"
+     ],
+     [
+      13,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      14,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      16,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      19,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      20,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      22,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      30,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      34,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      37,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      38,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      39,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      42,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      43,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      46,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      47,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      48,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      50,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20024,
+    "regime": "safety_car",
+    "return": -1175.6392322143192,
+    "time": 5695.639232214317,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      6,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      8,
+      "GREEN",
+      "WET"
+     ],
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      10,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      11,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      13,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      14,
+      "GREEN",
+      "WET"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      16,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      17,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "WET"
+     ],
+     [
+      22,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      23,
+      "SC",
+      "HARD"
+     ],
+     [
+      25,
+      "SC",
+      "WET"
+     ],
+     [
+      26,
+      "SC",
+      "MEDIUM"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      32,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      33,
+      "GREEN",
+      "WET"
+     ],
+     [
+      34,
+      "GREEN",
+      "WET"
+     ],
+     [
+      35,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      36,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      38,
+      "GREEN",
+      "WET"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      40,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      41,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      43,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      44,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      46,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20025,
+    "regime": "wet_mixed",
+    "return": -1175.155029187556,
+    "time": 5695.1550291875565,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "WET"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      6,
+      "GREEN",
+      "WET"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      12,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      13,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      16,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      26,
+      "GREEN",
+      "WET"
+     ],
+     [
+      29,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "WET"
+     ],
+     [
+      31,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      32,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      35,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      36,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      38,
+      "SC",
+      "MEDIUM"
+     ],
+     [
+      39,
+      "SC",
+      "HARD"
+     ],
+     [
+      40,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      41,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      42,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      43,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      46,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      48,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      49,
+      "GREEN",
+      "WET"
+     ],
+     [
+      50,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20026,
+    "regime": "safety_car",
+    "return": -1007.3510985203341,
+    "time": 5527.351098520335,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      7,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      8,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      10,
+      "GREEN",
+      "WET"
+     ],
+     [
+      11,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      12,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      14,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      15,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      21,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      22,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      23,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      32,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      34,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      36,
+      "SC",
+      "WET"
+     ],
+     [
+      37,
+      "SC",
+      "INTER"
+     ],
+     [
+      38,
+      "SC",
+      "WET"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      44,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      48,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20027,
+    "regime": "wet_mixed",
+    "return": -1463.1747728817695,
+    "time": 5983.174772881771,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      4,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      5,
+      "GREEN",
+      "WET"
+     ],
+     [
+      7,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      8,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      9,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      10,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      13,
+      "SC",
+      "SOFT"
+     ],
+     [
+      14,
+      "SC",
+      "WET"
+     ],
+     [
+      15,
+      "SC",
+      "SOFT"
+     ],
+     [
+      16,
+      "SC",
+      "WET"
+     ],
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      18,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      24,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      28,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      29,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      35,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      36,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      38,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      39,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      41,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      42,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      43,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      47,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      48,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      49,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20028,
+    "regime": "safety_car",
+    "return": -1143.443284508245,
+    "time": 5663.443284508244,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      3,
+      "GREEN",
+      "WET"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      7,
+      "GREEN",
+      "WET"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      9,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      13,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      16,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      19,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "WET"
+     ],
+     [
+      21,
+      "GREEN",
+      "WET"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      30,
+      "SC",
+      "MEDIUM"
+     ],
+     [
+      31,
+      "SC",
+      "SOFT"
+     ],
+     [
+      32,
+      "SC",
+      "MEDIUM"
+     ],
+     [
+      33,
+      "GREEN",
+      "WET"
+     ],
+     [
+      34,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      35,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      36,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      37,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      38,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      39,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      44,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      46,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      47,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      49,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20029,
+    "regime": "dry_green",
+    "return": -914.2775599969254,
+    "time": 5434.277559996924,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      4,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      6,
+      "GREEN",
+      "WET"
+     ],
+     [
+      7,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      12,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      17,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      18,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      23,
+      "GREEN",
+      "WET"
+     ],
+     [
+      24,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      25,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      35,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      37,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      42,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      43,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      47,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      49,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20030,
+    "regime": "dry_green",
+    "return": -1016.3372273966277,
+    "time": 5536.337227396626,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "WET"
+     ],
+     [
+      6,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      7,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      9,
+      "GREEN",
+      "WET"
+     ],
+     [
+      10,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      12,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      17,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      18,
+      "GREEN",
+      "WET"
+     ],
+     [
+      19,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "WET"
+     ],
+     [
+      22,
+      "GREEN",
+      "WET"
+     ],
+     [
+      24,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "WET"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "WET"
+     ],
+     [
+      32,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      34,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      35,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      44,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      46,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      47,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20031,
+    "regime": "wet_mixed",
+    "return": -1230.592016628859,
+    "time": 5750.59201662886,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "WET"
+     ],
+     [
+      3,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      4,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      7,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      11,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      12,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      14,
+      "GREEN",
+      "WET"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      17,
+      "GREEN",
+      "WET"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      23,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      28,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      29,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      30,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      31,
+      "GREEN",
+      "WET"
+     ],
+     [
+      32,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      37,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      40,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      41,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      46,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      47,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      48,
+      "GREEN",
+      "WET"
+     ],
+     [
+      49,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20032,
+    "regime": "wet_mixed",
+    "return": -970.3194442893173,
+    "time": 3090.3194442893173,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      4,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      6,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      7,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      8,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      9,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      10,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "WET"
+     ],
+     [
+      17,
+      "GREEN",
+      "WET"
+     ],
+     [
+      19,
+      "GREEN",
+      "WET"
+     ],
+     [
+      20,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      22,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      23,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20033,
+    "regime": "wet_mixed",
+    "return": -1036.230584114896,
+    "time": 4961.230584114897,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      7,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      8,
+      "GREEN",
+      "WET"
+     ],
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      11,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      12,
+      "GREEN",
+      "WET"
+     ],
+     [
+      13,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      19,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      22,
+      "GREEN",
+      "WET"
+     ],
+     [
+      23,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      24,
+      "GREEN",
+      "WET"
+     ],
+     [
+      25,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      32,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      35,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      43,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      45,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20034,
+    "regime": "dry_green",
+    "return": -1028.09245149163,
+    "time": 5548.0924514916305,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      3,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      4,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      5,
+      "GREEN",
+      "WET"
+     ],
+     [
+      7,
+      "GREEN",
+      "WET"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      9,
+      "GREEN",
+      "WET"
+     ],
+     [
+      12,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      13,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      15,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      16,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      19,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "WET"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      23,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      26,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      28,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      30,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      31,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      32,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      34,
+      "GREEN",
+      "WET"
+     ],
+     [
+      35,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      36,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      43,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      47,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      49,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20035,
+    "regime": "safety_car",
+    "return": -967.7089591692692,
+    "time": 5487.70895916927,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "WET"
+     ],
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      4,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      7,
+      "GREEN",
+      "WET"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      12,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      13,
+      "GREEN",
+      "WET"
+     ],
+     [
+      14,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      17,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      18,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      19,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      21,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      22,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      24,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      25,
+      "GREEN",
+      "WET"
+     ],
+     [
+      26,
+      "VSC",
+      "WET"
+     ],
+     [
+      30,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      40,
+      "GREEN",
+      "WET"
+     ],
+     [
+      42,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      43,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      47,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20036,
+    "regime": "wet_mixed",
+    "return": -407.10783929745133,
+    "time": 247.10783929745133,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20037,
+    "regime": "wet_mixed",
+    "return": -806.2087244381078,
+    "time": 1881.2087244381078,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      3,
+      "GREEN",
+      "WET"
+     ],
+     [
+      4,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      7,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      8,
+      "GREEN",
+      "WET"
+     ],
+     [
+      10,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      11,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20038,
+    "regime": "wet_mixed",
+    "return": -550.8517002853246,
+    "time": 960.8517002853246,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "WET"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      6,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20039,
+    "regime": "wet_mixed",
+    "return": -774.0771138034918,
+    "time": 1659.0771138034918,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      2,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      5,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      6,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      7,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      13,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20040,
+    "regime": "wet_mixed",
+    "return": -1311.4039918965018,
+    "time": 4951.403991896502,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "WET"
+     ],
+     [
+      5,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      7,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      8,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      9,
+      "GREEN",
+      "WET"
+     ],
+     [
+      10,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      16,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      17,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      18,
+      "GREEN",
+      "WET"
+     ],
+     [
+      22,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      30,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      32,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      34,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      36,
+      "SC",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      42,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20041,
+    "regime": "wet_mixed",
+    "return": -778.3884638216188,
+    "time": 1758.3884638216189,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      2,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      5,
+      "SC",
+      "INTER"
+     ],
+     [
+      7,
+      "SC",
+      "INTER"
+     ],
+     [
+      9,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20042,
+    "regime": "wet_mixed",
+    "return": -1339.5248254717671,
+    "time": 5859.524825471766,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      2,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      5,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      7,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "WET"
+     ],
+     [
+      11,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      12,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      13,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "WET"
+     ],
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      21,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      23,
+      "GREEN",
+      "WET"
+     ],
+     [
+      24,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      25,
+      "SC",
+      "WET"
+     ],
+     [
+      26,
+      "SC",
+      "SOFT"
+     ],
+     [
+      27,
+      "SC",
+      "SOFT"
+     ],
+     [
+      28,
+      "GREEN",
+      "WET"
+     ],
+     [
+      29,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      35,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      42,
+      "GREEN",
+      "WET"
+     ],
+     [
+      44,
+      "GREEN",
+      "WET"
+     ],
+     [
+      45,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      46,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      48,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   },
+   {
+    "seed": 20043,
+    "regime": "wet_mixed",
+    "return": -1099.9846687410281,
+    "time": 5619.984668741029,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      3,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      6,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      7,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      14,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      15,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      18,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      25,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      31,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      32,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      33,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      35,
+      "GREEN",
+      "WET"
+     ],
+     [
+      36,
+      "GREEN",
+      "WET"
+     ],
+     [
+      37,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      39,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      43,
+      "SC",
+      "INTER"
+     ],
+     [
+      44,
+      "SC",
+      "MEDIUM"
+     ],
+     [
+      45,
+      "SC",
+      "SOFT"
+     ],
+     [
+      46,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      48,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      50,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20044,
+    "regime": "wet_mixed",
+    "return": -1071.7894332292174,
+    "time": 5591.789433229218,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      2,
+      "GREEN",
+      "WET"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      6,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      7,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "WET"
+     ],
+     [
+      12,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      15,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      17,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      18,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      19,
+      "GREEN",
+      "WET"
+     ],
+     [
+      20,
+      "GREEN",
+      "WET"
+     ],
+     [
+      21,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      23,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      24,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      26,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      27,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      30,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      33,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      35,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      36,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      37,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      39,
+      "GREEN",
+      "WET"
+     ],
+     [
+      40,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      41,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      42,
+      "GREEN",
+      "WET"
+     ],
+     [
+      43,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      44,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      49,
+      "GREEN",
+      "WET"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20045,
+    "regime": "dry_green",
+    "return": -898.0029045530297,
+    "time": 5418.002904553029,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      3,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      6,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "WET"
+     ],
+     [
+      11,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      12,
+      "GREEN",
+      "WET"
+     ],
+     [
+      13,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      20,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      22,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      23,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      24,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      25,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      26,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      35,
+      "GREEN",
+      "WET"
+     ],
+     [
+      38,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      40,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      41,
+      "GREEN",
+      "WET"
+     ],
+     [
+      43,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      44,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      45,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      46,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      48,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      50,
+      "GREEN",
+      "HARD"
+     ]
+    ]
+   },
+   {
+    "seed": 20046,
+    "regime": "dry_green",
+    "return": -1028.3047617430393,
+    "time": 5548.3047617430375,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      3,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      5,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      7,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      9,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      10,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      13,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      15,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      16,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      17,
+      "GREEN",
+      "WET"
+     ],
+     [
+      18,
+      "GREEN",
+      "WET"
+     ],
+     [
+      19,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      20,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      23,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      24,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      26,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      28,
+      "GREEN",
+      "WET"
+     ],
+     [
+      31,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      32,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      33,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      34,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      36,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      37,
+      "GREEN",
+      "WET"
+     ],
+     [
+      38,
+      "GREEN",
+      "WET"
+     ],
+     [
+      39,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      41,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      42,
+      "GREEN",
+      "WET"
+     ],
+     [
+      44,
+      "GREEN",
+      "WET"
+     ],
+     [
+      45,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      47,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      49,
+      "GREEN",
+      "INTER"
+     ]
+    ]
+   },
+   {
+    "seed": 20047,
+    "regime": "wet_mixed",
+    "return": -1118.6407731185348,
+    "time": 4283.6407731185345,
+    "dnf": "crash",
+    "fia_ok": false,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      5,
+      "GREEN",
+      "WET"
+     ],
+     [
+      6,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      9,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      12,
+      "GREEN",
+      "WET"
+     ],
+     [
+      15,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      16,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      19,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      20,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      23,
+      "SC",
+      "SOFT"
+     ],
+     [
+      24,
+      "SC",
+      "INTER"
+     ],
+     [
+      27,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      28,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      31,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      33,
+      "GREEN",
+      "WET"
+     ],
+     [
+      34,
+      "GREEN",
+      "WET"
+     ],
+     [
+      35,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      36,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      37,
+      "GREEN",
+      "MEDIUM"
+     ]
+    ]
+   },
+   {
+    "seed": 20048,
+    "regime": "wet_mixed",
+    "return": -1147.266830669832,
+    "time": 5667.2668306698315,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      1,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      2,
+      "GREEN",
+      "WET"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      4,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      5,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      7,
+      "GREEN",
+      "WET"
+     ],
+     [
+      10,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      11,
+      "GREEN",
+      "WET"
+     ],
+     [
+      15,
+      "VSC",
+      "WET"
+     ],
+     [
+      16,
+      "VSC",
+      "SOFT"
+     ],
+     [
+      17,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      18,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      20,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      21,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      22,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      24,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      27,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "WET"
+     ],
+     [
+      30,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      31,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      32,
+      "GREEN",
+      "MEDIUM"
+     ],
+     [
+      34,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      35,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      40,
+      "GREEN",
+      "WET"
+     ],
+     [
+      41,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      43,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      44,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      45,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      47,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      49,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      50,
+      "GREEN",
+      "WET"
+     ]
+    ]
+   },
+   {
+    "seed": 20049,
+    "regime": "safety_car",
+    "return": -1136.2317439641672,
+    "time": 5656.2317439641665,
+    "dnf": null,
+    "fia_ok": true,
+    "pit_calls": [
+     [
+      2,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      3,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      6,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      8,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      10,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      11,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      13,
+      "GREEN",
+      "WET"
+     ],
+     [
+      14,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      16,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      19,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      21,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      22,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      23,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      24,
+      "GREEN",
+      "WET"
+     ],
+     [
+      26,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      27,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      28,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      29,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      31,
+      "GREEN",
+      "WET"
+     ],
+     [
+      32,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      33,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      34,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      37,
+      "GREEN",
+      "INTER"
+     ],
+     [
+      40,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      41,
+      "GREEN",
+      "WET"
+     ],
+     [
+      42,
+      "GREEN",
+      "SOFT"
+     ],
+     [
+      43,
+      "GREEN",
+      "WET"
+     ],
+     [
+      44,
+      "GREEN",
+      "HARD"
+     ],
+     [
+      46,
+      "SC",
+      "INTER"
+     ],
+     [
+      47,
+      "SC",
+      "WET"
+     ],
+     [
+      50,
+      "GREEN",
+      "SOFT"
+     ]
+    ]
+   }
+  ]
+ }
+}
