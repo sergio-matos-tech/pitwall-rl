@@ -375,33 +375,24 @@ class PitWallV1App:
         zs = f.micro.render(zone_lbl, True, val_col)
         self.screen.blit(zs, (b1.x + 10, meter.bottom + 9))
 
-        # --- Sub-panel 2: 5-Lap Forecast Radar ---
-        fc_pct = int(round(tr.forecast_5lap * 100))
-        delta_fc = tr.forecast_5lap - wet
-        trend = (
-            "RAIN INCOMING"
-            if delta_fc > 0.10
-            else ("DRYING TREND" if delta_fc < -0.10 else "STEADY")
+        # Policy input and the realized replay trace have distinct labels.
+        ppo_lap = frame.by_key["ppo"].current_lap
+        forecast = f.micro.render(
+            f"PPO L{ppo_lap} FORECAST_5LAP: {tr.forecast_5lap:.3f}", True, COL_RAIN_BLUE
         )
-        trend_col = (
-            COL_RAIN_BLUE
-            if delta_fc > 0.10
-            else (COL_GREEN_OK if delta_fc < -0.10 else COL_TEXT_SOFT)
-        )
-        l2 = f.micro.render(f"5-LAP FORECAST: {fc_pct}%", True, COL_MUTED)
-        self.screen.blit(l2, (b2.x + 10, b2.y + 7))
-        ts = f.micro.render(trend, True, trend_col)
-        self.screen.blit(ts, (b2.right - ts.get_width() - 10, b2.y + 7))
+        self.screen.blit(forecast, (b2.x + 10, b2.y + 5))
+        overlay = f.micro.render("REPLAY OVERLAY (REALIZED)", True, COL_TEXT_SOFT)
+        self.screen.blit(overlay, (b2.x + 10, b2.y + 17))
 
         bars = [wet, *tr.upcoming_wetness_5]
         tags = ("NOW", "+1L", "+2L", "+3L", "+4L", "+5L")
-        chart_top = b2.y + 26
-        chart_bot = b2.bottom - 18
-        max_bh = max(18, chart_bot - chart_top)
+        chart_top = b2.y + 30
+        chart_bot = b2.bottom - 14
+        max_bh = max(2, chart_bot - chart_top)
         slot_w = (b2.width - 20) // 6
         bar_w = max(14, slot_w - 8)
 
-        # Dashed 20% INTER threshold line across forecast bars
+        # Dashed 20% INTER threshold line across realized replay bars
         y_20 = chart_bot - int(round(0.20 * max_bh))
         for dx in range(b2.x + 10, b2.right - 10, 8):
             pygame.draw.line(self.screen, (72, 92, 118), (dx, y_20), (dx + 4, y_20), 1)
@@ -602,12 +593,12 @@ class PitWallV1App:
     # =========================================================================
     def _draw_policy_xray(self, rect: pygame.Rect, frame: RaceFrameStateV1) -> None:
         f = self.fonts
-        sub = "8 ACTIONS  •  LIVE STOCHASTIC POLICY & VALUE INSPECTION"
+        sub = "F5 = FORECAST_5LAP  •  NOISY WETNESS SCALAR"
         cy_top = draw_card(
             self.screen,
             rect,
             f,
-            "AI BRAIN X-RAY  (PPO pi(a|s)  •  DOUBLE-DQN Q(s,a)  •  HEURISTIC RULE)",
+            "POLICY OUTPUTS",
             sub,
             accent=AGENT_COLORS_V1["double_dqn"],
         )
@@ -640,12 +631,14 @@ class PitWallV1App:
             self.screen.blit(ts, (sub_rect.x + 9, sub_rect.y + 5))
 
             if key == "ppo" and car.state_value is not None:
-                meta_txt = f"V(s)={car.state_value:+.0f}"
+                meta_txt = f"F5 {car.forecast_5lap:.3f}  V(s)={car.state_value:+.0f}"
             elif key == "double_dqn" and car.max_q is not None:
-                meta_txt = f"Q*={car.max_q:+.2f}"
+                meta_txt = f"F5 {car.forecast_5lap:.3f}  Q*={car.max_q:+.1f}"
             else:
                 meta_txt = car.rule_reason or mode_tag
             ms = f.micro.render(meta_txt, True, COL_TEXT_SOFT)
+            if key != "heuristic" and ts.get_width() + ms.get_width() + 24 > sub_rect.width:
+                ms = f.micro.render(f"F5 {car.forecast_5lap:.3f}", True, COL_TEXT_SOFT)
             self.screen.blit(ms, (sub_rect.right - ms.get_width() - 8, sub_rect.y + 7))
 
             pygame.draw.line(

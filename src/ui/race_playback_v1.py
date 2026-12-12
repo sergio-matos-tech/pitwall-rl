@@ -132,6 +132,7 @@ class CompetitorLiveStateV1:
     total_reward: float
     stint_sequence: str
     pit_laps: tuple[int, ...]
+    forecast_5lap: float
     action_probs: tuple[float, ...] | None = None
     state_value: float | None = None
     q_values: tuple[float, ...] | None = None
@@ -147,8 +148,8 @@ class TrackEnvironmentStateV1:
     climate_name: str
     rain_regime: RainRegime
     track_wetness: float  # interpolated continuous wetness in [0, 1]
-    forecast_5lap: float  # noisy 5-lap forecast observed by the leader
-    upcoming_wetness_5: tuple[float, ...]  # 5 upcoming lap wetness levels for radar bars
+    forecast_5lap: float  # PPO's actual observed scalar for the displayed decision
+    upcoming_wetness_5: tuple[float, ...]  # realized values for the replay overlay
     track_status: TrackStatus
     neutral_laps_left: int
     current_pit_loss_s: float  # 22.0, 14.0, or 11.0
@@ -251,7 +252,6 @@ class RacePlaybackV1:
         self._regime_sched: np.ndarray = np.zeros(56, dtype=np.int64)
         self._status_sched: np.ndarray = np.zeros(51, dtype=np.int64)
         self._neutral_left_sched: np.ndarray = np.zeros(51, dtype=np.int64)
-        self._forecast_obs: np.ndarray = np.zeros(51, dtype=np.float64)
         self._radio_all: list[RadioMessageV1] = []
         self._dramatic_windows: list[tuple[float, float]] = []
 
@@ -272,9 +272,6 @@ class RacePlaybackV1:
             self._regime_sched = sched.rain_regime.copy()
             self._status_sched = sched.status.copy()
             self._neutral_left_sched = sched.neutral_left.copy()
-            self._forecast_obs = np.clip(
-                sched.forecast_true + sched.forecast_noise, 0.0, 1.0
-            )
 
         if key == "heuristic":
             self.heuristic_bot.reset()
@@ -435,7 +432,7 @@ class RacePlaybackV1:
                         speaker_key="weather",
                         text=(
                             f"Rain hits Interlagos! Wetness {pr.wetness * 100:.0f}% "
-                            f"(5-lap forecast {pr.forecast_5lap * 100:.0f}%)"
+                            f"(5-lap forecast {pr.forecast_5lap:.0%} wetness)"
                         ),
                     )
                 )
@@ -521,7 +518,7 @@ class RacePlaybackV1:
                         and rec.forecast_5lap >= 0.22
                     ):
                         msg = (
-                            f"BOX BOX -> {comp_name} (Forecast {rec.forecast_5lap * 100:.0f}% rain "
+                            f"BOX BOX -> {comp_name} (Forecast {rec.forecast_5lap:.0%} wetness "
                             f"— anticipatory undercut!)"
                         )
                     elif (
@@ -543,7 +540,7 @@ class RacePlaybackV1:
                     ):
                         msg = (
                             f"BOX -> {comp_name} slicks in brief dry lull "
-                            f"(ignores {rec.forecast_5lap * 100:.0f}% rain forecast!)"
+                            f"(forecast was {rec.forecast_5lap:.0%} wetness)"
                         )
                     elif rec.post_compound in (CompoundV1.INTER, CompoundV1.WET):
                         msg = (
@@ -607,7 +604,7 @@ class RacePlaybackV1:
                         speaker_key="ppo",
                         text=(
                             f"Holding INTER through false-dry lull "
-                            f"(Forecast {pr.forecast_5lap * 100:.0f}% rain incoming!)"
+                            f"(Forecast {pr.forecast_5lap:.0%} wetness)"
                         ),
                     )
                 )
@@ -661,6 +658,10 @@ class RacePlaybackV1:
     @property
     def dramatic_windows(self) -> list[tuple[float, float]]:
         return list(self._dramatic_windows)
+
+    def lap_trace(self, key: str) -> tuple[LapTelemetryV1, ...]:
+        """Return the read-only decision and timing trace for a competitor."""
+        return tuple(self._traces[key])
 
     def advance(self, dt_seconds: float, speed_mult: float = 1.0) -> RaceFrameStateV1:
         if dt_seconds > 0.0 and not self.is_finished:
@@ -737,6 +738,7 @@ class RacePlaybackV1:
                 "total_reward": total_reward,
                 "stint_sequence": self._stints[key],
                 "pit_laps": self._pit_laps[key],
+                "forecast_5lap": last.forecast_5lap,
                 "action_probs": last.action_probs,
                 "state_value": last.state_value,
                 "q_values": last.q_values,
@@ -872,6 +874,7 @@ class RacePlaybackV1:
             "total_reward": total_reward,
             "stint_sequence": live_stint_str,
             "pit_laps": self._pit_laps[key],
+            "forecast_5lap": rec.forecast_5lap,
             "action_probs": rec.action_probs,
             "state_value": rec.state_value,
             "q_values": rec.q_values,
@@ -965,6 +968,7 @@ class RacePlaybackV1:
                 total_reward=float(c["total_reward"]),  # type: ignore[arg-type]
                 stint_sequence=str(c["stint_sequence"]),
                 pit_laps=c["pit_laps"],  # type: ignore[arg-type]
+                forecast_5lap=float(c["forecast_5lap"]),  # type: ignore[arg-type]
                 action_probs=c["action_probs"],  # type: ignore[arg-type]
                 state_value=c["state_value"],  # type: ignore[arg-type]
                 q_values=c["q_values"],  # type: ignore[arg-type]
@@ -982,7 +986,7 @@ class RacePlaybackV1:
         lead_lap_0 = int(np.clip(leader.current_lap - 1, 0, self.total_laps - 1))
         ppo_lap_0 = int(np.clip(ppo_live.current_lap - 1, 0, self.total_laps - 1))
 
-        ref_lap_0 = ppo_lap_0 if not ppo_live.finished else lead_lap_0
+        ref_lap_0 = ppo_lap_0
         live_wetness = float(np.clip(self._wetness_sched[ref_lap_0], 0.0, 1.0))
         regime_now = RainRegime(int(self._regime_sched[ref_lap_0]))
         if self.is_finished:
@@ -1019,7 +1023,7 @@ class RacePlaybackV1:
             climate_name=self._climate_name,
             rain_regime=regime_now,
             track_wetness=live_wetness,
-            forecast_5lap=float(self._forecast_obs[ref_lap_0]),
+            forecast_5lap=ppo_live.forecast_5lap,
             upcoming_wetness_5=upcoming_5,
             track_status=status_now,
             neutral_laps_left=n_left_now,

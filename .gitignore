@@ -81,3 +81,4 @@ logs/
 # Local backup vault
 .local_vault/
 /docs/*.md
+!/docs/TECHNICAL_NOTES.md

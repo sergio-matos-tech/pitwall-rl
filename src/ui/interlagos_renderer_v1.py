@@ -840,29 +840,20 @@ class InterlagosRendererV1:
         """Compact translucent 5-lap Weather Radar HUD in top-left of circuit canvas."""
         f = self.fonts
         tr = frame.track
-        box = pygame.Rect(rect.x + 18, rect.y + 100, 198, 78)
+        box = pygame.Rect(rect.x + 18, rect.y + 100, 210, 92)
         glass = pygame.Surface((box.width, box.height), pygame.SRCALPHA)
         pygame.draw.rect(glass, (11, 15, 23, 218), glass.get_rect(), border_radius=8)
         pygame.draw.rect(glass, (56, 189, 248, 130), glass.get_rect(), width=1, border_radius=8)
         surface.blit(glass, box.topleft)
 
+        ppo_lap = frame.by_key["ppo"].current_lap
         hdr = f.micro.render(
-            f"RADAR 5L FORECAST: {tr.forecast_5lap * 100:2.0f}%", True, COL_RAIN_BLUE
+            f"PPO L{ppo_lap} FORECAST_5LAP: {tr.forecast_5lap:.3f}", True, COL_RAIN_BLUE
         )
         surface.blit(hdr, (box.x + 10, box.y + 6))
 
-        regime_txt = tr.rain_regime.name
-        reg_col = (
-            COL_WET_DEEP
-            if tr.rain_regime == RainRegime.HEAVY
-            else (
-                COL_RAIN_BLUE
-                if tr.rain_regime in (RainRegime.SHOWER, RainRegime.DRIZZLE)
-                else COL_MUTED
-            )
-        )
-        r_surf = f.micro.render(regime_txt, True, reg_col)
-        surface.blit(r_surf, (box.right - r_surf.get_width() - 10, box.y + 6))
+        label = f.micro.render("REPLAY OVERLAY (REALIZED)", True, COL_TEXT_SOFT)
+        surface.blit(label, (box.x + 10, box.y + 20))
 
         bars = [tr.track_wetness, *tr.upcoming_wetness_5]
         labels = ("NOW", "+1", "+2", "+3", "+4", "+5")

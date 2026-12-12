@@ -11,6 +11,7 @@ import numpy as np
 import pytest
 
 import src.envs  # noqa: F401
+from scripts.benchmark_v1 import run_benchmark
 from src.envs.race_v1_config import CompoundV1, TrackStatus
 from src.ui.pitwall_v1_ui import PitWallV1App
 from src.ui.race_playback_v1 import HIGHLIGHT_SEEDS, RacePlaybackV1
@@ -18,6 +19,23 @@ from src.ui.race_playback_v1 import HIGHLIGHT_SEEDS, RacePlaybackV1
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PPO_CKPT = PROJECT_ROOT / "checkpoints" / "v1_ppo.pt"
 DDQN_CKPT = PROJECT_ROOT / "checkpoints" / "v1_ddqn.pt"
+
+
+def test_replay_actions_and_times_match_benchmark() -> None:
+    seed = 20003
+    benchmark = run_benchmark(PPO_CKPT, DDQN_CKPT, (seed,))
+    playback = RacePlaybackV1(PPO_CKPT, DDQN_CKPT, seed=seed, device="cpu")
+    for replay_key, benchmark_key in (
+        ("ppo", "ppo"), ("double_dqn", "ddqn"), ("heuristic", "heuristic")
+    ):
+        trace = playback.lap_trace(replay_key)
+        race = benchmark[benchmark_key][0]
+        assert [lap.action_name for lap in trace] == [lap["action"] for lap in race.laps_log]
+        assert [lap.end_cum_time for lap in trace] == [lap["cum_time"] for lap in race.laps_log]
+        assert trace[-1].end_cum_time == race.race_time
+    frame = playback.seek_to_lap(13, key="ppo")
+    assert frame.track.forecast_5lap == benchmark["ppo"][0].laps_log[12]["forecast"]
+    assert frame.by_key["ppo"].forecast_5lap == frame.track.forecast_5lap
 
 
 @pytest.mark.skipif(

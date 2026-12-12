@@ -29,6 +29,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import imageio_ffmpeg
+import pygame
 import numpy as np
 from PIL import Image
 
@@ -238,6 +239,45 @@ def export_dramatic_screenshot(
     return output_path
 
 
+def export_rain_undercut_crop(
+    output_path: Path, ppo_checkpoint: Path, ddqn_checkpoint: Path
+) -> None:
+    """Render the launch preview from the annotated lap-13 PPO replay."""
+    playback = RacePlaybackV1(ppo_checkpoint, ddqn_checkpoint, seed=20003, device="cpu")
+    app = PitWallV1App(playback, width=1920, height=1080, headless=True, broadcast_mode=True)
+    try:
+        frame = playback.seek_to_lap(13, lap_fraction=0.935, key="ppo")
+        app.render_frame(frame, dt_anim=0.0)
+        view = pygame.Surface((1120, 392))
+        view.fill((12, 20, 33))
+        crop = app.screen.subsurface(pygame.Rect(690, 365, 280, 350))
+        view.blit(crop, (20, 20))
+        pygame.draw.rect(view, (58, 87, 104), (20, 20, 280, 350), width=1)
+        pygame.draw.line(view, (69, 220, 174), (194, 291), (269, 291), width=2)
+        pygame.draw.circle(view, (69, 220, 174), (184, 291), 10, width=2)
+
+        def label(value: str, pos: tuple[int, int], size: int, *, accent: bool = False) -> None:
+            font_path = pygame.font.match_font("segoeui,dejavusans", bold=accent)
+            font = pygame.font.Font(font_path, size)
+            color = (95, 239, 190) if accent else (229, 238, 250)
+            view.blit(font.render(value, True, color), pos)
+
+        ppo = playback.lap_trace("ppo")
+        label("INTERLAGOS  /  REPLAY 20003", (335, 32), 22, accent=True)
+        label("PPO pits one lap before the rain", (335, 68), 41, accent=True)
+        pygame.draw.line(view, (58, 87, 104), (335, 132), (1078, 132))
+        label("LAP 13   BOX FOR INTERMEDIATES", (335, 155), 25, accent=True)
+        label(f"Track {ppo[12].wetness:.0%} wet  ·  PPO’s noisy forecast: {ppo[12].forecast_5lap:.3f}",
+              (335, 196), 25)
+        label("LAP 14   RAIN ARRIVES", (335, 254), 25, accent=True)
+        label(f"Track {ppo[13].wetness:.0%} wet  ·  PPO starts the lap on INTER", (335, 295), 25)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        pygame.image.save(view, str(output_path))
+    finally:
+        app.close()
+    print(f"[PNG Exported] {output_path}", flush=True)
+
+
 def run_phase2_bundle(
     ppo_checkpoint: Path,
     ddqn_checkpoint: Path,
@@ -323,6 +363,7 @@ def main() -> None:
         action="store_true",
         help="Export only the two 1080p PNG screenshots for quick visual QA",
     )
+    parser.add_argument("--rain-undercut-crop", action="store_true", help="Export only the README preview PNG.")
     parser.add_argument(
         "--videos-dir",
         type=Path,
@@ -334,6 +375,12 @@ def main() -> None:
         default=PROJECT_ROOT / "docs" / "figures",
     )
     args = parser.parse_args()
+
+    if args.rain_undercut_crop:
+        export_rain_undercut_crop(
+            args.figures_dir / "pitwall_v1_rain_undercut_crop.png", args.ppo, args.ddqn
+        )
+        return
 
     if args.screenshots_only:
         export_dramatic_screenshot(
