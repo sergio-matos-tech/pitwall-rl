@@ -69,7 +69,9 @@ desktop.ini
 # Reinforcement Learning & Simulation outputs
 runs/
 tensorboard/
-checkpoints/
+checkpoints/*
+!checkpoints/v1_ppo.pt
+!checkpoints/v1_ddqn.pt
 models/*
 !models/dqn_race_strategy.pt
 !models/ppo_race_strategy.pt
