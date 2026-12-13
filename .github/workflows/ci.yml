@@ -24,8 +24,14 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-cpu.txt
       - run: python -m pip install -r requirements-cpu.txt
+      - run: python -m pip install -e . --no-deps
       - run: python -m pip check
-      - run: python -m ruff check --select E9,F63,F7,F82 src tests
+      - run: python -m ruff check src scripts tests
       - run: python -m pytest -q -p no:cacheprovider
       - run: python scripts/run_pitwall_v1.py --check-headless
       - run: python scripts/benchmark_v1.py --smoke
+      - name: Installed CLI smoke tests outside checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          pitwall-v1 --check-headless
+          pitwall-benchmark-v1 --smoke

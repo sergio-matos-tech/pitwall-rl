@@ -27,7 +27,6 @@ import numpy.typing as npt
 
 from src.envs.race_v1_config import (
     DRY_COMPOUNDS,
-    Climate,
     CompoundV1,
     RaceConfigV1,
     RainRegime,

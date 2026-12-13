@@ -13,7 +13,7 @@ import src.envs  # noqa: F401
 from src.agents.dqn_v1 import DQNAgentV1, DQNV1Config
 from src.agents.ppo_v1 import PPOAgentV1, PPOV1Config
 from src.envs import RaceStrategyV1Env
-from src.evaluation.race_runner_v1 import AgentPolicy, run_race
+from src.evaluation.race_runner_v1 import AgentPolicy
 from src.training.vec_env import (
     TEST_SEEDS,
     TRAIN_SEED_START,

@@ -330,7 +330,6 @@ class InterlagosRendererV1:
         self._ensure_geometry(rect, show_controls=show_controls)
         tr = frame.track
         status = tr.track_status
-        wet = tr.track_wetness
 
         # Card container (pulses amber border when SC/VSC is active)
         pygame.draw.rect(surface, COL_CARD, rect, border_radius=12)

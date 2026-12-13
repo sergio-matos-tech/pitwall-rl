@@ -18,19 +18,15 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from typing import Any
 
 import gymnasium as gym
 from gymnasium.utils.env_checker import check_env
 import numpy as np
 
 # Ensure src is in python path
-import src.envs
+import src.envs  # noqa: F401 - registers the environments
 from src.envs.race_strategy_env import (
-    PaceMode,
     RaceAction,
-    RaceConfig,
-    RaceStrategyEnv,
     TireCompound,
 )
 

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import gymnasium as gym
 from gymnasium.envs.registration import register
 
 from src.envs.race_strategy_env import (

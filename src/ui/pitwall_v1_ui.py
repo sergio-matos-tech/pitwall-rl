@@ -19,7 +19,7 @@ import math
 import numpy as np
 import pygame
 
-from src.envs.race_v1_config import RainRegime, TrackStatus
+from src.envs.race_v1_config import TrackStatus
 from src.ui.interlagos_renderer_v1 import InterlagosRendererV1
 from src.ui.race_playback_v1 import RaceFrameStateV1, RacePlaybackV1
 from src.ui.theme_v1 import (
@@ -36,7 +36,6 @@ from src.ui.theme_v1 import (
     COL_MUTED,
     COL_RAIN_BLUE,
     COL_SC_AMBER,
-    COL_SC_BRIGHT,
     COL_TEXT,
     COL_TEXT_SOFT,
     COL_WET_DEEP,

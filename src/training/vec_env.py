@@ -13,7 +13,6 @@ auto-reset semantics suited to on-policy / off-policy batched collection:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 import numpy as np
 import numpy.typing as npt
