@@ -21,8 +21,8 @@ PPO_CKPT = PROJECT_ROOT / "checkpoints" / "v1_ppo.pt"
 DDQN_CKPT = PROJECT_ROOT / "checkpoints" / "v1_ddqn.pt"
 
 
-def test_replay_actions_and_times_match_benchmark() -> None:
-    seed = 20003
+@pytest.mark.parametrize("seed", [20003, 20043, 20036])
+def test_replay_actions_and_times_match_benchmark(seed: int) -> None:
     benchmark = run_benchmark(PPO_CKPT, DDQN_CKPT, (seed,))
     playback = RacePlaybackV1(PPO_CKPT, DDQN_CKPT, seed=seed, device="cpu")
     for replay_key, benchmark_key in (
@@ -33,9 +33,10 @@ def test_replay_actions_and_times_match_benchmark() -> None:
         assert [lap.action_name for lap in trace] == [lap["action"] for lap in race.laps_log]
         assert [lap.end_cum_time for lap in trace] == [lap["cum_time"] for lap in race.laps_log]
         assert trace[-1].end_cum_time == race.race_time
-    frame = playback.seek_to_lap(13, key="ppo")
-    assert frame.track.forecast_5lap == benchmark["ppo"][0].laps_log[12]["forecast"]
-    assert frame.by_key["ppo"].forecast_5lap == frame.track.forecast_5lap
+    if len(benchmark["ppo"][0].laps_log) >= 13:
+        frame = playback.seek_to_lap(13, key="ppo")
+        assert frame.track.forecast_5lap == benchmark["ppo"][0].laps_log[12]["forecast"]
+        assert frame.by_key["ppo"].forecast_5lap == frame.track.forecast_5lap
 
 
 @pytest.mark.skipif(

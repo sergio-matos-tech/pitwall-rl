@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from typing import Any, Protocol, Callable, TypedDict
 
 import numpy as np
 import numpy.typing as npt
 
 from src.agents.reactive_heuristic_v1 import ReactiveHeuristicBot
-from src.agents.forecast_heuristic_v1 import ForecastAwareHeuristicBot
 from src.envs.race_strategy_env_v1 import RaceStrategyV1Env
 from src.envs.race_v1_config import Climate, RaceActionV1, TrackStatus
 
@@ -32,6 +31,26 @@ class Policy(Protocol):
     def act(self, obs: npt.NDArray[np.float32]) -> int: ...
 
 
+class Bot(Protocol):
+    def reset(self) -> None: ...
+    def act(self, obs: npt.NDArray[np.float32]) -> int: ...
+
+
+class GreedyAgent(Protocol):
+    def select_action(self, obs: npt.NDArray[np.float32], eval_mode: bool = True) -> int: ...
+
+
+class LapRecord(TypedDict):
+    lap: int
+    action: int
+    observation: npt.NDArray[np.float32]
+    before: dict[str, Any]
+    after: dict[str, Any]
+    reward: float
+    total_reward: float
+    inspection: dict[str, Any]
+
+
 class BotPolicy:
     """Adapter for :class:`ReactiveHeuristicBot`."""
 
@@ -39,7 +58,7 @@ class BotPolicy:
 
     def __init__(
         self,
-        bot: ReactiveHeuristicBot | ForecastAwareHeuristicBot | None = None,
+        bot: Bot | None = None,
         name: str = "heuristic",
     ) -> None:
         self.bot = bot if bot is not None else ReactiveHeuristicBot()
@@ -55,7 +74,7 @@ class BotPolicy:
 class AgentPolicy:
     """Adapter for greedy PPO / DQN agents exposing ``select_action(obs)``."""
 
-    def __init__(self, agent: Any, name: str) -> None:
+    def __init__(self, agent: GreedyAgent, name: str) -> None:
         self.agent = agent
         self.name = name
 
@@ -121,6 +140,7 @@ class RaceResult:
     dry_out_lap: int | None
     neutral_windows: list[tuple[int, int, str]]
     laps_log: list[dict[str, Any]] = field(default_factory=list)
+    telemetry: list[LapRecord] = field(default_factory=list)
     fuel_at_finish: float | None = None
     tyres_run: list[str] = field(default_factory=list)
 
@@ -177,6 +197,7 @@ def run_race(
     seed: int,
     options: dict[str, Any] | None = None,
     keep_log: bool = True,
+    inspect: Callable[[npt.NDArray[np.float32], int], dict[str, Any]] | None = None,
 ) -> RaceResult:
     """Run one full race with ``policy`` on ``seed``."""
     obs, info = env.reset(seed=seed, options=options)
@@ -188,15 +209,13 @@ def run_race(
     pit_calls: list[tuple[int, str, str]] = []
     stints = [info["current_compound"][0]]
     log: list[dict[str, Any]] = []
+    telemetry: list[LapRecord] = []
     while not done:
         lap = info["current_lap"] + 1
         action = policy.act(obs)
-        pre = {
-            "wetness": float(obs[7]),
-            "forecast": float(obs[8]),
-            "traffic": float(obs[11]),
-            "wear": float(obs[1]),
-        }
+        inspection = inspect(obs, action) if inspect is not None else {}
+        before = info
+        observation = obs.copy() if keep_log else None
         compound_before = info["current_compound"]
         obs, reward, terminated, truncated, info = env.step(action)
         total += float(reward)
@@ -205,6 +224,18 @@ def run_race(
             pit_calls.append((lap, info["lap_status"], info["current_compound"]))
             stints.append(info["current_compound"][0])
         if keep_log:
+            assert observation is not None
+            telemetry.append(LapRecord(
+                lap=lap, action=action, observation=observation, before=before,
+                after=info, reward=float(reward), total_reward=total, inspection=inspection,
+            ))
+            record = telemetry[-1]
+            pre = {
+                "wetness": float(record["observation"][7]),
+                "forecast": float(record["observation"][8]),
+                "traffic": float(record["observation"][11]),
+                "wear": float(record["observation"][1]),
+            }
             log.append(
                 {
                     "lap": lap,
@@ -240,6 +271,7 @@ def run_race(
         pit_calls=pit_calls,
         stints="->".join(stints),
         laps_log=log,
+        telemetry=telemetry,
         fuel_at_finish=info["fuel_at_finish"],
         tyres_run=info["tyres_run"],
         **ctx,

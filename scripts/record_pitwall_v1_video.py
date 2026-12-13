@@ -64,8 +64,8 @@ def build_adaptive_schedule(
     t_grid = np.linspace(0.0, t_max, grid_n)
     weight = np.ones(grid_n, dtype=np.float64)
 
-    ppo_recs = playback._traces["ppo"]
-    heu_recs = playback._traces["heuristic"]
+    ppo_recs = playback.lap_trace("ppo")
+    heu_recs = playback.lap_trace("heuristic")
 
     # Launch lap 1 slightly slower
     if ppo_recs:

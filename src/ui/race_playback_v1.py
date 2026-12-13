@@ -23,6 +23,7 @@ from src.agents.dqn_v1 import DQNAgentV1
 from src.agents.ppo_v1 import PPOAgentV1
 from src.agents.reactive_heuristic_v1 import ReactiveHeuristicBot
 from src.envs.race_strategy_env_v1 import RaceStrategyV1Env
+from src.evaluation.race_runner_v1 import AgentPolicy, BotPolicy, run_race
 from src.envs.race_v1_config import (
     DRY_COMPOUNDS,
     Climate,
@@ -262,9 +263,30 @@ class RacePlaybackV1:
     ) -> tuple[list[LapTelemetryV1], str, tuple[int, ...]]:
         """Execute one deterministic 50-lap episode on `RaceStrategy-v1`."""
         env = RaceStrategyV1Env()
-        obs, info = env.reset(seed=seed)
-        self.total_laps = int(env.config.total_laps)
+        policies = {
+            "ppo": AgentPolicy(self.ppo_agent, "ppo"),
+            "double_dqn": AgentPolicy(self.ddqn_agent, "double_dqn"),
+            "heuristic": BotPolicy(self.heuristic_bot),
+        }
+        if key not in policies:
+            raise ValueError(f"Unknown competitor key: {key}")
 
+        def inspect(obs: np.ndarray, action: int) -> dict:
+            if key == "ppo":
+                return {
+                    "action_probs": tuple(float(x) for x in self.ppo_agent.action_probs(obs)),
+                    "state_value": float(self.ppo_agent.state_value(obs)),
+                }
+            if key == "double_dqn":
+                q = self.ddqn_agent.q_values(obs)
+                return {"q_values": tuple(float(x) for x in q), "max_q": float(np.max(q))}
+            return {
+                "rule_vector": tuple(1.0 if idx == action else 0.0 for idx in range(len(RaceActionV1))),
+                "rule_reason": _short_rule_badge(self.heuristic_bot.last_reason),
+            }
+
+        result = run_race(env, policies[key], seed, inspect=inspect)
+        self.total_laps = int(env.config.total_laps)
         if key == "ppo":
             sched = env.schedule
             self._climate_name = Climate(sched.climate).name
@@ -273,132 +295,42 @@ class RacePlaybackV1:
             self._status_sched = sched.status.copy()
             self._neutral_left_sched = sched.neutral_left.copy()
 
-        if key == "heuristic":
-            self.heuristic_bot.reset()
-
         records: list[LapTelemetryV1] = []
-        stint_letters: list[str] = [CompoundV1[info["current_compound"]].name[0]]
-        pit_laps: list[int] = []
-        cum_reward = 0.0
-        done = False
-        lap_idx = 0
-
-        while not done:
-            lap_1idx = lap_idx + 1
+        for row in result.telemetry:
+            info, step_info, obs = row["before"], row["after"], row["observation"]
+            action = RaceActionV1(row["action"])
             comp_before = CompoundV1[info["current_compound"]]
-            wear_before = float(info["tire_wear"])
-            fuel_before = float(info["fuel_kg"])
-            traffic_before = float(obs[11])
-            wetness_now = float(obs[7])
-            forecast_now = float(obs[8])
-            start_cum_t = float(info["cumulative_time"])
-            status_now = TrackStatus(int(env.schedule.status[lap_idx]))
-            n_left = int(env.schedule.neutral_left[lap_idx])
-
-            probs_tuple: tuple[float, ...] | None = None
-            val_est: float | None = None
-            q_tuple: tuple[float, ...] | None = None
-            max_q_val: float | None = None
-            rule_vec: tuple[float, ...] | None = None
-            rule_lbl: str | None = None
-
-            if key == "ppo":
-                action = self.ppo_agent.select_action(obs, eval_mode=True)
-                probs = self.ppo_agent.action_probs(obs)
-                probs_tuple = tuple(float(x) for x in probs)
-                val_est = float(self.ppo_agent.state_value(obs))
-            elif key == "double_dqn":
-                q_vals = self.ddqn_agent.q_values(obs)
-                action = int(np.argmax(q_vals))
-                q_tuple = tuple(float(x) for x in q_vals)
-                max_q_val = float(np.max(q_vals))
-            elif key == "heuristic":
-                action = self.heuristic_bot.act(obs)
-                rule_vec = tuple(
-                    1.0 if idx == action else 0.0 for idx in range(len(RaceActionV1))
-                )
-                rule_lbl = _short_rule_badge(self.heuristic_bot.last_reason)
-            else:
-                raise ValueError(f"Unknown competitor key: {key}")
-
-            act_enum = RaceActionV1(action)
-            is_pit = act_enum >= RaceActionV1.PIT_SOFT
             comp_props = env.config.compounds[comp_before]
-            pace_mult = (
-                1.55
-                if act_enum == RaceActionV1.PUSH
-                else (0.70 if act_enum == RaceActionV1.CONSERVE else 1.00)
+            wear_before = float(info["tire_wear"])
+            pace_mult = 1.55 if action == RaceActionV1.PUSH else (
+                0.70 if action == RaceActionV1.CONSERVE else 1.00
             )
-            wear_end_est = float(
-                np.clip(
-                    wear_before
-                    + comp_props.base_wear_rate
-                    * pace_mult
-                    * (1.0 + 0.5 * (wear_before**2)),
-                    0.0,
-                    1.0,
-                )
-            )
-
-            next_obs, reward, terminated, truncated, step_info = env.step(action)
-            cum_reward += float(reward)
-            done = bool(terminated or truncated)
-
-            post_comp = CompoundV1[step_info["current_compound"]]
-            if step_info["is_pit_stop"]:
-                letter = "I" if post_comp == CompoundV1.INTER else (
-                    "W" if post_comp == CompoundV1.WET else post_comp.name[0]
-                )
-                stint_letters.append(letter)
-                pit_laps.append(lap_1idx)
-
-            records.append(
-                LapTelemetryV1(
-                    lap=lap_1idx,
-                    action=action,
-                    action_name=act_enum.name,
-                    stint_compound=comp_before,
-                    post_compound=post_comp,
-                    wear_start=wear_before,
-                    wear_stint_end=wear_end_est if is_pit else float(step_info["tire_wear"]),
-                    wear_post=float(step_info["tire_wear"]),
-                    cliff_threshold=float(comp_props.cliff_threshold),
-                    fuel_start=fuel_before,
-                    fuel_post=float(step_info["fuel_kg"]),
-                    traffic_start=traffic_before,
-                    wetness=wetness_now,
-                    forecast_5lap=forecast_now,
-                    track_status=status_now,
-                    neutral_laps_left=n_left,
-                    pit_loss=float(step_info["pit_loss"]),
-                    wetness_penalty=float(step_info["wetness_penalty"]),
-                    traffic_penalty=float(step_info["traffic_penalty"]),
-                    lap_time=float(step_info["lap_time"]),
-                    start_cum_time=start_cum_t,
-                    end_cum_time=float(step_info["cumulative_time"]),
-                    reward=float(reward),
-                    cum_reward=cum_reward,
-                    pit_stops_after=int(step_info["pit_stops_count"]),
-                    fia_ok_after=bool(step_info["valid_strategy"])
-                    and not bool(step_info["is_dnf"]),
-                    fia_waived_after=bool(step_info["fia_waived_by_wet_tire"]),
-                    is_pit_stop=bool(step_info["is_pit_stop"]),
-                    is_spin=bool(step_info["is_spin"]),
-                    is_dnf=bool(step_info["is_dnf"]),
-                    dnf_reason=step_info["dnf_reason"],
-                    action_probs=probs_tuple,
-                    state_value=val_est,
-                    q_values=q_tuple,
-                    max_q=max_q_val,
-                    rule_vector=rule_vec,
-                    rule_reason=rule_lbl,
-                )
-            )
-            obs = next_obs
-            info = step_info
-            lap_idx += 1
-
-        return records, "->".join(stint_letters), tuple(pit_laps)
+            wear_end_est = float(np.clip(
+                wear_before + comp_props.base_wear_rate * pace_mult
+                * (1.0 + 0.5 * wear_before**2), 0.0, 1.0
+            ))
+            records.append(LapTelemetryV1(
+                lap=row["lap"], action=int(action), action_name=action.name,
+                stint_compound=comp_before, post_compound=CompoundV1[step_info["current_compound"]],
+                wear_start=wear_before,
+                wear_stint_end=wear_end_est if action >= RaceActionV1.PIT_SOFT else float(step_info["tire_wear"]),
+                wear_post=float(step_info["tire_wear"]), cliff_threshold=float(comp_props.cliff_threshold),
+                fuel_start=float(info["fuel_kg"]), fuel_post=float(step_info["fuel_kg"]),
+                traffic_start=float(obs[11]), wetness=float(obs[7]), forecast_5lap=float(obs[8]),
+                track_status=TrackStatus(int(env.schedule.status[row["lap"] - 1])),
+                neutral_laps_left=int(env.schedule.neutral_left[row["lap"] - 1]),
+                pit_loss=float(step_info["pit_loss"]), wetness_penalty=float(step_info["wetness_penalty"]),
+                traffic_penalty=float(step_info["traffic_penalty"]), lap_time=float(step_info["lap_time"]),
+                start_cum_time=float(info["cumulative_time"]), end_cum_time=float(step_info["cumulative_time"]),
+                reward=row["reward"], cum_reward=row["total_reward"],
+                pit_stops_after=int(step_info["pit_stops_count"]),
+                fia_ok_after=bool(step_info["valid_strategy"]) and not bool(step_info["is_dnf"]),
+                fia_waived_after=bool(step_info["fia_waived_by_wet_tire"]),
+                is_pit_stop=bool(step_info["is_pit_stop"]), is_spin=bool(step_info["is_spin"]),
+                is_dnf=bool(step_info["is_dnf"]), dnf_reason=step_info["dnf_reason"],
+                **row["inspection"],
+            ))
+        return records, result.stints, tuple(lap for lap, _, _ in result.pit_calls)
 
     def _build_radio_and_highlights(self) -> None:
         """Synthesize human-readable F1 Team Radio events strictly from real transitions."""
