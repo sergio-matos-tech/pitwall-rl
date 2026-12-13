@@ -183,7 +183,7 @@ class RaceStrategyV1Env(gym.Env[npt.NDArray[np.float32], int]):
         sc = cfg.safety_car
         sched = self._schedule
         t = self._lap
-        if t >= cfg.total_laps:
+        if t >= cfg.total_laps or self._dnf_reason is not None:
             raise RuntimeError("Episode already finished; call reset().")
 
         act = RaceActionV1(int(action))

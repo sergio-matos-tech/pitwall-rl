@@ -29,6 +29,20 @@ DRY = np.zeros(T + 1)
 GREEN = np.zeros(T + 1, dtype=int)
 
 
+def test_step_after_crash_is_rejected_without_mutation() -> None:
+    import pickle
+
+    env = RaceStrategyV1Env()
+    env.reset(seed=20036)
+    env.step(RaceActionV1.PUSH)
+    _, _, terminated, _, info = env.step(RaceActionV1.PIT_WET)
+    assert terminated and info["dnf_reason"] == "crash"
+    before = pickle.dumps((env.get_state(), env.lap_history))
+    with pytest.raises(RuntimeError, match="Episode already finished"):
+        env.step(RaceActionV1.PUSH)
+    assert pickle.dumps((env.get_state(), env.lap_history)) == before
+
+
 def make_env(**kwargs) -> RaceStrategyV1Env:
     return RaceStrategyV1Env(**kwargs)
 
